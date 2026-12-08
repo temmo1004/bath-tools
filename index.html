@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>巴斯的 AI 免費工具箱｜INNORA lab</title>
+  <style>
+    :root {
+      --bg: #0b0d12; --surface: #141926; --surface-2: #1b2234;
+      --border: rgba(255,255,255,0.1); --text: #f8fafc; --muted: #94a3b8;
+      --yellow: #ffe14a; --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh; line-height: 1.6;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--yellow);
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 16px; margin-bottom: 36px; }
+    .grid { display: grid; gap: 16px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px 24px; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--yellow); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .tag { font-size: 12px; font-weight: 800; background: var(--yellow); color: #09090b; padding: 3px 10px; border-radius: 999px; }
+    .date { font-size: 13px; color: var(--muted); }
+    .card h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .cta {
+      margin-top: 40px; background: var(--surface); border: 1px solid rgba(255,225,74,0.35);
+      border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .btn {
+      display: inline-block; background: var(--yellow); color: #09090b; text-decoration: none;
+      font-weight: 900; font-size: 14px; padding: 11px 20px; border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="pill">INNORA lab · @bath.tw</div>
+    <h1>巴斯的 AI 免費小工具箱</h1>
+    <p class="sub">每支 AI 實測短片對應一個免費互動小工具，免登入、打開就能直接測。</p>
+
+    <div class="grid" id="tool-list">
+      <a class="card" href="./magnitude-picker/">
+        <div class="card-top">
+          <span class="tag">硬體配對計算機</span>
+          <span class="date">2026/12/09</span>
+        </div>
+        <h2>Magnitude 電腦跑大模型速配工具</h2>
+        <p>選你的 Mac／筆電／顯卡與 RAM 規格，秒查你的電腦能跑哪幾個開源 MoE 大模型，附一鍵安裝指令。</p>
+      </a>
+    </div>
+
+    <div class="cta">
+      <div>
+        <div style="font-weight:800;font-size:16px;">想追最新 AI 工具與實測？</div>
+        <div style="color:var(--muted);font-size:13px;">加入 INNORA lab LINE 社群，每天工具更新不漏接。</div>
+      </div>
+      <a class="btn" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab →</a>
+    </div>
+  </div>
+</body>
+</html>

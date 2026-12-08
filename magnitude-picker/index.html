@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的電腦能跑哪個 AI 大模型？｜Magnitude 裝置速配工具（by 巴斯）</title>
+  <meta name="description" content="選好你的 Mac、Windows 筆電、顯卡、RAM 與 SSD，立刻算出用開源引擎 Magnitude 能跑哪些大模型，附官方一鍵安裝指令。" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131824;
+      --surface-2: #1a2132;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --yellow: #ffe14a;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ff4b3e;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 72px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text);
+      font-weight: 800; font-size: 14px; background: var(--surface);
+      border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+    .top-link {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      border-bottom: 1px dashed rgba(148,163,184,0.45);
+    }
+    .top-link:hover { color: var(--yellow); }
+
+    header { margin-bottom: 26px; }
+    .kicker {
+      display: inline-block; background: var(--yellow); color: #09090b;
+      font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+      letter-spacing: 0.04em; margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 40px); font-weight: 900;
+      letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px;
+    }
+    h1 span { color: var(--yellow); }
+    .lead { color: var(--muted); font-size: 15px; max-width: 680px; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; margin-bottom: 18px;
+    }
+    .panel-title {
+      font-size: 15px; font-weight: 800; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 7px; background: var(--yellow); color: #09090b;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; flex-shrink: 0;
+    }
+
+    .preset-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;
+    }
+    .preset-btn {
+      text-align: left; background: var(--surface-2); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      cursor: pointer; transition: border-color 0.14s ease, background-color 0.14s ease;
+      font-family: inherit;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); }
+    .preset-btn.active {
+      border-color: var(--yellow); background: rgba(255, 225, 74, 0.09);
+    }
+    .preset-name { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .preset-spec { font-size: 12px; color: var(--muted); }
+
+    .controls-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .field label {
+      display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+    }
+    .field select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1.5px solid var(--border-strong); border-radius: 11px;
+      padding: 10px 12px; font-size: 14px; font-weight: 700; font-family: inherit;
+      cursor: pointer;
+    }
+    .field select:focus { outline: none; border-color: var(--yellow); }
+
+    .tier-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .tier-head {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tier-bar {
+      display: flex; height: 14px; border-radius: 999px; overflow: hidden;
+      background: #1e293b; gap: 2px; margin-bottom: 10px;
+    }
+    .t-vram { background: var(--green); }
+    .t-ram { background: var(--cyan); }
+    .t-ssd { background: var(--yellow); }
+    .tier-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted);
+    }
+    .tier-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .filter-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center;
+    }
+    .fbtn {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .fbtn.active { background: var(--yellow); color: #09090b; border-color: var(--yellow); }
+
+    .models-grid { display: grid; gap: 12px; }
+    .mcard {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 16px 18px;
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start;
+    }
+    .mcard.tier-fast { border-left: 5px solid var(--green); }
+    .mcard.tier-stream { border-left: 5px solid var(--yellow); }
+    .mcard.tier-tight { border-left: 5px solid var(--red); opacity: 0.72; }
+    .m-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .m-name { font-size: 18px; font-weight: 900; }
+    .badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-fast { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .b-stream { background: rgba(255,225,74,0.14); color: var(--yellow); border: 1px solid rgba(255,225,74,0.35); }
+    .b-tight { background: rgba(255,75,62,0.14); color: #f87171; border: 1px solid rgba(255,75,62,0.35); }
+    .b-moe { background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+    .b-pick { background: var(--yellow); color: #09090b; }
+
+    .m-meta {
+      display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    .m-meta strong { color: var(--text); }
+    .m-desc { font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    .m-reason { font-size: 12px; color: var(--yellow); font-weight: 700; }
+    .frontier {
+      text-align: right; min-width: 78px;
+    }
+    .frontier-num { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1; }
+    .frontier-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .install-card {
+      background: #0d1117; border: 1.5px solid rgba(255,225,74,0.45);
+      border-radius: 18px; padding: 18px 20px; margin-top: 22px;
+    }
+    .cmd-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #161b22; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-top: 10px; overflow-x: auto;
+    }
+    .cmd-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px; color: #e2e8f0; white-space: nowrap;
+    }
+    .copy-btn {
+      background: var(--yellow); color: #09090b; border: none; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .footer-cta {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .cta-btn {
+      display: inline-block; background: var(--yellow); color: #09090b; text-decoration: none;
+      font-weight: 900; font-size: 14px; padding: 11px 20px; border-radius: 12px;
+    }
+    .footnote {
+      margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center;
+    }
+    .footnote a { color: var(--cyan); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .mcard { grid-template-columns: 1fr; }
+      .frontier { text-align: left; display: flex; align-items: baseline; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span>巴斯 AI 工具箱 · @bath.tw</a>
+      <a class="top-link" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">官方開源專案 Magnitude ↗</a>
+    </div>
+
+    <header>
+      <div class="kicker">2026/12 最新模型實測對照</div>
+      <h1>你的電腦能跑哪個 <span>AI 大模型</span>？</h1>
+      <p class="lead">
+        開源引擎 <strong>Magnitude</strong> 會把超稀疏 MoE 模型自動分層塞進 <strong>GPU＋RAM＋SSD</strong>，只啟動約 5% 專家層。點選你手邊的電腦規格，立刻算出最順、最強的推薦模型。
+      </p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-title"><span class="step-num">1</span>快速點選常見裝置（或下方微調規格）</div>
+      <div class="preset-grid" id="presets"></div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="platform">作業系統 / 晶片類型</label>
+          <select id="platform">
+            <option value="apple">macOS（Apple Silicon M1–M5 統一記憶體）</option>
+            <option value="nvidia">Windows / Linux（NVIDIA 獨顯）</option>
+            <option value="amd">Windows / Linux（AMD / Intel 顯卡）</option>
+            <option value="cpu">一般筆電（純 CPU 無獨顯）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vram">獨立顯存 VRAM（Mac 請看統一記憶體）</label>
+          <select id="vram">
+            <option value="0">0 GB（純內顯 / CPU）</option>
+            <option value="6">6 GB（RTX 3050/4050 筆電）</option>
+            <option value="8">8 GB（RTX 3050 / 4060）</option>
+            <option value="12">12 GB（RTX 3060 / 4070）</option>
+            <option value="16" selected>16 GB（Mac 16G / RTX 4060Ti 16G）</option>
+            <option value="24">24 GB（Mac 24G / RTX 3090 / 4090）</option>
+            <option value="32">32 GB（Mac 32G / RTX 5090）</option>
+            <option value="48">48 GB（Mac 48G Pro）</option>
+            <option value="64">64 GB（Mac 64G Max）</option>
+            <option value="128">128 GB（Mac Studio / DGX Spark）</option>
+            <option value="192">192 GB（Mac Studio Ultra）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ram">系統記憶體 RAM</label>
+          <select id="ram">
+            <option value="8">8 GB</option>
+            <option value="16" selected>16 GB</option>
+            <option value="24">24 GB</option>
+            <option value="32">32 GB</option>
+            <option value="48">48 GB</option>
+            <option value="64">64 GB</option>
+            <option value="128">128 GB</option>
+            <option value="192">192 GB</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ssd">SSD 硬碟速度與可用空間</label>
+          <select id="ssd">
+            <option value="sata">一般 SATA SSD（~500 MB/s，大檔串流較卡）</option>
+            <option value="gen3">NVMe PCIe 3.0（~3,000 MB/s）</option>
+            <option value="gen4" selected>NVMe PCIe 4.0 / Apple 內建 SSD（~5,000+ MB/s）</option>
+            <option value="gen5">NVMe PCIe 5.0 頂規（~12,000+ MB/s，串流超順）</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span class="step-num">2</span>你的三層記憶體調度分析與模型推薦</div>
+
+      <div class="tier-box">
+        <div class="tier-head">
+          <strong id="summary-title" style="font-size:15px;"></strong>
+          <span id="summary-cap" style="font-size:13px;color:var(--yellow);font-weight:800;"></span>
+        </div>
+        <div class="tier-bar">
+          <div class="t-vram" id="bar-vram" style="width:20%"></div>
+          <div class="t-ram" id="bar-ram" style="width:30%"></div>
+          <div class="t-ssd" id="bar-ssd" style="width:50%"></div>
+        </div>
+        <div class="tier-legend">
+          <span><i class="dot" style="background:var(--green)"></i><b id="leg-vram"></b></span>
+          <span><i class="dot" style="background:var(--cyan)"></i><b id="leg-ram"></b></span>
+          <span><i class="dot" style="background:var(--yellow)"></i><b id="leg-ssd"></b></span>
+        </div>
+      </div>
+
+      <div class="filter-row" id="filters">
+        <button class="fbtn active" data-use="all">全部用途</button>
+        <button class="fbtn" data-use="coding">寫程式 / AI 代理</button>
+        <button class="fbtn" data-use="general">日常問答 / 寫作</button>
+        <button class="fbtn" data-use="vision">看圖多模態</button>
+      </div>
+
+      <div class="models-grid" id="models"></div>
+
+      <div class="install-card">
+        <div style="font-weight:900;font-size:15px;color:var(--yellow);" id="install-title">一鍵安裝 Magnitude（官方開源 Apache 2.0）</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">裝完會自動掃描你的硬體並編譯最佳化核心，一鍵接上 Pi / Codex / OpenCode / Claude Code。</div>
+        <div class="cmd-row">
+          <code id="install-cmd">curl -fsSL https://magnitude.dev/install.sh | sh</code>
+          <button class="copy-btn" id="copy-btn">複製指令</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-cta">
+      <div>
+        <div style="font-weight:900;font-size:16px;">想看更多本機 AI 省錢實測？</div>
+        <div style="font-size:13px;color:var(--muted);">加入 <strong>INNORA lab</strong> LINE 社群，跟巴斯與大家一起交流本機模型實戰設定。</div>
+      </div>
+      <a class="cta-btn" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab 社群 →</a>
+    </div>
+
+    <p class="footnote">
+      模型清單與官方數據來源：<a href="https://magnitude.dev/models" target="_blank" rel="noopener">magnitude.dev/models</a>（2026/12/09 查核整理，純開源實測分享、非業配；實際速度依系統負載與量化版本而異）。
+    </p>
+  </div>
+
+  <script>
+    const PRESETS = [
+      { id: "m4-16", name: "Mac mini / Air M1–M4", spec: "16GB 統一記憶體 · 內建 SSD", platform: "apple", vram: 16, ram: 16, ssd: "gen4" },
+      { id: "m4-24", name: "MacBook Pro / mini 24G", spec: "24GB 統一記憶體 · 內建 SSD", platform: "apple", vram: 24, ram: 24, ssd: "gen4" },
+      { id: "m4-32", name: "MacBook Pro M4 Pro 32G", spec: "32GB 統一記憶體 · 高速 SSD", platform: "apple", vram: 32, ram: 32, ssd: "gen4" },
+      { id: "mac-64", name: "Mac Studio / Max 64G", spec: "64GB 統一記憶體 · 高速 SSD", platform: "apple", vram: 64, ram: 64, ssd: "gen4" },
+      { id: "rtx-3050", name: "平價獨顯 PC（RTX 3050/4060）", spec: "8GB VRAM · 32GB RAM · NVMe", platform: "nvidia", vram: 8, ram: 32, ssd: "gen4" },
+      { id: "rtx-4070", name: "中階獨顯 PC（RTX 4070）", spec: "12GB VRAM · 32GB RAM · NVMe", platform: "nvidia", vram: 12, ram: 32, ssd: "gen4" },
+      { id: "rtx-4090", name: "高階獨顯 PC（RTX 3090/4090）", spec: "24GB VRAM · 64GB RAM · Gen4", platform: "nvidia", vram: 24, ram: 64, ssd: "gen4" },
+      { id: "rtx-5090", name: "頂規工作站（RTX 5090）", spec: "32GB VRAM · 128GB RAM · Gen5", platform: "nvidia", vram: 32, ram: 128, ssd: "gen5" },
+      { id: "win-cpu", name: "一般文書筆電（無獨顯）", spec: "純 CPU · 16GB RAM · NVMe", platform: "cpu", vram: 0, ram: 16, ssd: "gen3" }
+    ];
+
+    // 100% real catalog from magnitude.dev/models (verified 2026-12-09)
+    const MODELS = [
+      {
+        name: "DeepSeek V4.1 Flash", arch: "MoE", totalB: 552, activeB: 16, ctx: "1M", sizeGB: 258, frontier: 67,
+        uses: ["coding", "general", "vision"],
+        desc: "超旗艦多模態 MoE，內建 Engram 記憶與超低啟用算力，目前開源最強檔次。"
+      },
+      {
+        name: "Qwen3.8 Flash Next", arch: "MoE", totalB: 180, activeB: 6, ctx: "256K", sizeGB: 70.1, frontier: 53,
+        uses: ["coding", "general", "vision"],
+        desc: "180B 總參卻只啟動 6B！代理寫程式能力極強，Magnitude 串流黑科技代表作。"
+      },
+      {
+        name: "GLM-5.3 Flash", arch: "MoE", totalB: 321, activeB: 18, ctx: "1M", sizeGB: 103, frontier: 52,
+        uses: ["coding", "general", "vision"],
+        desc: "百萬字超長上下文混合線性注意力 MoE，長文件與大型程式碼庫分析強。"
+      },
+      {
+        name: "Qwen4 35B-A3B", arch: "MoE", totalB: 35, activeB: 3, ctx: "1M", sizeGB: 29.4, frontier: 48,
+        uses: ["coding", "general", "vision"],
+        desc: "每次只啟動 3B 專家層卻有 48% 旗艦實力，支援 1M 上下文，中文表現極佳。"
+      },
+      {
+        name: "Qwen3.8 27B", arch: "Dense", totalB: 27, activeB: 27, ctx: "256K", sizeGB: 12.2, frontier: 48,
+        uses: ["coding", "general", "vision"],
+        desc: "同體積裡最強的稠密寫程式多模態模型，16G–24G 電腦的性價比神機首選。"
+      },
+      {
+        name: "Nemotron 3.5 Super VL 120B-A12B", arch: "MoE", totalB: 120, activeB: 12, ctx: "1M", sizeGB: 60.9, frontier: 40,
+        uses: ["coding", "vision"],
+        desc: "NVIDIA 工作站級視覺＋代理推理 MoE，適合高 RAM 機器做複雜多步驟任務。"
+      },
+      {
+        name: "Muse Glimmer 30B", arch: "Dense", totalB: 30, activeB: 30, ctx: "128K", sizeGB: 19.6, frontier: 35,
+        uses: ["coding", "general", "vision"],
+        desc: "專為消費級硬體自主 AI 代理打造的多模態模型，32GB 電腦非常順。"
+      },
+      {
+        name: "Inkling 2 Mini", arch: "MoE", totalB: 26, activeB: 5.4, ctx: "1M", sizeGB: 11.4, frontier: 33,
+        uses: ["general", "vision"],
+        desc: "體積僅 11.4GB 卻有百萬字上下文的輕量 MoE，16GB 筆電就能順跑。"
+      },
+      {
+        name: "Nemotron 3.5 Bolt 74B-A9B", arch: "MoE", totalB: 74, activeB: 9, ctx: "256K", sizeGB: 24.8, frontier: 32,
+        uses: ["coding", "vision"],
+        desc: "2-bit 專家權重壓縮，專為 24GB 記憶體電腦量身打造的 74B 大容量模型。"
+      },
+      {
+        name: "Qwen3.6 35B-A3B", arch: "MoE", totalB: 35, activeB: 3, ctx: "1M", sizeGB: 13.9, frontier: 32,
+        uses: ["coding", "general"],
+        desc: "13.9GB、只啟動 3B 的高效率寫碼 MoE，16GB Mac / 8G 顯卡＋32G RAM 超順首選！"
+      },
+      {
+        name: "Gemma 4 12B", arch: "Dense", totalB: 12, activeB: 12, ctx: "256K", sizeGB: 7.1, frontier: 23,
+        uses: ["general", "vision"],
+        desc: "Google 出品 7.1GB 中型全能模型，原生支援工具呼叫與多模態，8G 顯卡直塞。"
+      },
+      {
+        name: "Qwen3.5 4B", arch: "Dense", totalB: 4, activeB: 4, ctx: "256K", sizeGB: 4.4, frontier: 21,
+        uses: ["general", "coding"],
+        desc: "4.4GB 極速反應小鋼炮，普通 8G/16G 文書筆電秒回不卡頓。"
+      },
+      {
+        name: "Nemotron 3.5 Bolt E4B", arch: "Dense", totalB: 7.5, activeB: 7.5, ctx: "64K", sizeGB: 6.9, frontier: 16,
+        uses: ["general", "vision"],
+        desc: "NVIDIA 基於 Gemma 4 調校，專為 8GB 輕薄電腦設計。"
+      },
+      {
+        name: "Liquid LFM3 1.7B", arch: "Dense", totalB: 1.7, activeB: 1.7, ctx: "256K", sizeGB: 1.0, frontier: 20,
+        uses: ["general"],
+        desc: "僅 1GB 超輕量混合架構，專攻極速本機小代理與工具呼叫，任何老筆電都能飛。"
+      }
+    ];
+
+    let activeUse = "all";
+    let activePresetId = "m4-16";
+
+    const $ = id => document.getElementById(id);
+
+    function renderPresets() {
+      const box = $("presets");
+      box.innerHTML = "";
+      PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "preset-btn" + (p.id === activePresetId ? " active" : "");
+        btn.innerHTML = `<div class="preset-name">${p.name}</div><div class="preset-spec">${p.spec}</div>`;
+        btn.onclick = () => {
+          activePresetId = p.id;
+          $("platform").value = p.platform;
+          $("vram").value = String(p.vram);
+          $("ram").value = String(p.ram);
+          $("ssd").value = p.ssd;
+          renderPresets();
+          recompute();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function evaluateModel(m, cfg) {
+      const isApple = cfg.platform === "apple";
+      // Effective fast memory pool (Apple unified ~75% GPU usable; discrete GPU = VRAM)
+      const fastMem = isApple ? cfg.ram * 0.78 : cfg.vram;
+      const totalMem = isApple ? cfg.ram * 0.85 : (cfg.vram + cfg.ram * 0.72);
+      const ssdFactor = { sata: 0.4, gen3: 0.85, gen4: 1.0, gen5: 1.35 }[cfg.ssd];
+
+      // Active expert footprint roughly ~0.75 GB per active B parameter (Q4 + shared layers)
+      const activeNeed = m.arch === "MoE" ? Math.max(2.5, m.activeB * 0.65 + 1.8) : m.sizeGB;
+
+      // Case 1: Fits completely inside fast VRAM / Apple unified memory
+      if (m.sizeGB <= fastMem * 0.96 && cfg.platform !== "cpu") {
+        return {
+          tier: "fast",
+          badge: "🟢 全速原生順跑",
+          reason: `整顆模型（${m.sizeGB} GB）可直接放進你的高速記憶體，幾乎零硬碟等待。`,
+          score: m.frontier * 1.35 + (m.arch === "MoE" ? 12 : 4)
+        };
+      }
+
+      // Case 2: Fits in VRAM + System RAM (Magnitude Tier 1+2)
+      if (m.sizeGB <= totalMem && (m.arch === "MoE" ? activeNeed <= Math.max(fastMem, cfg.ram * 0.5) : true)) {
+        return {
+          tier: "fast",
+          badge: "🟢 GPU+RAM 高速混跑",
+          reason: m.arch === "MoE"
+            ? `Magnitude 把常用的 ${m.activeB}B 專家放快層、其餘放系統 RAM，免換顯卡順跑！`
+            : `可由 GPU 與系統 RAM 協同載入（需 ${m.sizeGB} GB），建議保留足夠記憶體。`,
+          score: m.frontier * 1.18 + (m.arch === "MoE" ? 10 : 0)
+        };
+      }
+
+      // Case 3: Magnitude SSD Expert Streaming unlocked! (Only MoE shines here)
+      if (m.arch === "MoE" && activeNeed <= Math.max(fastMem * 1.15, cfg.ram * 0.55) && m.sizeGB <= (cfg.ram * 5.2 * ssdFactor + 45)) {
+        const ssdWarn = cfg.ssd === "sata" ? "（SATA 硬碟會偏卡，換 NVMe 體感差很多）" : "（你的 NVMe SSD 撐得住串流預載）";
+        return {
+          tier: "stream",
+          badge: "🟡 SSD 串流解鎖",
+          reason: `總體積 ${m.sizeGB} GB 雖大於記憶體，但只啟動 ${m.activeB}B 專家層，Magnitude 靠 RAM+SSD 分層串流就能跑${ssdWarn}。`,
+          score: m.frontier * 0.92 * Math.min(1.1, ssdFactor)
+        };
+      }
+
+      // Case 4: Dense model spilling to CPU RAM on CPU-only machine
+      if (cfg.platform === "cpu" && m.sizeGB <= cfg.ram * 0.65) {
+        return {
+          tier: "stream",
+          badge: "🟡 純 CPU 可跑",
+          reason: `無獨顯可用系統 RAM 執行（佔 ${m.sizeGB} GB），適合日常問答與輕量工作。`,
+          score: m.frontier * 0.85
+        };
+      }
+
+      return {
+        tier: "tight",
+        badge: "🔴 硬體吃緊",
+        reason: m.arch === "MoE"
+          ? `單次啟用專家約需 ${activeNeed.toFixed(0)} GB＋檔案 ${m.sizeGB} GB，建議 32GB+ RAM 與高速 NVMe SSD。`
+          : `稠密模型無法只跑 5% 專家，整顆需 ${m.sizeGB} GB，記憶體不足會非常慢。`,
+        score: m.frontier * 0.1
+      };
+    }
+
+    function recompute() {
+      const platform = $("platform").value;
+      const ram = Number($("ram").value);
+      let vram = Number($("vram").value);
+      if (platform === "apple") {
+        vram = ram;
+        $("vram").value = String(ram);
+      } else if (platform === "cpu") {
+        vram = 0;
+        $("vram").value = "0";
+      }
+      const ssd = $("ssd").value;
+      const cfg = { platform, vram, ram, ssd };
+
+      // Update tier summary
+      const ssdLabel = { sata: "SATA SSD（偏慢）", gen3: "NVMe Gen3", gen4: "NVMe Gen4 / Apple SSD", gen5: "NVMe Gen5 頂規" }[ssd];
+      if (platform === "apple") {
+        $("summary-title").textContent = `Apple Silicon · ${ram} GB 統一記憶體`;
+        $("summary-cap").textContent = `最高可串流約 ${Math.min(260, Math.round(ram * 4.5))} GB 級 MoE 模型`;
+        $("bar-vram").style.width = "38%";
+        $("bar-ram").style.width = "22%";
+        $("bar-ssd").style.width = "40%";
+        $("leg-vram").textContent = `統一記憶體快取 ~${Math.round(ram * 0.78)} GB`;
+        $("leg-ram").textContent = `系統保留 ${Math.round(ram * 0.22)} GB`;
+        $("leg-ssd").textContent = `冷專家層串流：${ssdLabel}`;
+      } else {
+        $("summary-title").textContent = `${platform === "cpu" ? "純 CPU 筆電" : platform.toUpperCase() + " " + vram + "GB 顯卡"} ＋ ${ram} GB RAM`;
+        $("summary-cap").textContent = `快層總和 ${vram + Math.round(ram * 0.7)} GB ＋ SSD 分層串流`;
+        const vPct = vram === 0 ? 4 : Math.max(12, Math.min(40, Math.round((vram / (vram + ram + 32)) * 100)));
+        const rPct = Math.max(20, Math.min(45, Math.round((ram / (vram + ram + 32)) * 100)));
+        $("bar-vram").style.width = vPct + "%";
+        $("bar-ram").style.width = rPct + "%";
+        $("bar-ssd").style.width = Math.max(20, 100 - vPct - rPct) + "%";
+        $("leg-vram").textContent = `GPU 顯存：${vram} GB（常駐熱專家）`;
+        $("leg-ram").textContent = `系統 RAM：${ram} GB（中繼層）`;
+        $("leg-ssd").textContent = `硬碟串流：${ssdLabel}`;
+      }
+
+      // Install command by OS
+      if (platform === "apple") {
+        $("install-title").textContent = "macOS 一鍵安裝指令（Apple Silicon 專屬最佳化）";
+        $("install-cmd").textContent = "curl -fsSL https://magnitude.dev/install.sh | sh";
+      } else {
+        $("install-title").textContent = "Windows PowerShell / Linux 一鍵安裝指令";
+        $("install-cmd").textContent = "irm https://magnitude.dev/install.ps1 | iex";
+      }
+
+      // Rank models
+      const filtered = MODELS
+        .filter(m => activeUse === "all" || m.uses.includes(activeUse))
+        .map(m => ({ ...m, ev: evaluateModel(m, cfg) }))
+        .sort((a, b) => {
+          const order = { fast: 0, stream: 1, tight: 2 };
+          if (order[a.ev.tier] !== order[b.ev.tier]) return order[a.ev.tier] - order[b.ev.tier];
+          return b.ev.score - a.ev.score;
+        });
+
+      const container = $("models");
+      container.innerHTML = "";
+      filtered.forEach((m, idx) => {
+        const div = document.createElement("div");
+        div.className = `mcard tier-${m.ev.tier}`;
+        const pickTag = idx === 0 && m.ev.tier !== "tight" ? `<span class="badge b-pick">★ 巴斯首推</span>` : "";
+        const bCls = m.ev.tier === "fast" ? "b-fast" : m.ev.tier === "stream" ? "b-stream" : "b-tight";
+        const archBadge = m.arch === "MoE"
+          ? `<span class="badge b-moe">MoE ${m.totalB}B（僅啟動 ${m.activeB}B）</span>`
+          : `<span class="badge" style="background:rgba(148,163,184,0.14);color:#cbd5e1;">Dense ${m.totalB}B</span>`;
+        div.innerHTML = `
+          <div>
+            <div class="m-head">
+              <span class="m-name">${m.name}</span>
+              ${pickTag}
+              <span class="badge ${bCls}">${m.ev.badge}</span>
+              ${archBadge}
+            </div>
+            <div class="m-meta">
+              <span>體積：<strong>${m.sizeGB} GB</strong></span>
+              <span>上下文：<strong>${m.ctx}</strong></span>
+            </div>
+            <div class="m-desc">${m.desc}</div>
+            <div class="m-reason">→ ${m.ev.reason}</div>
+          </div>
+          <div class="frontier">
+            <div class="frontier-num">${m.frontier}%</div>
+            <div class="frontier-lbl">官方前沿實力</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    ["platform", "vram", "ram", "ssd"].forEach(id => {
+      $(id).addEventListener("change", () => {
+        activePresetId = "";
+        renderPresets();
+        recompute();
+      });
+    });
+
+    $("filters").addEventListener("click", e => {
+      const btn = e.target.closest(".fbtn");
+      if (!btn) return;
+      activeUse = btn.dataset.use;
+      document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b === btn));
+      recompute();
+    });
+
+    $("copy-btn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("install-cmd").textContent).then(() => {
+        $("copy-btn").textContent = "已複製 ✓";
+        setTimeout(() => ($("copy-btn").textContent = "複製指令"), 1800);
+      });
+    });
+
+    renderPresets();
+    recompute();
+  </script>
+</body>
+</html>
