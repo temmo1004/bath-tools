@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 假努力殘酷體檢表 | 巴斯 × INNORA 工具箱</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --panel-border: #30363d;
+            --accent-red: #f85149;
+            --accent-green: #2ea043;
+            --accent-yellow: #d29922;
+            --accent-cyan: #58a6ff;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --radius: 12px;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-stack);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* 頂部標題區 */
+        header {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-yellow));
+        }
+
+        .badge-source {
+            display: inline-block;
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--accent-yellow);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(210, 153, 34, 0.3);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 模板選擇區 */
+        .templates-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .template-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tpl-btn {
+            background: #21262d;
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            padding: 8px 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tpl-btn:hover, .tpl-btn.active {
+            background: var(--accent-cyan);
+            color: #000;
+            border-color: var(--accent-cyan);
+        }
+
+        /* 儀表板區 */
+        .dashboard-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .metric-box {
+            background: #21262d;
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        #idleIndexVal { color: var(--accent-red); }
+        #replaceVal { color: var(--accent-green); }
+
+        /* SVG 診斷圖表 */
+        .svg-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid var(--panel-border);
+        }
+
+        /* 行為核取卡片區 */
+        .checks-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .checks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #21262d;
+            border: 1px solid var(--panel-border);
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .check-item:hover {
+            border-color: var(--text-muted);
+        }
+
+        .check-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 6px;
+            background: var(--bg-color);
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+            margin-top: 2px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .check-item input[type="checkbox"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            transform: scale(0);
+            transition: 0.12s transform ease-in-out;
+            box-shadow: inset 1em 1em var(--text-main);
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .check-item input[type="checkbox"]:checked {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .check-item input[type="checkbox"]:checked::before {
+            transform: scale(1);
+            box-shadow: inset 1em 1em #000;
+        }
+
+        .check-item.checked {
+            border-color: rgba(88, 166, 255, 0.4);
+            background: rgba(88, 166, 255, 0.05);
+        }
+
+        .check-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .check-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .check-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* 解方卡片 */
+        .solutions-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .solution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .solution-item {
+            background: #21262d;
+            border-left: 4px solid var(--accent-cyan);
+            padding: 12px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+        }
+
+        .solution-item strong {
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* 操作與導流區 */
+        .actions-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: #000;
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: opacity 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary:active {
+            opacity: 0.8;
+        }
+
+        .podcast-card {
+            background: linear-gradient(135deg, #1f242c, #161b22);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .podcast-card span {
+            font-size: 0.75rem;
+            color: var(--accent-yellow);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .podcast-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .podcast-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .podcast-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .podcast-link:hover {
+            text-decoration: underline;
+        }
+
+        footer.site-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 頂部標題 -->
+        <header>
+            <div class="badge-source">巴斯 × INNORA 工具箱</div>
+            <h1>AI 假努力殘酷體檢表</h1>
+            <p class="subtitle">檢視你的團隊與日常，是否正陷入「雙方都在卸責、無人實質獲得」的 AI 空轉黑洞？</p>
+        </header>
+
+        <!-- 職業預設模板 -->
+        <section class="templates-card">
+            <div class="section-title">
+                <span>快速載入職業情境預設</span>
+                <span id="resetBtn" style="cursor: pointer; color: var(--accent-cyan); font-size: 0.75rem;">重設</span>
+            </div>
+            <div class="template-btns">
+                <button class="tpl-btn" onclick="applyTemplate('all')">全選災難版</button>
+                <button class="tpl-btn" onclick="applyTemplate('worker')">一般上班族</button>
+                <button class="tpl-btn" onclick="applyTemplate('teacher')">老師／教育者</button>
+                <button class="tpl-btn" onclick="applyTemplate('student')">學生／學習者</button>
+                <button class="tpl-btn" onclick="applyTemplate('manager')">團隊主管</button>
+                <button class="tpl-btn" onclick="applyTemplate('none')">全部清空</button>
+            </div>
+        </section>
+
+        <!-- 儀表板結果區 -->
+        <section class="dashboard-card">
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-label">AI 空轉指數</div>
+                    <div class="metric-value" id="idleIndexVal">0%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">真實不可替代度</div>
+                    <div class="metric-value" id="replaceVal">100%</div>
+                </div>
+            </div>
+
+            <!-- SVG 閉環診斷圖 -->
+            <div class="svg-container">
+                <svg id="diagSvg" viewBox="0 0 320 160" width="100%" height="130">
+                    <!-- 背景軌道 -->
+                    <path d="M 40 120 Q 160 10 280 120" fill="none" stroke="#30363d" stroke-width="8" stroke-linecap="round"/>
+                    <!-- 動態進度條 -->
+                    <path id="svgProgressPath" d="M 40 120 Q 160 10 280 120" fill="none" stroke="#f85149" stroke-width="8" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" style="transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;"/>
+                    
+                    <!-- 節點 1: AI 出題/生成 -->
+                    <circle cx="40" cy="120" r="14" fill="#161b22" stroke="#f85149" stroke-width="3" id="node1Stroke"/>
+                    <text x="40" y="125" font-size="10" fill="#f0f6fc" text-anchor="middle" font-weight="bold">AI</text>
+                    <text x="40" y="145" font-size="9" fill="#8b949e" text-anchor="middle">產出端</text>
+
+                    <!-- 節點 2: 閉環中心 (狀態描述) -->
+                    <text x="160" y="65" font-size="13" fill="#f0f6fc" text-anchor="middle" font-weight="bold" id="svgStatusTitle">評估中...</text>
+                    <text x="160" y="85" font-size="10" fill="#8b949e" text-anchor="middle" id="svgStatusDesc">請勾選下方行為檢視現況</text>
+
+                    <!-- 節點 3: AI 回覆/答題 -->
+                    <circle cx="280" cy="120" r="14" fill="#161b22" stroke="#f85149" stroke-width="3" id="node2Stroke"/>
+                    <text x="280" y="125" font-size="10" fill="#f0f6fc" text-anchor="middle" font-weight="bold">AI</text>
+                    <text x="280" y="145" font-size="9" fill="#8b949e" text-anchor="middle">接收端</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 行為核取卡片區 (8項) -->
+        <section class="checks-card">
+            <div class="section-title">勾選日常符合的「AI 假努力」行為</div>
+            <div class="checks-list" id="checksList">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </section>
+
+        <!-- 3條具體解方 -->
+        <section class="solutions-card">
+            <div class="section-title">解方：把 AI 從「代寫工具」升級為「思考放大器」</div>
+            <div class="solution-list" id="solutionList">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </section>
+
+        <!-- 操作與導流區 -->
+        <div class="actions-card">
+            <button class="btn-primary" id="copyBtn" onclick="copyDiagnosticCard()">📋 一鍵複製診斷卡（分享至群組）</button>
+            
+            <div class="podcast-card">
+                <span>靈感來源：INNORA Podcast EP8</span>
+                <h4>玉米老師（黃昱銘）《老師AI出題，學生AI答題》</h4>
+                <p>當雙方都在卸責、無人實質獲得，這就是最真實的 AI 空轉黑洞警訊！</p>
+                <a href="https://open.spotify.com/" target="_blank" class="podcast-link">🎧 點擊收聽完整節目 →</a>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            巴斯 × INNORA 工具箱 © 2026 | Mobile First & Dark Room UI
+        </footer>
+    </div>
+
+    <script>
+        // 8 項常見假努力行為資料
+        const behaviors = [
+            {
+                id: 1,
+                title: "主管／老師用 AI 快速生成制式題目或大綱",
+                desc: "完全不經思考與脈絡調整，直接丟給下屬或學生處理。",
+                defaultChecked: true,
+                tags: ["worker", "teacher", "manager", "all"]
+            },
+            {
+                id: 2,
+                title: "下屬／學生直接把 AI 生成內容原封不動交差",
+                desc: "不閱讀、不修正、不消化，追求快速交差了事。",
+                defaultChecked: true,
+                tags: ["worker", "student", "all"]
+            },
+            {
+                id: 3,
+                title: "開會或檢討時無人能深入解釋細節",
+                desc: "被問到核心邏輯時支吾其詞，因為內容根本不是自己想的。",
+                defaultChecked: true,
+                tags: ["worker", "student", "manager", "all"]
+            },
+            {
+                id: 4,
+                title: "產出量看似暴增，但實質決策品質完全沒有提升",
+                desc: "文件變多、字數變長，卻沒有解決任何實質商業或學習痛點。",
+                defaultChecked: false,
+                tags: ["worker", "manager", "all"]
+            },
+            {
+                id: 5,
+                title: "用「我有交件／我有出題」來掩蓋思考怠惰",
+                desc: "把產出過程自動化當成個人努力與績效的證明。",
+                defaultChecked: false,
+                tags: ["worker", "teacher", "all"]
+            },
+            {
+                id: 6,
+                title: "彼此心照不宣地用 AI 應付彼此的 AI",
+                desc: "形成「機器對機器」的無效對話鏈，人類徹底被架空。",
+                defaultChecked: false,
+                tags: ["teacher", "student", "all"]
+            },
+            {
+                id: 7,
+                title: "遇到真實突發狀況時立刻原形畢露、無法應變",
+                desc: "缺乏底層邏輯訓練，離開了標準 AI Prompt 就束手無策。",
+                defaultChecked: false,
+                tags: ["student", "worker", "all"]
+            },
+            {
+                id: 8,
+                title: "團隊內對 AI 使用缺乏共識與品管標準",
+                desc: "放任每個人用黑箱方式盲目依賴工具，無人把關。",
+                defaultChecked: false,
+                tags: ["manager", "all"]
+            }
+        ];
+
+        // 初始化渲染核取清單
+        function renderChecks() {
+            const listEl = document.getElementById('checksList');
+            listEl.innerHTML = '';
+            behaviors.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `check-item ${item.defaultChecked ? 'checked' : ''}`;
+                div.innerHTML = `
+                    <input type="checkbox" id="check-${item.id}" ${item.defaultChecked ? 'checked' : ''} onchange="updateDiagnostic()">
+                    <div class="check-content">
+                        <span class="check-title">${item.title}</span>
+                        <span class="check-desc">${item.desc}</span>
+                    </div>
+                `;
+                div.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        const cb = document.getElementById(`check-${item.id}`);
+                        cb.checked = !cb.checked;
+                        updateDiagnostic();
+                    }
+                };
+                listEl.appendChild(div);
+            });
+        }
+
+        // 核心計算與畫面更新
+        function updateDiagnostic() {
+            let checkedCount = 0;
+            behaviors.forEach(item => {
+                const cb = document.getElementById(`check-${item.id}`);
+                const parent = cb.closest('.check-item');
+                if (cb.checked) {
+                    checkedCount++;
+                    parent.classList.add('checked');
+                } else {
+                    parent.classList.remove('checked');
+                }
+            });
+
+            // 計算指數 (0 - 8 項)
+            const idleIndex = Math.round((checkedCount / 8) * 100);
+            const replaceDegree = Math.max(0, 100 - idleIndex);
+
+            document.getElementById('idleIndexVal').innerText = `${idleIndex}%`;
+            document.getElementById('replaceVal').innerText = `${replaceDegree}%`;
+
+            // 更新 SVG 儀表板
+            updateSvgDashboard(idleIndex);
+
+            // 更新解方
+            updateSolutions(idleIndex);
+        }
+
+        function updateSvgDashboard(idleIndex) {
+            const path = document.getElementById('svgProgressPath');
+            const node1 = document.getElementById('node1Stroke');
+            const node2 = document.getElementById('node2Stroke');
+            const titleEl = document.getElementById('svgStatusTitle');
+            const descEl = document.getElementById('svgStatusDesc');
+
+            // 總長度 340，計算 offset
+            const maxDash = 340;
+            const offset = maxDash - (maxDash * (idleIndex / 100));
+            path.style.strokeDashoffset = offset;
+
+            let color = "#2ea043"; // 綠
+            if (idleIndex > 37) color = "#d29922"; // 黃
+            if (idleIndex > 75) color = "#f85149"; // 紅
+
+            path.style.stroke = color;
+            node1.style.stroke = color;
+            node2.style.stroke = color;
+
+            if (idleIndex === 0) {
+                titleEl.textContent = "卓越運作：思考在線";
+                descEl.textContent = "太棒了！你們充份駕馭 AI，保持高度核心價值。";
+            } else if (idleIndex <= 37) {
+                titleEl.textContent = "輕度空轉：偶有怠惰";
+                descEl.textContent = "部分環節過度依賴生成，建議適度加入人工反思。";
+            } else if (idleIndex <= 75) {
+                titleEl.textContent = "重度黑洞：雙向卸責";
+                descEl.textContent = "警訊！雙方都在用 AI 應付彼此，實質產出正在掏空。";
+            } else {
+                titleEl.textContent = "全面癱瘓：AI 假努力災難";
+                descEl.textContent = "全鏈條無人思考！陷入「AI 出題、AI 答題」的虛無深淵。";
+            }
+        }
+
+        function updateSolutions(idleIndex) {
+            const solList = document.getElementById('solutionList');
+            let solutions = [];
+
+            if (idleIndex > 50) {
+                solutions = [
+                    { title: "1. 導入「人機對抗驗證機制」", desc: "規定所有 AI 產出必須包含至少 30% 以上的原創觀點、真實數據驗證或個人反思結語。" },
+                    { title: "2. 拿掉自動化，恢復盲測與口頭防禦", desc: "定期進行不看稿的提問與邏輯對焦，確認經手者真正理解內容，而非單純複製貼上。" },
+                    { title: "3. 重新定義 KPI 與評量標準", desc: "不再以「產出速度」或「文件厚度」作為績效或成績指標，改以「問題解決深度」計分。" }
+                ];
+            } else if (idleIndex > 0) {
+                solutions = [
+                    { title: "1. 將 AI 定位為鷹架而非代筆", desc: "用 AI 找靈感、做架構，但關鍵細節與論點必須由真人親自下筆深化。" },
+                    { title: "2. 建立團隊內部的 AI 守則", desc: "明確規範哪些環節可以使用 AI，哪些環節必須保留純粹的真人腦力激盪。" },
+                    { title: "3. 提升提問層次（提升 Prompt 深度）", desc: "把指令從「幫我寫一份...」升級為「扮演嚴格的審查委員，點出我這份草稿的 3 個盲點」。" }
+                ];
+            } else {
+                solutions = [
+                    { title: "1. 維持現狀，持續分享經驗", desc: "你們已經是高效運用 AI 的典範，建議將此工作流分享給身邊夥伴。" },
+                    { title: "2. 定期覆盤 AI 工具的邊界", desc: "隨著模型升級，持續探索如何把生產力再往更高階的洞察推進。" },
+                    { title: "3. 培養跨領域核心素養", desc: "在 AI 處理常規任務的同時，專注於鍛鍊不可被取代的洞察與決策力。" }
+                ];
+            }
+
+            solList.innerHTML = '';
+            solutions.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'solution-item';
+                div.innerHTML = `<strong>${s.title}</strong>${s.desc}`;
+                solList.appendChild(div);
+            });
+        }
+
+        // 職業模板套用
+        function applyTemplate(type) {
+            // 先全部取消
+            behaviors.forEach(item => {
+                const cb = document.getElementById(`check-${item.id}`);
+                cb.checked = false;
+            });
+
+            // 按鈕樣式切換
+            document.querySelectorAll('.tpl-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (type === 'none') {
+                updateDiagnostic();
+                return;
+            }
+
+            behaviors.forEach(item => {
+                const cb = document.getElementById(`check-${item.id}`);
+                if (type === 'all' || item.tags.includes(type)) {
+                    cb.checked = true;
+                }
+            });
+
+            updateDiagnostic();
+        }
+
+        // 重設按鈕
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            behaviors.forEach(item => {
+                const cb = document.getElementById(`check-${item.id}`);
+                cb.checked = item.defaultChecked;
+            });
+            document.querySelectorAll('.tpl-btn').forEach(btn => btn.classList.remove('active'));
+            updateDiagnostic();
+        });
+
+        // 一鍵複製診斷卡
+        function copyDiagnosticCard() {
+            const idleVal = document.getElementById('idleIndexVal').innerText;
+            const replaceVal = document.getElementById('replaceVal').innerText;
+            const title = document.getElementById('svgStatusTitle').innerText;
+
+            let checkedTexts = [];
+            behaviors.forEach(item => {
+                const cb = document.getElementById(`check-${item.id}`);
+                if (cb.checked) {
+                    checkedTexts.push(`- ${item.title}`);
+                }
+            });
+
+            const textToCopy = `【AI 假努力殘酷體檢報告】
+📊 AI 空轉指數：${idleVal} (${title})
+🛡️ 真實不可替代度：${replaceVal}
+
+🔍 勾選的日常空轉行為：
+${checkedTexts.join('\n')}
+
+💡 靈感來源：INNORA Podcast EP8 玉米老師《老師AI出題，學生AI答題》
+👉 測驗你的團隊是否陷入雙方卸責的黑洞：https://innora.tools`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const btn = document.getElementById('copyBtn');
+                    const originalText = btn.innerText;
+                    btn.innerText = "✨ 診斷卡已成功複製！快貼到群組吧";
+                    btn.style.background = "var(--accent-green)";
+                    btn.style.color = "#fff";
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.background = "var(--text-main)";
+                        btn.style.color = "#000";
+                    }, 2500);
+                }).catch(err => {
+                    alert("複製失敗，請手動複製。");
+                });
+            } else {
+                alert("您的裝置不支援自動複製功能。");
+            }
+        }
+
+        // 頁面載入初始化
+        window.onload = () => {
+            renderChecks();
+            updateDiagnostic();
+        };
+    </script>
+</body>
+</html>
