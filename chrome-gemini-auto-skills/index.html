@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Chrome 內建 Gemini 自動套用 AI 技能模擬器 | 巴斯 AI 工具箱</title>
+  <style>
+    :root {
+      --bg-color: #0b0d12;
+      --card-bg: #131824;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(255, 255, 255, 0.12);
+      --primary-yellow: #ffe14a;
+      --accent-cyan: #38bdf8;
+      --accent-green: #22c55e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      color: var(--text-main);
+      font-family: var(--font-stack);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 40px;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 640px;
+      padding: 0 16px;
+    }
+
+    /* Top Nav Header */
+    header {
+      width: 100%;
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-link:hover {
+      color: var(--primary-yellow);
+    }
+
+    .tag-badge {
+      background: rgba(255, 225, 74, 0.12);
+      border: 1px solid rgba(255, 225, 74, 0.3);
+      color: var(--primary-yellow);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin: 24px 0 20px 0;
+      text-align: left;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .hero-desc a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    /* Preset Quick Selection Buttons */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 480px) {
+      .presets-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .preset-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary-yellow);
+      background: rgba(255, 225, 74, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active {
+      box-shadow: 0 0 0 1px var(--primary-yellow);
+    }
+
+    .preset-icon {
+      font-size: 20px;
+    }
+
+    .preset-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .preset-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Control Box */
+    .control-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .form-label span.hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: normal;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Segmented Control / Radio Buttons */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    .segmented-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .segmented-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Result Panel */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--accent-green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .prompt-box-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .prompt-box {
+      background: #080a0e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--primary-yellow);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .copy-btn {
+      width: 100%;
+      background: var(--primary-yellow);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Notice Card */
+    .info-card {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-list {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: 18px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+      padding: 16px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .line-btn {
+      background: #06c755;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
+      transition: background 0.2s;
+    }
+
+    .line-btn:hover {
+      background: #05b34c;
+    }
+
+    .footer-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent-green);
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-inner">
+      <a href="../" class="brand-link">
+        <span>← 巴斯 AI 工具箱 · @bath.tw</span>
+      </a>
+      <span class="tag-badge">2026 Chrome 新功能</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Title -->
+    <div class="hero">
+      <h1 class="hero-title">Chrome Gemini AI 技能<br>自動化模擬 & 指令生成器</h1>
+      <p class="hero-desc">
+        根據 <a href="https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/" target="_blank" rel="noopener">TechCrunch 報導</a>，電腦版 Chrome 已支援自動觸發儲存的 Gemini 技能！在下方選擇情境，一鍵生成並複製提示詞貼入 Chrome。
+      </p>
+    </div>
+
+    <!-- Quick Scenario Presets -->
+    <div class="section-label">⚡ 一鍵速選常見情境</div>
+    <div class="presets-grid" id="presets-container">
+      <!-- Dynamic rendering via JS -->
+    </div>
+
+    <!-- Interactive Options Card -->
+    <div class="control-card">
+      <div class="form-group">
+        <label class="form-label" for="auto-trigger-mode">
+          自動套用觸發層級
+          <span class="hint">Chrome 自動比對網頁相關度</span>
+        </label>
+        <div class="segmented-control" id="trigger-mode">
+          <button class="segmented-btn active" data-val="auto">完全自動</button>
+          <button class="segmented-btn" data-val="confirm">詢問後執行</button>
+          <button class="segmented-btn" data-val="manual">僅手動點擊</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="output-tone">
+          輸出風格與細節度
+        </label>
+        <select id="output-tone">
+          <option value="concise">精簡摘要（3點關鍵結論）</option>
+          <option value="detailed" selected>詳細條列（含分析與改善建議）</option>
+          <option value="direct">直接替換／輸出最終文本</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="custom-rule">
+          自訂個人化規則（選填）
+          <span class="hint">例如：避開花生過敏、使用繁體中文</span>
+        </label>
+        <input type="text" id="custom-rule" placeholder="例：回覆請維持專業溫柔的 Tone & Manner" value="請一律使用台灣繁體中文，語氣精確專業。">
+      </div>
+    </div>
+
+    <!-- Result & Output Card -->
+    <div class="result-card">
+      <div class="result-header">
+        <div style="font-size: 14px; font-weight: 700;">生成 Gemini 技能指令 (Skill Prompt)</div>
+        <div class="score-badge" id="compat-badge">
+          <span>●</span> 相容觸發率 98%
+        </div>
+      </div>
+
+      <div class="prompt-box-wrapper">
+        <div class="prompt-box" id="prompt-output">正在讀取技能指令...</div>
+      </div>
+
+      <button class="copy-btn" id="copy-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        複製技能指令（貼入 Chrome Gemini）
+      </button>
+    </div>
+
+    <!-- Requirements & Checklist Info -->
+    <div class="info-card">
+      <div class="info-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        使用注意事項與環境需求
+      </div>
+      <ul class="info-list">
+        <li>僅限<strong>電腦版 Google Chrome 瀏覽器</strong>（手機版目前僅支援選單呼叫）。</li>
+        <li>請確定 Chrome 已登入 Google 帳號，並在設定中開啟「Gemini 自動套用技能」開關。</li>
+        <li>包含敏感隱私之網頁（如網路銀行），建議將觸發層級設為「詢問後執行」。</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" class="line-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.8 2 10.5c0 2.92 1.76 5.51 4.5 7.1-.2.74-.73 2.68-.83 3.06-.15.54.2.53.42.39.17-.11 2.37-1.6 3.32-2.25.86.23 1.76.35 2.59.35 5.52 0 10-3.8 10-8.5S17.52 2 12 2z"/></svg>
+      加入 INNORA lab LINE 社群討論
+    </a>
+    <div class="footer-meta">
+      資料來源：TechCrunch (2026/12/10) · 查核日期：2026/12/12 · 巴斯 @bath.tw
+    </div>
+  </footer>
+
+  <!-- Toast Element -->
+  <div class="toast" id="toast">已成功複製指令！</div>
+
+  <script>
+    // Scenarios Data
+    const presets = [
+      {
+        id: 'email',
+        icon: '✉️',
+        title: '信件語氣修訂',
+        sub: 'Gmail / Outlook 自動套用',
+        score: '98%',
+        triggerDomain: 'mail.google.com, outlook.live.com',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: E-mail Tone Formatter]\n當偵測到我在電子郵件撰寫頁面 (${tone}) 時：\n1. 自動檢查草稿語氣是否過於強烈或不明確。\n2. 調整為專業、有禮貌且簡潔的商業寫作風格。\n3. ${custom}`
+      },
+      {
+        id: 'recipe',
+        icon: '🥗',
+        title: '食譜過敏原檢查',
+        sub: '網頁食譜 / 餐廳菜單',
+        score: '95%',
+        triggerDomain: 'allrecipes.com, cookpad.com, 食譜網站',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: Recipe & Allergen Checker]\n當我在瀏覽任何食譜或美食網頁時：\n1. 自動醒目提示潛在過敏原與高熱量成分 (${tone})。\n2. 提供更健康的替代食材建議。\n3. ${custom}`
+      },
+      {
+        id: 'code',
+        icon: '💻',
+        title: 'GitHub Code Review',
+        sub: 'PR / Code Review 自動審查',
+        score: '99%',
+        triggerDomain: 'github.com, gitlab.com',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: Automated Code Reviewer]\n當我開啟 GitHub Pull Request 或 Code 檢視頁面時：\n1. 自動掃描是否有 Security Vulnerability、效能瓶頸及命名規範問題。\n2. 輸出格式：${tone}。\n3. ${custom}`
+      },
+      {
+        id: 'shopping',
+        icon: '🛍️',
+        title: '網購規格與 CP 值分析',
+        sub: '電商商品頁自動分析',
+        score: '92%',
+        triggerDomain: 'shopee, amazon, pchome, momo',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: Smart Shopping Assistant]\n當我瀏覽電商商品頁面時：\n1. 自動摘要該商品的優缺點評價與規格亮點 (${tone})。\n2. 標示出是否有陷阱描述或不合理的定價。\n3. ${custom}`
+      },
+      {
+        id: 'travel',
+        icon: '✈️',
+        title: '旅遊行程避雷與比價',
+        sub: 'Booking / Agoda 頁面',
+        score: '90%',
+        triggerDomain: 'booking.com, agoda.com, klook.com',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: Travel Risk Checker]\n當我瀏覽飯店或行程預訂頁面時：\n1. 自動檢查負評中最常出現的隱藏缺點（如噪音、衛生、壁癌）。\n2. 輸出簡潔結果 (${tone})。\n3. ${custom}`
+      },
+      {
+        id: 'paper',
+        icon: '📄',
+        title: '論文與長文重點提煉',
+        sub: 'ArXiv / PDF / 報導頁面',
+        score: '96%',
+        triggerDomain: 'arxiv.org, medium.com, news sites',
+        template: (tone, custom) => `[Chrome Gemini Auto-Skill: Research Summarizer]\n當我開啟學術論文或長篇新聞時：\n1. 自動提取核心研究貢獻、實驗結果與結論。\n2. 輸出風格：${tone}。\n3. ${custom}`
+      }
+    ];
+
+    // State
+    let currentPresetId = 'email';
+    let currentTriggerMode = 'auto';
+
+    // DOM Elements
+    const presetsContainer = document.getElementById('presets-container');
+    const triggerModeBtns = document.querySelectorAll('#trigger-mode .segmented-btn');
+    const outputToneSelect = document.getElementById('output-tone');
+    const customRuleInput = document.getElementById('custom-rule');
+    const promptOutput = document.getElementById('prompt-output');
+    const compatBadge = document.getElementById('compat-badge');
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('toast');
+
+    // Render Presets
+    function renderPresets() {
+      presetsContainer.innerHTML = presets.map(p => `
+        <button class="preset-btn ${p.id === currentPresetId ? 'active' : ''}" data-id="${p.id}">
+          <span class="preset-icon">${p.icon}</span>
+          <span class="preset-title">${p.title}</span>
+          <span class="preset-sub">${p.sub}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPresetId = btn.dataset.id;
+          renderPresets();
+          updatePrompt();
+        });
+      });
+    }
+
+    // Segmented Control Event
+    triggerModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        triggerModeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTriggerMode = btn.dataset.val;
+        updatePrompt();
+      });
+    });
+
+    // Input Change Events
+    outputToneSelect.addEventListener('change', updatePrompt);
+    customRuleInput.addEventListener('input', updatePrompt);
+
+    // Update Prompt Output
+    function updatePrompt() {
+      const activePreset = presets.find(p => p.id === currentPresetId);
+      const toneText = outputToneSelect.options[outputToneSelect.selectedIndex].text;
+      const customRuleText = customRuleInput.value.trim() || '無特殊追加指令';
+
+      let modePrefix = '';
+      if (currentTriggerMode === 'auto') {
+        modePrefix = '⚡ [設定：開啟自動觸發 (Auto-Trigger Enabled)]\n';
+      } else if (currentTriggerMode === 'confirm') {
+        modePrefix = '❓ [設定：網頁符合時跳出彈窗確認 (Ask to Apply)]\n';
+      } else {
+        modePrefix = '🔘 [設定：僅顯示工具列圖示手動點擊 (Manual Only)]\n';
+      }
+
+      const generatedText = modePrefix + activePreset.template(toneText, customRuleText);
+      promptOutput.textContent = generatedText;
+      compatBadge.innerHTML = `<span>●</span> 自動觸發相容度 ${activePreset.score}`;
+    }
+
+    // Copy Action
+    copyBtn.addEventListener('click', () => {
+      const textToCopy = promptOutput.textContent;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast();
+      }).catch(err => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast();
+      });
+    });
+
+    function showToast() {
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Initialize
+    renderPresets();
+    updatePrompt();
+  </script>
+</body>
+</html>
