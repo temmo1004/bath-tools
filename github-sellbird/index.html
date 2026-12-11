@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sellbird 開源開發信神器｜巴斯 AI 工具箱</title>
+<meta name="description" content="Sellbird 開源 AI 開發客戶流程：找公司、找決策者、驗信箱、寫開發信。選情境，一鍵複製提示詞與流程清單。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#0b0d12;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden;
+background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b94a7;padding:6px 0 18px}
+.top a{color:#ffe14a;font-weight:600;padding:8px 0}
+h1{font-size:28px;line-height:1.25;letter-spacing:-.5px}
+h1 span{color:#ffe14a}
+.sub{color:#9aa3b5;font-size:14px;margin:8px 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.badge{font-size:12px;padding:5px 10px;border-radius:99px;background:#131824;border:1px solid #232b3d;color:#b9c2d4}
+.badge b{color:#ffe14a}
+.card{background:#131824;border:1px solid #1f2738;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;color:#8b94a7;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{background:#0f131d;border:1px solid #232b3d;color:#e8ecf4;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;min-height:56px;transition:.15s;font-family:inherit}
+.chip small{display:block;font-weight:400;color:#7d869a;font-size:11px;margin-top:2px}
+.chip.on{border-color:#ffe14a;background:#1c1f10;color:#ffe14a}
+.chip.on small{color:#c9b63c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:#8b94a7;display:block;margin-bottom:6px}
+select{width:100%;background:#0f131d;color:#e8ecf4;border:1px solid #232b3d;border-radius:10px;padding:12px;font-size:15px;font-family:inherit;min-height:48px}
+input[type=range]{width:100%;accent-color:#ffe14a;height:36px}
+.rv{float:right;color:#ffe14a;font-weight:700}
+.sl{margin-top:14px}
+.bar{margin-bottom:12px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar .t b{font-variant-numeric:tabular-nums}
+.track{height:10px;background:#0f131d;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .4s}
+.big{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.big .n{font-size:44px;font-weight:800;color:#ffe14a;line-height:1;font-variant-numeric:tabular-nums}
+.big .u{color:#8b94a7;font-size:14px}
+.verdict{font-size:14px;color:#cfd6e4;margin:8px 0 14px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:10px 0;border-top:1px solid #1f2738;font-size:14px}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:#1c2436;color:#38bdf8;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps li b{color:#fff}
+.steps li span{color:#8b94a7;display:block;font-size:12px}
+pre{background:#0a0d14;border:1px solid #1f2738;border-radius:12px;padding:14px;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#cfe3ff;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.7;max-height:320px;overflow:auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;min-height:52px;margin-top:10px}
+.btn.y{background:#ffe14a;color:#1a1500}
+.btn.g{background:#1a2a20;color:#22c55e;border:1px solid #22c55e55}
+.note{display:flex;gap:10px;background:#0f1d14;border:1px solid #22c55e44;border-radius:12px;padding:12px;font-size:13px;color:#a7e6bd}
+.warn{background:#1c1a0c;border-color:#ffe14a44;color:#f0e29a}
+.foot{margin-top:24px;text-align:center;font-size:12px;color:#6b7488}
+.line{display:flex;align-items:center;justify-content:center;gap:8px;background:#06c755;color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:12px;margin:18px 0 14px;min-height:52px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#22c55e;color:#04200e;padding:12px 20px;border-radius:99px;font-weight:700;font-size:14px;transition:.3s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span>免費 · 免登入</span></div>
+  <h1>Sellbird <span>開源開發信神器</span></h1>
+  <p class="sub">選你的產品情境，立即算出一週開發量，並產生可直接貼給 Claude／ChatGPT 的開發提示詞。</p>
+  <div class="badges">
+    <span class="badge">GitHub 星數破 <b>1 萬</b></span>
+    <span class="badge">本週新增 <b>2 千多</b></span>
+    <span class="badge">預設<b>每封都要你核准</b></span>
+  </div>
+
+  <div class="card">
+    <h2>① 你賣什麼？一鍵選情境</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 微調參數</h2>
+    <div class="row">
+      <div><label>目標客群規模</label>
+        <select id="size"><option value="1">小型店家／工作室</option><option value="2" selected>中小企業</option><option value="3">大型企業</option></select></div>
+      <div><label>開發信語氣</label>
+        <select id="tone"><option value="真誠親切">真誠親切</option><option value="專業精簡" selected>專業精簡</option><option value="輕鬆幽默">輕鬆幽默</option></select></div>
+    </div>
+    <div class="sl"><label>每週想開發的公司數 <span class="rv" id="vN">30</span></label>
+      <input type="range" id="n" min="5" max="100" step="5" value="30"></div>
+    <div class="sl"><label>每天願意花在核准的分鐘數 <span class="rv" id="vM">15</span> 分</label>
+      <input type="range" id="m" min="5" max="60" step="5" value="15"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 即時推估</h2>
+    <div class="big"><span class="n" id="rN">0</span><span class="u">封開發信／週（核准後寄出）</span></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="bar"><div class="t"><span>客群契合度</span><b id="b1v"></b></div><div class="track"><div class="fill" id="b1" style="background:#ffe14a"></div></div></div>
+    <div class="bar"><div class="t"><span>人工核准負擔</span><b id="b2v"></b></div><div class="track"><div class="fill" id="b2" style="background:#22c55e"></div></div></div>
+    <div class="bar"><div class="t"><span>找到決策者難度</span><b id="b3v"></b></div><div class="track"><div class="fill" id="b3" style="background:#38bdf8"></div></div></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 流程清單</h2>
+    <ol class="steps" id="steps"></ol>
+    <button class="btn g" id="cpList">📋 複製流程清單</button>
+  </div>
+
+  <div class="card">
+    <h2>⑤ 直接貼給 AI 的提示詞</h2>
+    <pre id="prompt"></pre>
+    <button class="btn y" id="cpPrompt">📋 一鍵複製提示詞</button>
+  </div>
+
+  <div class="note warn" style="margin-bottom:14px"><span>⚠️</span><span>Sellbird 預設每封信都需你核准才會寄出，按下去的還是你。請遵守《個資法》與反垃圾信規範，勿大量亂寄、並提供退訂方式。</span></div>
+  <div class="note"><span>🔗</span><span>官方專案：github.com/ethanplusai/sellbird（使用你現有的 Claude 或 ChatGPT 方案）。實際安裝步驟請以官方 README 為準。</span></div>
+
+  <a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
+  <div class="foot">巴斯 AI 工具箱 · @bath.tw ｜ 來源查核日期 2026/12/12</div>
+</div>
+<div class="toast" id="toast">已複製 ✓</div>
+
+<script>
+const S=[
+{k:"saas",n:"SaaS 軟體",d:"賣訂閱制產品",who:"正在用競品或手動流程的公司",role:"產品負責人／營運主管",fit:85,diff:55,pain:"還在用試算表或舊系統處理流程"},
+{k:"agency",n:"代理商／接案",d:"設計、行銷、開發",who:"剛募資或快速擴張、缺人手的品牌",role:"行銷長／創辦人",fit:70,diff:45,pain:"內部人力不足、行銷成效不穩"},
+{k:"b2b",n:"B2B 製造／批發",d:"賣給企業的實體商品",who:"有採購需求的中型廠商",role:"採購主管／廠長",fit:60,diff:70,pain:"供應商不穩、成本壓力大"},
+{k:"consult",n:"顧問／培訓",d:"課程、教練、諮詢",who:"正在導入新制度或轉型的團隊",role:"人資主管／部門主管",fit:65,diff:50,pain:"團隊技能落差、轉型卡關"},
+{k:"local",n:"在地服務",d:"裝修、清潔、維修",who:"附近的商辦與店家",role:"店長／負責人",fit:55,diff:30,pain:"現有廠商服務品質不穩"},
+{k:"free",n:"自由工作者",d:"接案個人品牌",who:"沒有內部團隊的新創或小公司",role:"創辦人",fit:75,diff:35,pain:"需要外包但找不到合適對象"}
+];
+let cur=S[0];
+const $=id=>document.getElementById(id);
+$("chips").innerHTML=S.map((s,i)=>`<button class="chip${i?"":" on"}" data-i="${i}">${s.n}<small>${s.d}</small></button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cur=S[b.dataset.i];[...document.querySelectorAll(".chip")].forEach(c=>c.classList.toggle("on",c===b));go()};
+["size","tone","n","m"].forEach(i=>$(i).oninput=go);
+function go(){
+  const size=+$("size").value,tone=$("tone").value,n=+$("n").value,m=+$("m").value;
+  $("vN").textContent=n;$("vM").textContent=m;
+  // 假設每封審核約 1.5 分鐘（可自行調整），一週 7 天
+  const cap=Math.floor(m*7/1.5);
+  const sent=Math.min(n,cap);
+  const fit=Math.max(20,Math.min(98,cur.fit+(size===2?8:size===1?-4:-6)));
+  const load=Math.min(100,Math.round(n*1.5/(m*7)*100));
+  const diff=Math.max(15,Math.min(95,cur.diff+(size-2)*15));
+  $("rN").textContent=sent;
+  $("verdict").textContent=n>cap?`你每天 ${m} 分鐘只夠核准約 ${cap} 封，建議把開發數降到 ${cap} 或加長核准時間。`:`節奏剛好：每天 ${m} 分鐘核准完 ${n} 封沒問題，還有餘裕。`;
+  [["b1",fit],["b2",load],["b3",diff]].forEach(([id,v])=>{$(id).style.width=v+"%";$(id+"v").textContent=v+"%"});
+  const steps=[
+    ["找出需要你產品的公司",`鎖定「${cur.who}」，規模：${["","小型","中小型","大型"][size]}`],
+    ["揪出真正拍板的人",`優先找：${cur.role}`],
+    ["驗證信箱","寄出前先驗證，降低退信與被封風險"],
+    ["寫客製開發信",`語氣「${tone}」，切入痛點：${cur.pain}`],
+    ["你逐封核准","預設每封都要你按下才寄，不會自動亂寄"],
+    ["處理回信","整理回覆，由你決定下一步"]
+  ];
+  $("steps").innerHTML=steps.map(s=>`<li><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("");
+  window._list=steps.map((s,i)=>`${i+1}. ${s[0]}：${s[1]}`).join("\n");
+  window._prompt=`你是我的 B2B 開發助理。請依下列設定，幫我規劃本週開發。
+
+【我賣的東西】${cur.n}（${cur.d}）
+【目標客戶】${cur.who}，規模：${["","小型","中小型","大型"][size]}
+【要找的決策者】${cur.role}
+【客戶常見痛點】${cur.pain}
+【本週目標】${sent} 家公司
+【開發信語氣】${tone}
+
+請依序：
+1. 列出符合條件的公司特徵與搜尋關鍵字
+2. 每家公司建議的決策者職稱
+3. 提醒我寄出前驗證信箱
+4. 為每家寫一封 120 字內的客製開發信，開頭點出對方公司的具體情況，結尾只問一個簡單問題
+5. 所有信件先給我審閱，我核准前不要寄出
+6. 信末附上退訂方式，並遵守個資法與反垃圾信規範`;
+  $("prompt").textContent=window._prompt;
+}
+function cp(t){
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{
+    const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();
+  }).finally(()=>{const e=$("toast");e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1600)});
+}
+$("cpList").onclick=()=>cp(window._list);
+$("cpPrompt").onclick=()=>cp(window._prompt);
+go();
+</script>
+</body>
+</html>
