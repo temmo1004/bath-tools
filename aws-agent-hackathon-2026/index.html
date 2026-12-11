@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS 4 萬美元 AI Agent 黑客松｜參賽構想體檢器 · 巴斯 AI 工具箱</title>
+<meta name="description" content="AWS 官方 Devpost AI Agent 黑客松，總獎金 4 萬美元。選一個辦公室痛點，即時產出 Agent 架構建議、評分與可複製的參賽清單。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0d12;--card:#131824;--line:#232b3d;--y:#ffe14a;--g:#22c55e;--c:#38bdf8;--t:#e8ecf5;--m:#8b95ab;--r:#f87171}
+html{scroll-behavior:smooth}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:var(--t);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;align-items:center;min-height:44px}
+.top a{color:var(--m);text-decoration:none;font-size:14px;padding:10px 0}
+.top a:hover{color:var(--y)}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.3px}
+h1 em{font-style:normal;color:var(--y)}
+.sub{color:var(--m);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--y);line-height:1.2}
+.kpi span{font-size:12px;color:var(--m)}
+h2{font-size:13px;color:var(--m);font-weight:600;letter-spacing:1px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0f1320;color:var(--t);font-size:15px;padding:8px 10px;cursor:pointer;text-align:left;font-family:inherit;transition:.15s}
+.chip small{display:block;color:var(--m);font-size:11px}
+.chip.on{border-color:var(--y);background:rgba(255,225,74,.1);color:var(--y)}
+.chip.on small{color:#c9b43a}
+label{display:block;font-size:14px;color:var(--m);margin:12px 0 6px}
+select{width:100%;min-height:48px;background:#0f1320;color:var(--t);border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--m) 50%),linear-gradient(135deg,var(--m) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+input[type=range]{width:100%;height:44px;accent-color:var(--y)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row b{color:var(--y)}
+.bar{margin:10px 0}
+.bar .row{font-size:14px;margin-bottom:4px}
+.track{height:10px;background:#0f1320;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;width:0;border-radius:6px;transition:width .4s}
+.total{text-align:center;padding:8px 0 4px}
+.total b{font-size:54px;line-height:1;color:var(--y)}
+.total span{display:block;font-size:14px;color:var(--m);margin-top:4px}
+.verdict{font-size:15px;text-align:center;margin-top:4px}
+ul.flow{list-style:none;counter-reset:s}
+ul.flow li{counter-increment:s;position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed var(--line);font-size:15px}
+ul.flow li:last-child{border:0}
+ul.flow li:before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#04121a;font-weight:700;font-size:13px;text-align:center;line-height:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(56,189,248,.12);color:var(--c);border:1px solid rgba(56,189,248,.3)}
+.tip{font-size:14px;color:var(--m);margin-top:8px}
+.tip b{color:var(--g)}
+.warn{color:var(--r)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn.y{background:var(--y);color:#1a1500}
+.btn.g{background:var(--g);color:#04130a}
+.btn.o{background:transparent;color:var(--t);border:1px solid var(--line);margin-top:8px}
+.note{font-size:12px;color:var(--m);line-height:1.6;margin-top:10px}
+footer{text-align:center;color:var(--m);font-size:12px;margin-top:20px}
+footer .btn{margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></div>
+  <h1>AWS 4 萬美元<br><em>AI Agent 黑客松</em> 構想體檢器</h1>
+  <p class="sub">選一個辦公室痛點，馬上看到 Agent 流程、架構建議與評分，再一鍵複製成參賽清單。</p>
+
+  <div class="kpi">
+    <div><b>$40,000</b><span>總獎金（美元）</span></div>
+    <div><b id="days">--</b><span>距收件截止（天）</span></div>
+    <div><b>01/20</b><span>收件截止日</span></div>
+  </div>
+
+  <div class="card">
+    <h2>① 你要解哪個辦公室痛點？</h2>
+    <div class="grid" id="scn"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 微調你的 Agent 設計</h2>
+    <label for="mode">Agent 架構</label>
+    <select id="mode">
+      <option value="0">單一 Agent（一個大腦包辦）</option>
+      <option value="1" selected>多 Agent 分工（接收／判斷／執行）</option>
+      <option value="2">協調者＋專家 Agent（Orchestrator）</option>
+    </select>
+    <label for="human">人類審核節點</label>
+    <select id="human">
+      <option value="0">全自動，不經人手</option>
+      <option value="1" selected>只在關鍵／高風險步驟請人確認</option>
+      <option value="2">每一步都要人確認</option>
+    </select>
+    <label for="tools">整合的外部工具／資料源數量：<b id="tv" style="color:var(--y)">3</b></label>
+    <input type="range" id="tools" min="1" max="8" value="3">
+  </div>
+
+  <div class="card">
+    <h2>③ 你的參賽體檢結果</h2>
+    <div class="total"><b id="tot">0</b><span>構想完整度（滿分 100）</span></div>
+    <p class="verdict" id="vd"></p>
+    <div id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 建議的 Agent 流程</h2>
+    <p class="tip" id="pain" style="margin:0 0 8px"></p>
+    <ul class="flow" id="flow"></ul>
+    <h2 style="margin-top:12px">可考慮搭配的 AWS 技術（依你的選擇自動調整）</h2>
+    <div class="tags" id="aws"></div>
+    <p class="tip" id="demo"></p>
+  </div>
+
+  <button class="btn y" id="copy">📋 一鍵複製參賽構想清單</button>
+  <a class="btn o" href="https://awspartnerautomation.devpost.com/" target="_blank" rel="noopener">前往官方 Devpost 頁面報名／看規則 ↗</a>
+  <p class="note">⚠️ 本工具為巴斯整理的構想輔助，評分是依你選項計算的參考值，不代表官方評審標準。獎金細項、參賽資格與必用技術，請務必以官方 Devpost 頁面為準。截止日以影片所述「隔年一月二十號」整理為 2027/01/20，請再次核對官方頁面。</p>
+
+  <footer>
+    <a class="btn g" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
+    <div>來源查核日期 2026/12/12 ｜ 資料來源：AWS 官方 Devpost</div>
+    <div style="margin-top:4px">巴斯 AI 工具箱 · @bath.tw</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+var S=[
+{n:"客服信件分流",s:"自動分類回覆",pain:"客服信件堆成山，人工分類又慢又容易漏。",pr:82,dm:85,
+ flow:["接收：Agent 讀取新進客服信件","判斷：分類成退款／技術／詢價並評估急迫度","查詢：到訂單或知識庫找答案","執行：草擬回覆，高風險案件轉人處理","回報：寫入工單並統計處理結果"],
+ aws:["Amazon Bedrock","AWS Lambda","Amazon SES","Amazon DynamoDB"],demo:"Demo 建議：現場丟三封不同類型的信，看 Agent 即時分流與回覆。"},
+{n:"會議紀錄轉待辦",s:"自動追蹤負責人",pain:"會開完沒人記得誰要做什麼，後續全靠催。",pr:85,dm:78,
+ flow:["接收：上傳會議逐字稿或錄音","判斷：抽出決議、負責人、期限","整合：建立任務到專案管理工具","提醒：到期前自動通知負責人","回報：週報彙整未完成項目"],
+ aws:["Amazon Transcribe","Amazon Bedrock","AWS Step Functions","Amazon SNS"],demo:"Demo 建議：播一段真實會議，十秒內長出待辦清單。"},
+{n:"報帳發票處理",s:"收據自動對帳",pain:"每月報帳要逐張核對發票，財務最痛。",pr:88,dm:80,
+ flow:["接收：員工拍照上傳收據","判斷：辨識金額、日期、品項","核對：比對公司報銷政策","執行：合規者自動送出，異常請財務確認","回報：產出月度對帳表"],
+ aws:["Amazon Textract","Amazon Bedrock","AWS Lambda","Amazon S3"],demo:"Demo 建議：一張合規、一張超標，展示兩種不同處理路徑。"},
+{n:"履歷初篩",s:"職缺比對排序",pain:"HR 每天讀上百份履歷，容易漏掉好人才。",pr:80,dm:72,
+ flow:["接收：匯入履歷與職缺需求","判斷：抽取經歷並比對條件","排序：產出推薦名單與理由","把關：涉及錄取的判斷必須由人決定","回報：寄出面試邀約草稿"],
+ aws:["Amazon Bedrock","Amazon Textract","Amazon DynamoDB","AWS Step Functions"],demo:"Demo 建議：強調人類最終決定，避免偏見與合規疑慮。"},
+{n:"採購比價",s:"多家報價整理",pain:"採購要一家家要報價、整理成表，耗時又易錯。",pr:76,dm:74,
+ flow:["接收：輸入採購需求與預算","詢價：自動向多個供應商發信","整理：把回覆的報價統一成比較表","建議：依價格與交期推薦並說明","核准：超過額度需主管確認"],
+ aws:["Amazon Bedrock","Amazon SES","AWS Lambda","Amazon EventBridge"],demo:"Demo 建議：同時展示三家報價自動變成一張比較表。"},
+{n:"業務報價單",s:"客戶需求轉報價",pain:"業務把客戶需求手動轉成報價單，來回改很多輪。",pr:78,dm:82,
+ flow:["接收：讀取客戶需求信或訪談紀錄","判斷：對應產品與定價規則","生成：產出報價單草稿","把關：折扣超過門檻需主管簽核","回報：寄出並追蹤客戶開信狀態"],
+ aws:["Amazon Bedrock","AWS Lambda","Amazon S3","Amazon API Gateway"],demo:"Demo 建議：一段口語需求，直接變成格式完整的報價 PDF。"}
+];
+var cur=1,$=function(i){return document.getElementById(i)};
+var box=$("scn");
+S.forEach(function(x,i){
+  var b=document.createElement("button");b.className="chip";b.type="button";
+  b.innerHTML=x.n+"<small>"+x.s+"</small>";
+  b.onclick=function(){cur=i;render()};
+  box.appendChild(b);
+});
+var BARS=[["痛點真實度","#ffe14a"],["架構紮實度","#38bdf8"],["可展示性","#22c55e"],["風險控管","#f59e0b"]];
+var last="";
+function clamp(v){return Math.max(0,Math.min(100,Math.round(v)))}
+function calc(){
+  var s=S[cur],m=+$("mode").value,h=+$("human").value,t=+$("tools").value;
+  var arch=40+m*14+Math.min(t,6)*4-(t>6?(t-6)*4:0);
+  var risk=h==0?25:h==1?85:60;
+  var demo=s.dm+(m==2?-4:2)+(h==2?-8:0)-(t>5?(t-5)*3:0);
+  var pain=s.pr+(t>=3?4:-4);
+  return [clamp(pain),clamp(arch),clamp(demo),clamp(risk)];
+}
+function render(){
+  var s=S[cur],sc=calc(),m=+$("mode").value,h=+$("human").value,t=+$("tools").value;
+  [].forEach.call(box.children,function(c,i){c.className="chip"+(i==cur?" on":"")});
+  $("tv").textContent=t;
+  var tot=clamp(sc[0]*.25+sc[1]*.3+sc[2]*.2+sc[3]*.25);
+  $("tot").textContent=tot;
+  $("vd").innerHTML=tot>=80?'<span style="color:#22c55e">🔥 構想很有競爭力，接著把 Demo 做到順</span>':tot>=65?'<span style="color:#ffe14a">👍 方向對了，補強最低分的那一項</span>':'<span class="warn">⚠️ 還太鬆，先拉高架構與風險控管</span>';
+  $("bars").innerHTML=BARS.map(function(b,i){return '<div class="bar"><div class="row"><span>'+b[0]+'</span><b>'+sc[i]+'</b></div><div class="track"><div class="fill" style="width:'+sc[i]+'%;background:'+b[1]+'"></div></div></div>'}).join("");
+  $("pain").innerHTML="🎯 <b>痛點：</b>"+s.pain;
+  var fl=s.flow.slice();
+  if(h==0)fl.push("⚠️ 目前為全自動，建議至少加一個人工確認點");
+  if(m==2)fl.unshift("協調：Orchestrator 把任務拆給各專家 Agent");
+  $("flow").innerHTML=fl.map(function(f){return "<li>"+f+"</li>"}).join("");
+  var aws=s.aws.slice(0,Math.min(s.aws.length,Math.max(2,t)));
+  if(t>=5)aws.push("Amazon CloudWatch");
+  $("aws").innerHTML=aws.map(function(a){return '<span class="tag">'+a+'</span>'}).join("");
+  var tip=s.demo;
+  if(t>6)tip+=" ⚠️ 整合超過 6 個工具，Demo 容易翻車，建議先砍到核心。";
+  if(sc[3]<50)tip+=" ⚠️ 風險控管偏低，評審會問『出錯誰負責』。";
+  $("demo").innerHTML=tip;
+  var M=["單一 Agent","多 Agent 分工","協調者＋專家 Agent"],H=["全自動","關鍵步驟人工確認","每步人工確認"];
+  last="【AWS AI Agent 黑客松 參賽構想清單】\n"
+   +"痛點場景：" +s.n+"（"+s.pain+"）\n"
+   +"Agent 架構："+M[m]+"\n人類審核："+H[h]+"\n整合工具數："+t+"\n"
+   +"構想完整度："+tot+"/100（痛點"+sc[0]+"｜架構"+sc[1]+"｜展示"+sc[2]+"｜風控"+sc[3]+"）\n\n"
+   +"Agent 流程：\n"+fl.map(function(f,i){return (i+1)+". "+f}).join("\n")
+   +"\n\n可考慮的 AWS 技術："+aws.join("、")
+   +"\n\n報名前待辦：\n□ 讀完官方 Devpost 規則與必用技術\n□ 確認收件截止日（影片整理為 2027/01/20）\n□ 錄製 Demo 影片\n□ 寫好架構圖與說明\n□ 在截止前提早送件\n\n官方頁面：https://awspartnerautomation.devpost.com/\n工具：巴斯 AI 工具箱 @bath.tw";
+}
+["mode","human","tools"].forEach(function(i){$(i).addEventListener("input",render)});
+$("copy").onclick=function(){
+  var b=this,ok=function(){b.textContent="✅ 已複製，貼到筆記就能用";setTimeout(function(){b.textContent="📋 一鍵複製參賽構想清單"},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(ok,fb)}else fb();
+  function fb(){var a=document.createElement("textarea");a.value=last;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);ok()}
+};
+var d=Math.ceil((new Date(2027,0,20,23,59)-new Date())/864e5);
+$("days").textContent=d>0?d:"已截止";
+render();
+})();
+</script>
+</body>
+</html>
