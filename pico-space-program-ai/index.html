@@ -3,194 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>用 AI 做 AR App 搶 5.1 萬美元｜PICO Build with AI 參賽規劃器</title>
-<meta name="description" content="PICO Build with AI 大賽參賽規劃器：選情境、算時間、複製給 AI 寫程式代理的指令與交件清單。">
+<title>PICO Build with AI 參賽準備度試算｜巴斯 AI 工具箱</title>
+<meta name="description" content="用 AI 做 AR/空間應用搶 5.1 萬美元：一鍵檢查你的參賽資格、技術與時間準備度，並複製給 AI 寫程式代理的開工指令。">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0d12;--card:#131824;--line:#232b3d;--tx:#e8ecf5;--mute:#8d97ad;--y:#ffe14a;--g:#22c55e;--c:#38bdf8;--r:#f87171}
+*{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:#0b0d12;color:#e8ecf4;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh;overflow-x:hidden;
-background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:20px}
-.top a{color:#ffe14a;text-decoration:none;font-weight:600;padding:8px 0}
-h1{font-size:clamp(26px,7vw,38px);line-height:1.25;letter-spacing:-.02em;margin-bottom:10px}
-h1 em{font-style:normal;color:#ffe14a}
-.lead{color:#9aa4b8;font-size:15px;margin-bottom:18px}
-.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:13px;color:#9aa4b8;font-weight:600;letter-spacing:.08em;margin-bottom:12px}
+body{background:#0b0d12;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;color:var(--tx);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.top a{color:var(--mute);text-decoration:none;font-size:14px}
+.top a:hover{color:var(--y)}
+h1{font-size:clamp(24px,6.5vw,34px);line-height:1.25;margin:18px 0 8px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--y)}
+.lead{color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.card h2{font-size:15px;color:var(--y);margin-bottom:10px;font-weight:600}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fact{background:#0f131d;border:1px solid #232b3d;border-radius:12px;padding:12px}
-.fact b{display:block;font-size:22px;color:#ffe14a;line-height:1.2}
-.fact span{font-size:12.5px;color:#9aa4b8}
-.fact.g b{color:#22c55e}.fact.c b{color:#38bdf8}
+.fact{background:#0e121c;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact b{display:block;font-size:20px;color:var(--y)}
+.fact span{font-size:12px;color:var(--mute)}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{min-height:52px;background:#0f131d;color:#e8ecf4;border:1px solid #2a3350;border-radius:12px;padding:8px 10px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;line-height:1.35}
-.chip small{display:block;font-weight:400;color:#9aa4b8;font-size:12px}
-.chip.on{border-color:#ffe14a;background:#1d1c10;color:#ffe14a}
-.chip:focus-visible,select:focus-visible,input:focus-visible,.btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
-label.f{display:block;font-size:14px;color:#9aa4b8;margin:14px 0 6px}
-select{width:100%;min-height:48px;background:#0f131d;color:#e8ecf4;border:1px solid #2a3350;border-radius:12px;padding:0 12px;font:inherit}
-input[type=range]{width:100%;height:36px;accent-color:#ffe14a}
-.val{color:#ffe14a;font-weight:700}
+.chip{min-height:48px;background:#0e121c;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;text-align:left;line-height:1.35}
+.chip[aria-pressed=true]{border-color:var(--y);background:#ffe14a1a;color:var(--y)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+select{width:100%;min-height:46px;background:#0e121c;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:15px}
+input[type=range]{width:100%;height:36px;accent-color:var(--y)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.val{color:var(--y);font-weight:600;font-size:14px}
 .bar{margin:12px 0}
-.bar .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
-.bar .t{height:10px;background:#0f131d;border-radius:99px;overflow:hidden;border:1px solid #232b3d}
-.bar .t i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s}
-.big{font-size:20px;font-weight:700;line-height:1.4;margin-bottom:6px}
-.big em{font-style:normal;color:#ffe14a}
-.tip{color:#9aa4b8;font-size:14px}
-.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #1d2435;cursor:pointer;font-size:15px}
-.ck:first-of-type{border-top:0}
-.ck input{width:22px;height:22px;margin-top:2px;accent-color:#22c55e;flex:none}
-.ck small{display:block;color:#9aa4b8;font-size:12.5px}
-pre{background:#0b0e16;border:1px solid #232b3d;border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#cfd7e6;max-height:300px;overflow:auto}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;margin-top:10px}
-.btn.y{background:#ffe14a;color:#161200}
-.btn.g{background:#22c55e;color:#04140a}
-.btn.o{background:transparent;color:#38bdf8;border:1px solid #38bdf8}
-.note{font-size:12.5px;color:#7d889e;margin-top:10px}
-footer{text-align:center;color:#7d889e;font-size:13px;margin-top:22px}
-footer .btn{margin-bottom:12px}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.track{height:10px;background:#0e121c;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;width:0;border-radius:9px;transition:width .35s,background .35s}
+.verdict{font-size:18px;font-weight:700;margin:4px 0 2px}
+.cd{font-size:14px;color:var(--c)}
+ul.todo{list-style:none;padding:0}
+ul.todo li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+ul.todo li:last-child{border:0}
+ul.todo li::before{content:"▸";position:absolute;left:6px;color:var(--y)}
+ul.todo li.warn::before{content:"!";color:var(--r);font-weight:700}
+ul.todo li.ok::before{content:"✓";color:var(--g)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0e121c;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;font-size:15px}
+.btn.p{background:var(--y);color:#0b0d12;border-color:var(--y)}
+.btn.g{background:var(--g);color:#06210f;border-color:var(--g)}
+.btn.c{border-color:var(--c);color:var(--c)}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+footer{margin-top:24px;text-align:center;color:var(--mute);font-size:13px}
+footer .btn{margin:12px auto 10px;max-width:360px}
+@media(min-width:600px){.chips{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span style="color:#7d889e">免費小工具</span></div>
-
+<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></div>
 <h1>用 AI 做 AR App<br>搶 <em>5.1 萬美元</em></h1>
-<p class="lead">PICO Build with AI 大賽參賽規劃器。選你的狀況，立刻算出該做多大、每週要投入多久，並一鍵複製給 AI 寫程式代理的指令。</p>
+<p class="lead">PICO Build with AI 大賽。沒寫過 Kotlin 也能參加，點一下情境，馬上看你的準備度與下一步。</p>
 
 <div class="card">
-<h2>大賽重點（影片整理）</h2>
+<h2>大賽重點（來源：官方 Devpost）</h2>
 <div class="facts">
 <div class="fact"><b>US$51,000</b><span>現金獎總額</span></div>
-<div class="fact c"><b id="days">--</b><span>距離 2027/02/01 截止</span></div>
-<div class="fact g"><b>免頭盔</b><span>用 PICO 模擬器測試</span></div>
-<div class="fact"><b>18 歲以上</b><span>大部分國家地區可報名</span></div>
+<div class="fact"><b>免頭盔</b><span>PICO 模擬器測試</span></div>
+<div class="fact"><b>線上交件</b><span>作品須能在模擬器跑</span></div>
+<div class="fact"><b>需合格隊伍</b><span>台灣人不能單獨報名</span></div>
 </div>
-<p class="note">作品必須能在模擬器跑起來才算數，線上交件。確切規則、時區與獎項細節請以官方頁面為準。</p>
+<p class="note">截止：美西時間 2027/2/1 中午（約台灣時間 2027/2/2 凌晨 4:00）。獎金只發給有資格的隊友。</p>
 </div>
 
 <div class="card">
-<h2>① 你是哪種情況？（點一下）</h2>
+<h2>① 一鍵速選你的情境</h2>
 <div class="chips" id="chips"></div>
+</div>
 
-<label class="f" for="agent">你用的 AI 寫程式代理</label>
-<select id="agent">
-<option>Claude Code</option><option>Cursor</option><option>Codex</option><option>Gemini CLI</option><option>其他 AI 寫程式代理</option>
+<div class="card">
+<h2>② 微調</h2>
+<label for="team">隊伍狀態</label>
+<select id="team">
+<option value="0">還沒有隊伍</option>
+<option value="1">有隊伍，但隊友都沒有參賽資格</option>
+<option value="2">已加入有資格的隊伍／有合格隊友</option>
 </select>
-
-<label class="f" for="lang">想用的開發語言</label>
-<select id="lang"><option>Kotlin</option><option>C#</option><option>讓 AI 依官方文件決定</option></select>
-
-<label class="f" for="hrs">每週可投入：<span class="val" id="hv"></span> 小時</label>
-<input type="range" id="hrs" min="1" max="30" value="6">
+<label for="exp">程式經驗</label>
+<select id="exp">
+<option value="0">完全沒寫過 Kotlin／Android</option>
+<option value="1">會一點程式</option>
+<option value="2">熟 Android／Kotlin</option>
+</select>
+<label for="ai">AI 寫程式代理</label>
+<select id="ai">
+<option value="0">還沒有</option>
+<option value="1">有（Claude Code／Cursor 等）</option>
+</select>
+<div class="row"><label for="hrs" style="margin-bottom:0">每週可投入時數</label><span class="val" id="hv"></span></div>
+<input type="range" id="hrs" min="2" max="40" step="1" value="10">
 </div>
 
-<div class="card">
-<h2>② 即時評估</h2>
-<div class="big" id="verdict"></div>
-<div class="tip" id="scope"></div>
-<div class="bar"><div class="l"><span>時間充裕度</span><b id="s1v"></b></div><div class="t"><i id="s1" style="background:#ffe14a"></i></div></div>
-<div class="bar"><div class="l"><span>技術門檻（越高越輕鬆）</span><b id="s2v"></b></div><div class="t"><i id="s2" style="background:#38bdf8"></i></div></div>
-<div class="bar"><div class="l"><span>交件就緒度</span><b id="s3v"></b></div><div class="t"><i id="s3" style="background:#22c55e"></i></div></div>
+<div class="card" aria-live="polite">
+<h2>③ 你的準備度</h2>
+<div class="verdict" id="verdict"></div>
+<div class="cd" id="cd"></div>
+<div class="bar"><div class="t"><span>參賽資格</span><b id="s1"></b></div><div class="track"><div class="fill" id="f1"></div></div></div>
+<div class="bar"><div class="t"><span>技術可行（含 AI 輔助）</span><b id="s2"></b></div><div class="track"><div class="fill" id="f2"></div></div></div>
+<div class="bar"><div class="t"><span>時間充裕度</span><b id="s3"></b></div><div class="track"><div class="fill" id="f3"></div></div></div>
+<p class="note">分數是巴斯的粗估參考，不是官方評分；資格以官方規則為準。</p>
+<ul class="todo" id="todo"></ul>
+<div class="btns">
+<button class="btn p" id="cp1">複製下一步清單</button>
+<button class="btn g" id="cp2">複製 AI 代理開工指令</button>
 </div>
-
-<div class="card">
-<h2>③ 交件前檢查清單（勾選）</h2>
-<div id="cks"></div>
-</div>
-
-<div class="card">
-<h2>④ 複製給 AI 的指令</h2>
-<pre id="prompt"></pre>
-<button class="btn y" id="cp1">複製指令</button>
-<button class="btn o" id="cp2">複製清單與時程</button>
-<a class="btn g" href="https://pico-space-program.devpost.com/" target="_blank" rel="noopener">前往官方頁面報名</a>
-<p class="note" id="msg" role="status"></p>
+<a class="btn c" style="margin-top:8px" href="https://pico-space-program.devpost.com/" target="_blank" rel="noopener">前往官方 Devpost 看規則 ↗</a>
 </div>
 
 <footer>
+<div>想一起組隊、交流 AI 做空間應用？</div>
 <a class="btn g" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
-來源：<a href="https://pico-space-program.devpost.com/" target="_blank" rel="noopener" style="color:#38bdf8">PICO Build with AI（Devpost）</a><br>
-來源查核日期 2026/12/12 · 巴斯 AI 工具箱 · @bath.tw
+<div>來源查核日期 2026/12/12 · 巴斯 AI 工具箱 · @bath.tw</div>
 </footer>
 </div>
 
 <script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-// 情境：exp 技術底子(0-100)、lang 建議語言、note 提醒
-var S=[
-{n:"完全沒寫過程式",s:"全部交給 AI",exp:15,lang:2,note:"請 AI 每一步都解釋，並先做最小可跑版本。"},
-{n:"會一點 Kotlin",s:"Android 背景",exp:60,lang:0,note:"你能看懂 AI 產出的程式，多花時間在創意與測試。"},
-{n:"會 C# / Unity",s:"遊戲或 XR 背景",exp:70,lang:1,note:"把時間留給互動設計與模擬器實測。"},
-{n:"沒有 PICO 頭盔",s:"只用模擬器",exp:40,lang:2,note:"大賽以模擬器測試為準，不需要頭盔也能交件。"},
-{n:"只有週末",s:"時間很少",exp:40,lang:2,note:"縮小範圍：只做一個核心互動，其他全砍。"},
-{n:"想拚高分",s:"願意投入時間",exp:55,lang:2,note:"完成度優先，再追求特色。評分標準請看官方頁面。"}
-];
-var C=[
-["確認年滿 18 歲、所在地可參加","看官方頁面的資格與地區說明"],
-["在 Devpost 完成報名","官方頁面為準"],
-["安裝並跑通 PICO 模擬器","作品要能在模擬器運作才算數"],
-["完成一個可操作的 AR 核心互動","先求能跑，再求好看"],
-["在模擬器錄下操作畫面","交件通常需要示範影片，細節看官方規定"],
-["寫好專案說明與使用的 AI 工具","誠實列出 AI 協助的部分"],
-["提早 3 天交件，不要卡在最後一天","2027/02/01 截止，時區以官方為準"]
-];
-var cur=0,done=C.map(function(){return false});
-var chips=$("chips");
-S.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className="chip";b.innerHTML=x.n+"<small>"+x.s+"</small>";b.onclick=function(){cur=i;$("lang").selectedIndex=x.lang;if(i==4)$("hrs").value=3;render()};chips.appendChild(b)});
-var cks=$("cks");
-C.forEach(function(x,i){var l=document.createElement("label");l.className="ck";l.innerHTML='<input type="checkbox"><span>'+x[0]+'<small>'+x[1]+'</small></span>';l.firstChild.onchange=function(){done[i]=this.checked;render()};cks.appendChild(l)});
-
-function daysLeft(){var d=new Date(2027,1,1,23,59,59);return Math.max(0,Math.ceil((d-new Date())/864e5))}
-function setBar(k,v){$(k).style.width=v+"%";$(k+"v").textContent=v+"%"}
-function plan(){
- var dl=daysLeft(),wk=dl/7,h=+$("hrs").value,tot=Math.round(wk*h),s=S[cur];
- var tier=tot<8?"極小概念 demo：一個畫面、一個互動":tot<25?"單一場景：一個完整可玩的 AR 互動":"多場景：核心互動＋成就或關卡＋收尾打磨";
- return{dl:dl,wk:wk,h:h,tot:tot,tier:tier,s:s};
-}
+const DEADLINE=Date.UTC(2027,1,1,20,0,0); // 美西 2027/2/1 12:00 PST = UTC 20:00
+const $=id=>document.getElementById(id);
+const presets=[
+{n:"🇹🇼 台灣個人開發者",t:0,e:1,a:1,h:10},
+{n:"🤝 有台灣隊友",t:1,e:1,a:1,h:10},
+{n:"✅ 已有合格隊伍",t:2,e:1,a:1,h:10},
+{n:"🌱 完全沒寫過程式",t:0,e:0,a:1,h:8},
+{n:"🥽 沒有 PICO 頭盔",t:2,e:1,a:1,h:10},
+{n:"⏰ 想衝刺（每週 30 小時）",t:2,e:1,a:1,h:30},
+{n:"🧑‍💻 Android 老手",t:2,e:2,a:1,h:15},
+{n:"😴 沒 AI 代理沒時間",t:0,e:0,a:0,h:3}];
+const chips=$("chips");
+presets.forEach((p,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=p.n;b.setAttribute("aria-pressed","false");
+b.onclick=()=>{$("team").value=p.t;$("exp").value=p.e;$("ai").value=p.a;$("hrs").value=p.h;
+[...chips.children].forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");render()};
+chips.appendChild(b)});
+["team","exp","ai","hrs"].forEach(id=>$(id).addEventListener("input",()=>{[...chips.children].forEach(c=>c.setAttribute("aria-pressed","false"));render()}));
+const col=s=>s>=70?"var(--g)":s>=40?"var(--y)":"var(--r)";
+let plan="",prompt="";
 function render(){
- var p=plan();
- $("days").textContent=p.dl>0?p.dl+" 天":"已截止";
- $("hv").textContent=p.h;
- Array.prototype.forEach.call(chips.children,function(c,i){c.className="chip"+(i==cur?" on":"")});
- var t1=Math.min(100,Math.round(p.tot/40*100));
- var ok=done.filter(Boolean).length,t3=Math.round(ok/C.length*100);
- setBar("s1",t1);setBar("s2",p.s.exp);setBar("s3",t3);
- $("verdict").innerHTML=p.dl?"還有 <em>"+p.dl+"</em> 天，每週 "+p.h+" 小時，約可投入 <em>"+p.tot+"</em> 小時":"本次大賽已過截止日，可關注下一屆";
- $("scope").textContent=p.dl?"建議範圍：「"+p.tier+"」。"+p.s.note:"";
- $("prompt").textContent=mkPrompt(p);
-}
-function mkPrompt(p){
- var g=$("agent").value,L=$("lang").value,s=p.s;
- return "你是 "+g+"，要協助我參加 PICO Build with AI 大賽（官方頁面：https://pico-space-program.devpost.com/）。\n\n"+
-"我的背景：" + s.n + "；每週約 "+p.h+" 小時；截止日 2027/02/01，剩 "+p.dl+" 天。\n"+
-"開發語言：" + L + "。\n\n"+
-"請依序做：\n1. 先讀官方頁面的規則、評分標準與交件要求，條列給我確認，不要自己猜。\n"+
-"2. 協助我安裝並跑通 PICO 模擬器（我沒有頭盔）。\n"+
-"3. 範圍控制在「" + p.tier + "」，先做能在模擬器跑的最小版本，再逐步加功能。\n"+
-"4. 每完成一步都告訴我怎麼在模擬器驗證。\n"+
-"5. 提醒我保留錄影與說明文件，並誠實記錄哪些部分由 AI 協助。\n"+
-(/沒寫過/.test(s.n)?"6. 我沒寫過程式，請用白話解釋每一步在做什麼。\n":"");
-}
-function mkList(){
- var p=plan();
- return "PICO Build with AI 參賽清單（截止 2027/02/01，剩 "+p.dl+" 天）\n建議範圍："+p.tier+"\n\n"+C.map(function(x,i){return (done[i]?"[x] ":"[ ] ")+x[0]}).join("\n")+"\n\n官方頁面：https://pico-space-program.devpost.com/";
-}
-function copy(t){
- var m=$("msg");
- function ok(){m.textContent="已複製，貼給你的 AI 或備忘錄就能用。"}
- function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){m.textContent="複製失敗，請長按文字手動複製。"}document.body.removeChild(a)}
- if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();
-}
-$("cp1").onclick=function(){copy($("prompt").textContent)};
-$("cp2").onclick=function(){copy(mkList())};
-["agent","lang","hrs"].forEach(function(i){$(i).oninput=render});
-render();
-})();
+const t=+$("team").value,e=+$("exp").value,a=+$("ai").value,h=+$("hrs").value;
+$("hv").textContent=h+" 小時";
+const ms=DEADLINE-Date.now(),days=Math.max(0,Math.floor(ms/864e5)),hl=Math.max(0,Math.floor(ms%864e5/36e5));
+$("cd").textContent=ms>0?`距截止還有約 ${days} 天 ${hl} 小時`:"已超過截止時間";
+const s1=[15,40,100][t];
+const s2=Math.min(100,[35,60,90][e]+(a?25:0)-(e==2?15*a:0)+0);
+const cap=ms>0?days/7*h:0; // 可投入總小時（粗估）
+const s3=Math.min(100,Math.round(cap/40*100));
+[[1,s1],[2,s2],[3,s3]].forEach(([i,s])=>{$("s"+i).textContent=s+" 分";const f=$("f"+i);f.style.width=s+"%";f.style.background=col(s)});
+const avg=Math.round((s1*2+s2+s3)/4);
+$("verdict").textContent=ms<=0?"已截止，下次再來":t<2?"先解決組隊資格，再談寫程式":avg>=70?"準備度高，可以開工":avg>=50?"可行，抓緊時間":"偏吃緊，建議縮小作品範圍";
+const L=[];
+if(t==0)L.push(["warn","台灣人不能單獨報名：先找有資格的隊伍加入，到官方 Devpost 看隊伍規則"]);
+if(t==1)L.push(["warn","隊友都沒資格＝獎金可能領不到：補進至少一位合格隊友（獎金只發給有資格的隊友）"]);
+if(t==2)L.push(["ok","資格面就位：與隊友確認分工與獎金分配方式"]);
+if(e==0&&!a)L.push(["warn","沒寫過 Kotlin 又沒 AI 代理：先裝一個 AI 寫程式代理再開工"]);
+else if(e==0)L.push(["","沒寫過 Kotlin 沒關係：讓 AI 代理寫，你負責描述需求與驗收"]);
+if(a)L.push(["ok","有 AI 代理：把下方開工指令貼給它，先做最小可跑版本"]);
+L.push(["","不用頭盔：安裝 PICO 模擬器，所有測試都在模擬器完成"]);
+L.push(["","作品必須能在模擬器跑才算數：每個階段都先確認能啟動、能操作"]);
+if(s3<40&&ms>0)L.push(["warn","時間吃緊：只做一個核心互動，不要貪多"]);
+L.push(["","截止前留 3 天緩衝：美西 2027/2/1 中午＝台灣 2/2 凌晨 4:00，別卡最後一刻"]);
+$("todo").innerHTML=L.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join("");
+plan="【PICO Build with AI 準備清單】\n"+L.map(x=>"- "+x[1]).join("\n")+`\n\n截止：美西 2027/2/1 12:00（台灣 2/2 04:00）；目前準備度 ${avg} 分（資格${s1}／技術${s2}／時間${s3}）\n官方：https://pico-space-program.devpost.com/`;
+prompt=`你是我的資深 Android/Kotlin 工程師。我要參加 PICO Build with AI 大賽（官方：https://pico-space-program.devpost.com/），我${e==0?"完全沒寫過 Kotlin":e==1?"只會一點程式":"熟 Android"}，每週可投入約 ${h} 小時。
+請先讀官方頁面與 PICO 開發文件，再依序做：
+1. 列出參賽規格與交件要求，確認作品必須能在 PICO 模擬器執行。
+2. 提出 3 個我可在剩餘時間內完成的空間應用點子，各附最小可行版本範圍。
+3. 我選定後，建立專案骨架、教我安裝與啟動 PICO 模擬器。
+4. 每完成一步就讓我在模擬器驗證，再繼續下一步。
+5. 寫程式時用繁體中文註解，遇到不確定的 API 先查官方文件，不要編造。`}
+async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(txt)}catch(_){const x=document.createElement("textarea");x.value=txt;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}
+btn.textContent="已複製 ✓";setTimeout(()=>btn.textContent=o,1500)}
+$("cp1").onclick=e=>copy(plan,e.currentTarget);
+$("cp2").onclick=e=>copy(prompt,e.currentTarget);
+chips.children[2].click();
 </script>
 </body>
 </html>
