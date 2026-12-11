@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 副業路線選擇器｜GitHub ai-money-maker-handbook｜巴斯 AI 工具箱</title>
+<meta name="description" content="GitHub 熱門 AI 副業清單（11,948 星）整理成互動選擇器：選情境、調時間與技術，立即看到適合的副業路線與可複製的行動清單。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#0b0d12;color:#e8ecf4;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh;overflow-x:hidden;
+background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9aa4b8;padding:6px 0 18px}
+.top a{text-decoration:none;color:#9aa4b8;padding:8px 0}
+.top a:hover{color:#ffe14a}
+.badge{display:inline-block;font-size:12px;color:#0b0d12;background:#ffe14a;border-radius:99px;padding:3px 10px;font-weight:700}
+h1{font-size:clamp(26px,7vw,38px);line-height:1.2;margin:12px 0 10px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#ffe14a}
+.lead{color:#9aa4b8;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.stat{background:#131824;border:1px solid #1f2735;border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:24px;color:#ffe14a;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:#9aa4b8}
+.card{background:#131824;border:1px solid #1f2735;border-radius:16px;padding:16px;margin:14px 0}
+.card h2{font-size:14px;color:#9aa4b8;font-weight:600;margin-bottom:12px;letter-spacing:.5px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{background:#0f131c;border:1px solid #232c3d;color:#e8ecf4;border-radius:12px;padding:12px 10px;min-height:48px;font:inherit;font-size:14px;cursor:pointer;text-align:left;transition:.15s}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:#ffe14a;background:rgba(255,225,74,.1);color:#ffe14a}
+.chip small{display:block;color:#7b869c;font-size:12px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+label{font-size:13px;color:#9aa4b8;display:block}
+select,input[type=range]{width:100%;margin-top:6px}
+select{background:#0f131c;color:#e8ecf4;border:1px solid #232c3d;border-radius:10px;padding:12px;font:inherit;font-size:15px;min-height:48px}
+input[type=range]{accent-color:#ffe14a;height:32px}
+.val{color:#ffe14a;font-weight:700}
+.top1{border-color:#ffe14a;background:linear-gradient(180deg,rgba(255,225,74,.08),#131824 60%)}
+.top1 h3{font-size:22px;margin:6px 0}
+.tag{font-size:12px;color:#38bdf8}
+.why{color:#b9c2d4;font-size:14px;margin-top:6px}
+.bars{margin-top:14px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:76px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:#9aa4b8}
+.bar i{display:block;height:8px;background:#0f131c;border-radius:9px;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:9px;background:#38bdf8;transition:width .35s}
+.bar:first-child i b{background:#22c55e}
+.bar span:last-child{text-align:right;color:#e8ecf4;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:8px;margin-top:4px}
+.rk{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;font-size:14px}
+.rk div{background:#0f131c;border-radius:9px;overflow:hidden;position:relative;height:36px}
+.rk div b{position:absolute;inset:0 auto 0 0;background:rgba(56,189,248,.25);transition:width .35s}
+.rk div span{position:relative;line-height:36px;padding-left:10px}
+.rk em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#9aa4b8}
+.rk.first div b{background:rgba(255,225,74,.3)}
+ol{padding-left:20px;font-size:14px;color:#cfd6e4;display:grid;gap:6px}
+.btn{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffe14a;color:#0b0d12;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.btn.ok{background:#22c55e}
+.note{font-size:12.5px;color:#7b869c;line-height:1.6}
+.warn{border-left:3px solid #ffe14a;padding-left:10px;margin-top:10px}
+.line{display:block;text-align:center;text-decoration:none;background:#22c55e;color:#06210f;font-weight:800;border-radius:14px;padding:15px;margin:22px 0 10px;min-height:52px}
+footer{text-align:center;font-size:12px;color:#7b869c;padding-top:6px}
+footer a{color:#38bdf8}
+@media(min-width:560px){.chips{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span class="badge">免費工具</span></div>
+
+  <h1>AI 副業<em>路線選擇器</em></h1>
+  <p class="lead">GitHub 這份 AI 副業清單一天漲 1,312 顆星。別急著跟風，先選你的情境，看哪條路線比較適合你。</p>
+
+  <div class="stats">
+    <div class="stat"><b>11,948</b><span>GitHub 累計星數</span></div>
+    <div class="stat"><b>+1,312</b><span>單日新增星數</span></div>
+  </div>
+
+  <div class="card">
+    <h2>① 一鍵選情境</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 微調你的條件</h2>
+    <div class="row">
+      <label>每週可投入：<span class="val" id="hv"></span> 小時
+        <input type="range" id="hours" min="2" max="30" step="1"></label>
+      <label>技術程度
+        <select id="tech">
+          <option value="1">零基礎，只會用 ChatGPT</option>
+          <option value="2">會用工具、懂一點網站</option>
+          <option value="3">會寫程式、能自架服務</option>
+        </select></label>
+      <label>可投入預算
+        <select id="bud">
+          <option value="1">幾乎零預算</option>
+          <option value="2">每月數百～數千元</option>
+          <option value="3">可負擔主機、網域、API 費用</option>
+        </select></label>
+    </div>
+  </div>
+
+  <div class="card top1" id="res" aria-live="polite"></div>
+
+  <div class="card">
+    <h2>③ 五條路線契合度排行</h2>
+    <div class="rank" id="rank"></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 你的起步清單</h2>
+    <ol id="steps"></ol>
+    <button class="btn" id="copy">一鍵複製我的清單</button>
+  </div>
+
+  <div class="card">
+    <h2>清單的四大原則</h2>
+    <ol>
+      <li>做內容、搞流量</li>
+      <li>賣鏟子（做別人需要的工具）</li>
+      <li>花時間試錯</li>
+      <li>做資產，不賣時間</li>
+    </ol>
+    <p class="note warn">提醒：原專案只是整理清單，不保證賺錢；內文為簡體中文，部分模型訓練相關內容對技術要求較高。本頁的契合度分數是依你輸入條件做的簡易示意，並非原專案數據，請當作思考起點。</p>
+  </div>
+
+  <a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
+  <footer>
+    來源：<a href="https://github.com/XiaomingX/ai-money-maker-handbook" target="_blank" rel="noopener">XiaomingX/ai-money-maker-handbook</a><br>
+    來源查核日期 2026/12/12 · 巴斯 AI 工具箱 · @bath.tw
+  </footer>
+</div>
+
+<script>
+const P=[
+ {k:"media",n:"自媒體流量",t:"內容／流量型",d:"清單結論：現階段用 AI 做副業，自媒體流量是最親民的路。",t1:1,h:2,b:1,f:"traffic",
+  s:[90,25,60,55],
+  st:["選一個你能持續講的主題，鎖定一個平台","用 AI 協助找題材、寫腳本、剪輯，但保留自己的觀點","固定每週發佈節奏，先求持續，不求爆紅","累積 30 則內容後，回頭看哪些有互動、再加碼"]},
+ {k:"shell",n:"套殼站",t:"已驗證方案",d:"把現成 AI 能力包成好用的網站介面，降低使用者門檻。",t1:2,h:2,b:2,f:"asset",
+  s:[55,60,50,70],
+  st:["挑一個特定族群的具體需求","用現成 AI 服務串出可用的最小版本","找 5 位目標對象實測並收集回饋","確認有人願意用，再考慮收費方式"]},
+ {k:"api",n:"聚合 AI API 轉接站",t:"已驗證方案",d:"整合多個 AI 模型的呼叫入口，技術與營運門檻較高。",t1:3,h:3,b:3,f:"asset",
+  s:[35,85,45,75],
+  st:["先研究各模型服務的授權與使用條款","評估穩定性、成本與客服能力是否負擔得起","用小規模內測驗證需求","確認合規與成本結構後再公開"]},
+ {k:"card",n:"發卡站",t:"已驗證方案",d:"自動發放數位商品或序號的站點，重點在商品與信任。",t1:2,h:2,b:2,f:"asset",
+  s:[40,70,40,70],
+  st:["先確定要賣什麼合法的數位商品","了解金流、稅務與消費者權益規範","做出最小可用的下單與交付流程","先用少量訂單檢驗流程順不順"]},
+ {k:"niche",n:"單一行業工具",t:"已驗證方案",d:"針對單一行業的痛點做專用 AI 工具，容易累積成資產。",t1:2,h:3,b:2,f:"asset",
+  s:[50,65,45,85],
+  st:["挑一個你熟悉或能接觸到的行業","訪談 3～5 位從業者，找出最花時間的重複工作","做一個只解決一件事的小工具","讓他們實用一週，再決定要不要擴大"]}
+];
+const SC=[
+ {n:"上班族下班後",d:"時間少、想低風險",h:6,t:1,b:1,f:"traffic"},
+ {n:"學生／新手",d:"預算低、想先學",h:10,t:1,b:1,f:"traffic"},
+ {n:"想經營個人品牌",d:"願意露出、長期做",h:10,t:1,b:1,f:"traffic"},
+ {n:"工程師",d:"會寫程式、想做產品",h:12,t:3,b:2,f:"asset"},
+ {n:"想做資產不賣時間",d:"願意先投入再收成",h:15,t:2,b:2,f:"asset"},
+ {n:"有行業經驗",d:"熟悉某個產業痛點",h:8,t:2,b:2,f:"asset"}
+];
+const $=id=>document.getElementById(id);
+let cur=0,focus="traffic";
+const chips=$("chips");
+SC.forEach((s,i)=>{const b=document.createElement("button");b.className="chip";b.innerHTML=s.n+"<small>"+s.d+"</small>";b.onclick=()=>{cur=i;$("hours").value=s.h;$("tech").value=s.t;$("bud").value=s.b;focus=s.f;render()};chips.appendChild(b)});
+["hours","tech","bud"].forEach(id=>$(id).addEventListener("input",()=>{cur=-1;render()}));
+function fit(p,h,t,b){
+  let v=100-22*Math.max(0,p.t1-t)-14*Math.max(0,p.h-hourLvl(h))-16*Math.max(0,p.b-b);
+  if(p.f===focus)v+=6; // ponytail: 簡易示意權重
+  v-=Math.max(0,(p.h-hourLvl(h)))*0;
+  return Math.max(5,Math.min(100,Math.round(v)));
+}
+function hourLvl(h){return h<6?1:h<14?2:3}
+let txt="";
+function render(){
+  const h=+$("hours").value,t=+$("tech").value,b=+$("bud").value;
+  $("hv").textContent=h;
+  [...chips.children].forEach((c,i)=>c.classList.toggle("on",i===cur));
+  const r=P.map(p=>({p,v:fit(p,h,t,b)})).sort((a,c)=>c.v-a.v);
+  const w=r[0].p;
+  const lab=["起步容易","技術需求","見效速度","資產累積"];
+  $("res").innerHTML='<span class="tag">最適合你的起點 · 契合度 '+r[0].v+'</span><h3>'+w.n+'</h3><span class="tag">'+w.t+'</span><p class="why">'+w.d+'</p><div class="bars">'+
+    w.s.map((x,i)=>'<div class="bar"><span>'+lab[i]+'</span><i><b style="width:'+x+'%"></b></i><span>'+x+'</span></div>').join("")+'</div>';
+  $("rank").innerHTML=r.map((o,i)=>'<div class="rk'+(i?'':' first')+'"><div><b style="width:'+o.v+'%"></b><span>'+o.p.n+'</span></div><em>'+o.v+'</em></div>').join("");
+  $("steps").innerHTML=w.st.map(s=>"<li>"+s+"</li>").join("");
+  txt="【我的 AI 副業起步清單】\n推薦路線："+w.n+"（"+w.t+"）\n條件：每週 "+h+" 小時\n\n"+w.st.map((s,i)=>(i+1)+". "+s).join("\n")+"\n\n參考：https://github.com/XiaomingX/ai-money-maker-handbook\n提醒：清單僅供參考，不保證賺錢。\n—— 巴斯 AI 工具箱 @bath.tw";
+}
+$("copy").onclick=async function(){
+  try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  this.textContent="已複製 ✓";this.classList.add("ok");
+  setTimeout(()=>{this.textContent="一鍵複製我的清單";this.classList.remove("ok")},1800);
+};
+$("hours").value=SC[0].h;$("tech").value=SC[0].t;$("bud").value=SC[0].b;focus=SC[0].f;render();
+</script>
+</body>
+</html>
