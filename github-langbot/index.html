@@ -2,136 +2,166 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LangBot 開源聊天機器人｜情境挑選小工具</title>
-<meta name="description" content="一天 +1,555 顆星的 LangBot：挑情境、挑平台，立刻得到導入清單，一鍵複製。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LangBot 上手選擇器｜巴斯 AI 工具箱</title>
+<meta name="description" content="一天狂飆 1,555 顆星的開源聊天機器人 LangBot：選情境，立刻知道該自架還是用雲端版，並一鍵複製清單。">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden;min-height:100vh}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8b95a8;padding:4px 0 14px}
-.top a{color:#ffe14a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-h1{font-size:28px;line-height:1.25;letter-spacing:-.5px}
-h1 em{color:#ffe14a;font-style:normal}
-.sub{color:#9aa4b8;margin:8px 0 16px;font-size:15px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.stat{background:#131824;border:1px solid #1f2736;border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-size:24px;color:#ffe14a;font-variant-numeric:tabular-nums}
-.stat:nth-child(2) b{color:#22c55e}
-.stat span{font-size:12px;color:#8b95a8}
-.card{background:#131824;border:1px solid #1f2736;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:13px;color:#8b95a8;font-weight:600;letter-spacing:.5px;margin-bottom:12px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;overflow-x:hidden;min-height:100vh}
+a{color:#38bdf8;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:18px}
+.top a{color:#9aa4b8;padding:8px 0}
+.top a:hover{color:#ffe14a}
+h1{font-size:28px;line-height:1.25;letter-spacing:-.02em;margin-bottom:8px}
+h1 em{font-style:normal;color:#ffe14a}
+.sub{color:#9aa4b8;font-size:14px;margin-bottom:16px}
+.stats{display:flex;gap:10px;margin-bottom:20px}
+.stat{flex:1;background:#131824;border:1px solid #1f2637;border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px;color:#ffe14a;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:#9aa4b8}
+.stat.g b{color:#22c55e}
+.card{background:#131824;border:1px solid #1f2637;border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;color:#9aa4b8;font-weight:600;margin-bottom:12px;letter-spacing:.04em}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{background:#0f131c;color:#e8ecf4;border:1px solid #232c3e;border-radius:12px;min-height:52px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
-.chip i{font-style:normal;font-size:20px}
-.chip.on{border-color:#ffe14a;background:#1e1c0c;color:#ffe14a}
-.row{display:grid;grid-template-columns:1fr;gap:12px}
-label{display:block;font-size:13px;color:#9aa4b8;margin-bottom:6px}
-select{width:100%;min-height:48px;background:#0f131c;color:#e8ecf4;border:1px solid #232c3e;border-radius:12px;padding:0 12px;font:inherit;font-size:16px}
-input[type=range]{width:100%;accent-color:#ffe14a;height:44px}
-.rv{color:#ffe14a;font-weight:700}
-.res h3{font-size:20px;margin-bottom:4px}
-.res p.d{color:#9aa4b8;font-size:14px;margin-bottom:14px}
-.bar{margin:10px 0}
-.bar div.l{display:flex;justify-content:space-between;font-size:13px;color:#9aa4b8;margin-bottom:4px}
-.bar div.t{height:10px;background:#0f131c;border-radius:6px;overflow:hidden}
-.bar div.f{height:100%;border-radius:6px;transition:width .35s}
-.warn{background:#2a2108;border:1px solid #5b4a10;color:#ffe14a;border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0}
-.ok{background:#0b2216;border:1px solid #14532d;color:#22c55e}
-ol{padding-left:22px;margin:10px 0}
-ol li{margin:6px 0;font-size:15px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;margin-top:10px}
-.btn.y{background:#ffe14a;color:#0b0d12}
-.btn.c{background:#0f131c;color:#38bdf8;border:1px solid #1c3a52}
-.btn.g{background:#22c55e;color:#04140a}
-.note{font-size:12px;color:#6b7589;margin-top:8px}
-footer{margin-top:20px;text-align:center;color:#6b7589;font-size:12px}
-@media(min-width:560px){.chips{grid-template-columns:repeat(4,1fr)}.row{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+.chip{background:#0f1320;border:1px solid #232b3f;border-radius:12px;color:#e8ecf4;font:inherit;font-size:14px;padding:12px 10px;min-height:48px;text-align:left;cursor:pointer;transition:.15s}
+.chip small{display:block;color:#7b8599;font-size:11px}
+.chip.on{border-color:#ffe14a;background:#1c1d12;color:#ffe14a}
+.chip:active{transform:scale(.97)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:#9aa4b8;display:block;margin-bottom:6px}
+select{width:100%;min-height:46px;background:#0f1320;color:#e8ecf4;border:1px solid #232b3f;border-radius:12px;padding:0 10px;font:inherit;font-size:15px}
+input[type=range]{width:100%;accent-color:#ffe14a;height:36px}
+.rv{display:flex;justify-content:space-between;font-size:12px;color:#9aa4b8}
+.rv b{color:#ffe14a}
+.verdict{border:1px solid #2b3550;background:linear-gradient(160deg,#171e30,#131824);}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.badge.self{background:#38bdf822;color:#38bdf8}
+.badge.cloud{background:#22c55e22;color:#22c55e}
+.verdict h3{font-size:20px;margin-bottom:4px}
+.verdict p{color:#b4bdd0;font-size:14px}
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar .l{display:flex;justify-content:space-between;font-size:12px;color:#9aa4b8;margin-bottom:4px}
+.bar .t{height:8px;background:#0f1320;border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:9px;transition:width .4s}
+ol.steps{padding-left:20px;font-size:14px;color:#cdd5e5}
+ol.steps li{margin-bottom:6px}
+pre{background:#0a0d14;border:1px solid #232b3f;border-radius:12px;padding:12px;font-size:13px;color:#22c55e;overflow-x:auto;margin:10px 0;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border:0;border-radius:14px;background:#ffe14a;color:#111;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.line{background:#06c755;color:#fff;text-decoration:none}
+.note{font-size:12px;color:#7b8599;margin-top:10px}
+.warn{border-left:3px solid #ffe14a;padding-left:10px;font-size:13px;color:#b4bdd0;margin-top:12px}
+footer{text-align:center;margin-top:22px}
+footer p{font-size:12px;color:#7b8599;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#22c55e;color:#04120a;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span>免費小工具</span></div>
+  <div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">GitHub ↗</a></div>
 
-<h1>LangBot 開源聊天機器人<br><em>讓 AI 住進你的群組</em></h1>
-<p class="sub">一天狂飆 1,555 顆星。挑你的情境，馬上拿到導入清單。</p>
+  <h1>LangBot 開源聊天機器人<br><em>自架還是雲端？</em>3 秒幫你選</h1>
+  <p class="sub">免費 AI 助理塞進 Discord 等聊天軟體。選你的情境，立刻拿到推薦與設定清單。</p>
 
-<div class="stats">
-<div class="stat"><b>22,783</b><span>累計 GitHub 星數</span></div>
-<div class="stat"><b>+1,555</b><span>今天新增星數</span></div>
+  <div class="stats">
+    <div class="stat"><b>22,783</b><span>累計星數</span></div>
+    <div class="stat g"><b>+1,555</b><span>單日新增星數</span></div>
+    <div class="stat"><b>免費</b><span>雲端方案附模型</span></div>
+  </div>
+
+  <div class="card">
+    <h2>① 你想讓 AI 幫什麼忙？（一鍵速選）</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 微調條件</h2>
+    <div class="row">
+      <div><label for="plat">聊天平台</label>
+        <select id="plat"><option>Discord</option><option>LINE</option><option>Telegram</option><option>Slack</option></select></div>
+      <div><label for="host">你有沒有主機可顧</label>
+        <select id="host"><option value="0">沒有，不想顧</option><option value="1">有一台常開電腦／VPS</option><option value="2">有，而且會維運</option></select></div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="rv"><span>群組人數規模</span><b id="sizeV">50 人</b></div>
+      <input type="range" id="size" min="1" max="5" value="2">
+    </div>
+  </div>
+
+  <div class="card verdict" id="verdict">
+    <span class="badge" id="badge"></span>
+    <h3 id="vt"></h3>
+    <p id="vp"></p>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 上手清單</h2>
+    <ol class="steps" id="steps"></ol>
+    <pre id="cmd"></pre>
+    <button class="btn" id="copy">📋 一鍵複製清單與指令</button>
+    <p class="warn">老實說：自架要自己顧主機（更新、備份、掛掉要修）。不想顧，就用雲端版。</p>
+    <p class="note">指令與平台支援以官方 README 為準，上線前請到 GitHub 再確認一次。</p>
+  </div>
+
+  <footer>
+    <a class="btn line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
+    <p>來源：<a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a> · 來源查核日期 2026/12/12<br>巴斯 AI 工具箱 · @bath.tw</p>
+  </footer>
 </div>
-
-<div class="card"><h2>① 你想讓 AI 幫什麼忙？（點一下就切換）</h2><div class="chips" id="chips"></div></div>
-
-<div class="card"><h2>② 微調</h2>
-<div class="row">
-<div><label for="dep">跑在哪裡</label><select id="dep"><option value="cloud">雲端免費方案（附模型）</option><option value="self">自己架（一行指令）</option></select></div>
-<div><label for="plat">聊天軟體</label><select id="plat"><option value="discord">Discord</option><option value="line">LINE</option><option value="other">其他平台</option></select></div>
-</div>
-<div style="margin-top:12px"><label for="sz">群組人數：<span class="rv" id="szv">200</span> 人</label><input type="range" id="sz" min="10" max="2000" step="10" value="200"></div>
-</div>
-
-<div class="card res" id="res"></div>
-
-<div class="card">
-<h2>加入 INNORA lab 社群</h2>
-<p style="font-size:14px;color:#9aa4b8">更多開源工具、AI 實戰懶人包，LINE 社群見。</p>
-<a class="btn g" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
-</div>
-
-<footer>
-<p>官方來源：<a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener" style="color:#38bdf8">github.com/langbot-app/LangBot</a></p>
-<p>來源查核日期 2026/12/12 ・ 評分條為示意，非官方數據</p>
-<p style="margin-top:6px">巴斯 AI 工具箱 · @bath.tw ・ INNORA lab</p>
-</footer>
-</div>
+<div class="toast" id="toast">已複製 ✓</div>
 
 <script>
-var S=[
-{k:"com",i:"🧑‍🤝‍🧑",n:"顧社群",t:"顧社群的 AI 管家",d:"進群組幫忙回應、維持討論熱度。",fit:90,ease:75,steps:["設定 AI 的語氣與角色（友善、簡短）","限定它只在被提到時回覆，避免洗版","拿一個測試群先跑一週，再開到正式群"]},
-{k:"new",i:"👋",n:"答新人問題",t:"新人問題自動答",d:"把重複的新人提問交給機器人。",fit:92,ease:80,steps:["整理新人最常問的 10 個問題與答案","把答案放進機器人可讀取的知識內容","設定答不出來時請真人接手"]},
-{k:"doc",i:"📚",n:"查團隊文件",t:"團隊文件查詢助理",d:"在群組直接問，直接查文件。",fit:85,ease:60,steps:["挑一份最常被問的文件開始（別一次全灌）","確認文件內容是最新版本","測試十個真實問題，看回答是否正確"]},
-{k:"rem",i:"⏰",n:"排程提醒",t:"排程提醒小幫手",d:"固定時間在群組提醒大家。",fit:80,ease:70,steps:["列出要提醒的事項與時間","設定排程並先用測試群驗證時區","確認提醒文字簡短、有行動指示"]},
-{k:"cs",i:"🎧",n:"客服 FAQ",t:"客服常見問題回覆",d:"先擋掉重複問題，複雜的再轉人。",fit:88,ease:65,steps:["整理客服紀錄裡出現最多次的問題","寫好標準答案，並標出必須轉真人的情況","先在內部試跑，再開放給客人"]},
-{k:"dc",i:"🎮",n:"接 Discord",t:"把 AI 接上 Discord",d:"來源明確列出支援 Discord。",fit:95,ease:78,steps:["到 Discord 開發者後台建立機器人","把機器人邀請進你的伺服器","在 LangBot 填入機器人資料並測試"]},
-{k:"ln",i:"💬",n:"接 LINE",t:"想接 LINE？先查證",d:"來源頁面沒寫 LINE，不能直接當成有支援。",fit:40,ease:40,steps:["先到官方 README 與文件搜尋「LINE」","看 GitHub Issues 是否有人討論或回報","沒有明確支援就別投入時間，改用 Discord 或確認過的平台"]},
-{k:"fr",i:"🆓",n:"免金鑰試用",t:"零門檻先試試",d:"雲端免費方案附模型，不用自備金鑰。",fit:82,ease:90,steps:["註冊雲端免費方案","直接使用附帶的模型","先接一個測試群，玩過再決定要不要自架"]}
+const S=[
+ {k:"community",n:"顧社群",s:"迎新、守規矩",ops:2,need:"讓機器人常駐群組，自動歡迎新人、回覆常見問題",tasks:["把機器人加進群組並設定歡迎語","設定回覆範圍（避免在每則訊息都插話）","丟入社群規則讓它參考"]},
+ {k:"faq",n:"答新人問題",s:"重複問題交給它",ops:1,need:"新人重複提問由 AI 先答，真人只處理難題",tasks:["整理 10–20 則新人常問問題","設定語氣與回答範圍","測試幾個刁鑽問法"]},
+ {k:"docs",n:"查團隊文件",s:"問一句就找到",ops:3,need:"讓 AI 讀團隊文件再回答，不亂編",tasks:["整理要給 AI 讀的文件","建立知識庫並測試檢索","設定「查無資料就說不知道」"]},
+ {k:"remind",n:"排程提醒",s:"定時喊人",ops:2,need:"固定時間在群組提醒大家開會、繳交、截止",tasks:["列出要提醒的事項與時間","設定排程與提醒文案","先在測試群跑一輪確認時區"]},
+ {k:"cs",n:"客服常見問題",s:"先擋一輪",ops:3,need:"客服 FAQ 自動回覆，複雜問題轉給真人",tasks:["整理客服 FAQ 與標準答案","設定轉真人的條件","上線前用真實問題測 20 題"]},
+ {k:"try",n:"先玩玩看",s:"零成本試水",ops:0,need:"先試用看看效果，再決定要不要長期用",tasks:["先在自己的小群組試跑","觀察回答品質","滿意再擴大到正式群組"]}
 ];
-var cur="com",$=function(i){return document.getElementById(i)};
-var box=$("chips");
-S.forEach(function(s){var b=document.createElement("button");b.className="chip";b.dataset.k=s.k;b.innerHTML="<i>"+s.i+"</i>"+s.n;b.onclick=function(){cur=s.k;render()};box.appendChild(b)});
-function bar(l,v,c){return '<div class="bar"><div class="l"><span>'+l+'</span><span>'+v+'</span></div><div class="t"><div class="f" style="width:'+v+'%;background:'+c+'"></div></div></div>'}
-var text="";
-function render(){
-var s=S.filter(function(x){return x.k===cur})[0],dep=$("dep").value,pl=$("plat").value,sz=+$("sz").value;
-$("szv").textContent=sz;
-[].forEach.call(box.children,function(b){b.classList.toggle("on",b.dataset.k===cur)});
-var fit=s.fit,ease=s.ease;
-if(dep==="cloud")ease+=10;else ease-=5;
-if(pl==="discord")fit+=5;else if(pl==="line")fit-=30;else fit-=10;
-if(sz>800)ease-=10;
-var cost=dep==="cloud"?95:70;
-var cl=function(v){return Math.max(5,Math.min(100,v))};
-fit=cl(fit);ease=cl(ease);
-var msg;
-if(pl==="line")msg='<div class="warn">⚠️ 來源頁面沒寫 LINE。想接 LINE 請先到官方 README／文件確認，再決定要不要做。</div>';
-else if(pl==="discord")msg='<div class="warn ok">✅ 來源有提到可接 Discord 等聊天軟體。</div>';
-else msg='<div class="warn">ℹ️ 其他平台請先到官方文件確認是否在支援清單。</div>';
-var depTxt=dep==="cloud"?"雲端免費方案（附模型，不用自備金鑰）":"自架（一行指令就能跑，指令以官方 README 為準）";
-var big=sz>800?'<div class="warn">群組超過 800 人：建議先限定「被提到才回覆」，並從小群開始測。</div>':"";
-$("res").innerHTML='<h2 style="font-size:13px;color:#8b95a8;margin-bottom:8px">③ 推薦結果</h2><h3>'+s.i+" "+s.t+'</h3><p class="d">'+s.d+'</p>'+
-bar("適配度",fit,"#ffe14a")+bar("上手容易度",ease,"#38bdf8")+bar("起步成本低",cost,"#22c55e")+msg+big+
-'<p style="font-size:14px;color:#9aa4b8">部署方式：'+depTxt+'</p><ol>'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol>"+
-'<button class="btn y" id="cp">📋 一鍵複製導入清單</button><a class="btn c" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">前往官方 GitHub</a><p class="note">評分條為依情境給的示意值，不是官方數據。</p>';
-text="【LangBot 導入清單】\n情境："+s.t+"\n部署："+depTxt+"\n平台："+(pl==="discord"?"Discord":pl==="line"?"LINE（來源未寫，需先確認）":"其他（需先確認支援）")+"\n群組人數："+sz+"\n步驟：\n"+s.steps.map(function(x,i){return(i+1)+". "+x}).join("\n")+"\n官方：https://github.com/langbot-app/LangBot\n—— 巴斯 AI 工具箱 · @bath.tw";
-$("cp").onclick=function(){var b=this;function ok(){b.textContent="✅ 已複製";setTimeout(function(){b.textContent="📋 一鍵複製導入清單"},1500)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
-function fb(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="請長按手動複製"}document.body.removeChild(t)}};
+const SZ=["10 人內","50 人","200 人","1,000 人","5,000 人以上"];
+let cur=0;
+const $=id=>document.getElementById(id);
+$("chips").innerHTML=S.map((x,i)=>`<button class="chip" data-i="${i}">${x.n}<small>${x.s}</small></button>`).join("");
+function calc(){
+  const x=S[cur],h=+$("host").value,sz=+$("size").value,p=$("plat").value;
+  $("sizeV").textContent=SZ[sz-1];
+  // 自架分數：有主機、有維運能力、需求複雜 → 加分；規模大、沒人顧 → 扣分
+  let self=h*2+x.ops-(h===0?3:0)+(sz>=4&&h<2?-1:0);
+  const useSelf=h>=1&&self>=2;
+  const easy=useSelf?(h===2?60:45):92;
+  const ctrl=useSelf?90:55;
+  const cost=useSelf?(h===2?80:65):85;
+  $("badge").className="badge "+(useSelf?"self":"cloud");
+  $("badge").textContent=useSelf?"推薦：自架":"推薦：雲端版";
+  $("vt").textContent=useSelf?`在你的主機自架 LangBot，接 ${p}`:`先用 LangBot 雲端版，接 ${p}`;
+  $("vp").textContent=useSelf
+    ?`「${x.n}」情境、${SZ[sz-1]}規模：你有機器可顧，自架資料與設定都在自己手上。記得排定更新與備份。`
+    :(h===0?`你不想顧主機，雲端免費方案附模型、不用自備金鑰，最快上線。`:`情境單純，雲端版先上線最省事，之後想搬回自架也行。`);
+  const bars=[["省事度",easy,"#22c55e"],["掌控度",ctrl,"#38bdf8"],["起步成本低",cost,"#ffe14a"]];
+  $("bars").innerHTML=bars.map(b=>`<div class="bar"><div class="l"><span>${b[0]}</span><span>${b[1]}</span></div><div class="t"><i style="width:${b[1]}%;background:${b[2]}"></i></div></div>`).join("");
+  const steps=useSelf
+   ?["準備一台能常開的主機（電腦或 VPS）","執行下方指令啟動 LangBot","打開後台，設定 AI 模型（自備金鑰）",`在後台新增 ${p} 機器人並填入憑證`,...x.tasks]
+   :["到 LangBot 官方註冊雲端版","選免費方案（附模型，不用自備金鑰）",`在後台新增 ${p} 機器人並填入憑證`,...x.tasks];
+  $("steps").innerHTML=steps.map(s=>`<li>${s}</li>`).join("");
+  $("cmd").textContent=useSelf
+   ?"# 自架（擇一，細節以官方 README 為準）\nuvx langbot\n\n# 或 Docker\ngit clone https://github.com/langbot-app/LangBot\ncd LangBot/docker && docker compose up -d"
+   :"# 雲端版免安裝，直接從官方 GitHub 頁面找雲端入口\nhttps://github.com/langbot-app/LangBot";
+  window._txt=`【LangBot 上手清單】\n情境：${x.n}（${x.need}）\n平台：${p}｜規模：${SZ[sz-1]}\n推薦：${useSelf?"自架":"雲端版"}\n\n`+steps.map((s,i)=>`${i+1}. ${s}`).join("\n")+`\n\n${$("cmd").textContent}\n\n官網：https://github.com/langbot-app/LangBot\n來源查核 2026/12/12｜巴斯 AI 工具箱 @bath.tw`;
 }
-["dep","plat","sz"].forEach(function(i){$(i).addEventListener("input",render)});
-render();
+function pick(i){cur=i;document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("on",j===i));calc()}
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(b)pick(+b.dataset.i)};
+["plat","host","size"].forEach(id=>$(id).oninput=calc);
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(window._txt)}catch(e){
+    const t=document.createElement("textarea");t.value=window._txt;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+  const t=$("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600);
+};
+pick(0);
 </script>
 </body>
 </html>
