@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chrome 內建 Gemini 自動套用 AI 技能｜技能設計器 · 巴斯 AI 工具箱</title>
+<meta name="description" content="一鍵挑情境，產生可直接貼給 Chrome 內建 Gemini 的 AI 技能指令，並評估自動套用的省時度與安心度。">
+<meta name="theme-color" content="#0b0d12">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  background-color:#0b0d12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:#e8ecf4;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,13,18,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.back{
+  text-decoration:none;font-size:14px;font-weight:600;color:#ffe14a;
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+}
+.pill{font-size:11px;color:#8b94a8;border:1px solid rgba(255,255,255,.1);padding:3px 9px;border-radius:99px}
+.hero{padding:28px 0 8px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;color:#0b0d12;background:#ffe14a;padding:3px 10px;border-radius:99px;letter-spacing:.5px}
+h1{font-size:28px;line-height:1.25;margin:12px 0 10px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#ffe14a}
+.lead{color:#a9b2c5;font-size:15px;margin:0}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;margin:18px 0 0}
+.fact{background:#131824;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:13px;color:#c5cddd;display:flex;gap:10px;align-items:flex-start}
+.fact b{color:#38bdf8;flex:none}
+h2{font-size:13px;letter-spacing:1.5px;color:#8b94a8;margin:28px 0 10px;font-weight:700;text-transform:none}
+h2 span{color:#ffe14a;margin-right:6px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{
+  appearance:none;border:1px solid rgba(255,255,255,.09);background:#131824;color:#e8ecf4;
+  border-radius:14px;padding:12px 10px;min-height:68px;text-align:left;font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;gap:2px;transition:.15s transform,.15s border-color,.15s background;
+}
+.chip .ic{font-size:20px;line-height:1}
+.chip .nm{font-size:14px;font-weight:700}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:#ffe14a;background:linear-gradient(180deg,rgba(255,225,74,.14),rgba(255,225,74,.04));box-shadow:0 0 0 1px #ffe14a inset}
+.card{background:#131824;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
+.ctrl{display:grid;gap:16px}
+label.l{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#a9b2c5;margin-bottom:6px;font-weight:600}
+label.l output{color:#ffe14a;font-weight:800;font-size:15px}
+select{
+  width:100%;min-height:48px;background:#0b0d12;color:#e8ecf4;border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:0 12px;font:inherit;font-size:15px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8b94a8 50%),linear-gradient(135deg,#8b94a8 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;
+}
+select:focus{outline:2px solid #38bdf8;outline-offset:1px}
+input[type=range]{width:100%;height:44px;background:transparent;accent-color:#ffe14a}
+.verdict{display:flex;gap:14px;align-items:center}
+.ring{
+  --p:0;flex:none;width:84px;height:84px;border-radius:50%;
+  background:conic-gradient(var(--c,#ffe14a) calc(var(--p)*1%),rgba(255,255,255,.08) 0);
+  display:grid;place-items:center;position:relative;transition:.3s;
+}
+.ring::before{content:"";position:absolute;inset:8px;background:#131824;border-radius:50%}
+.ring b{position:relative;font-size:24px}
+.vt{font-size:18px;font-weight:800;margin:0 0 2px}
+.vd{font-size:13px;color:#a9b2c5;margin:0}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:#c5cddd}
+.bar .t b{font-weight:800}
+.track{height:10px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.f-g{background:#22c55e}.f-c{background:#38bdf8}.f-y{background:#ffe14a}
+.hint{font-size:12px;color:#8b94a8;margin-top:3px}
+pre#out{
+  margin:0;background:#0b0d12;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;
+  font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,"PingFang TC","Noto Sans TC",monospace;
+  white-space:pre-wrap;word-break:break-word;color:#dfe5f2;max-height:380px;overflow:auto;
+}
+.btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.btn{
+  appearance:none;border:0;min-height:52px;border-radius:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.12s transform;
+}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:#ffe14a;color:#0b0d12}
+.btn.sec{background:#1b2232;color:#e8ecf4;border:1px solid rgba(255,255,255,.12)}
+.btn.line{background:#22c55e;color:#04120a}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;font-size:14px;color:#d5dbe8}
+.steps li i{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(56,189,248,.15);color:#38bdf8;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.warn{background:rgba(255,225,74,.06);border:1px solid rgba(255,225,74,.28)}
+.warn h3{margin:0 0 8px;font-size:15px;color:#ffe14a}
+.warn ul{margin:0;padding-left:18px;font-size:13.5px;color:#d5dbe8}
+.warn li{margin:4px 0}
+.note{font-size:12px;color:#8b94a8;margin-top:10px}
+footer{margin-top:34px;padding:24px 0 40px;border-top:1px solid rgba(255,255,255,.07);text-align:center}
+footer p{font-size:12.5px;color:#8b94a8;margin:10px 0}
+footer a.src{color:#38bdf8}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
+  background:#22c55e;color:#04120a;font-weight:800;padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:50;font-size:14px;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){
+  .chips{grid-template-columns:repeat(4,1fr)}
+  .btns{grid-template-columns:1fr 1fr}
+  h1{font-size:34px}
+  .facts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">← 巴斯 AI 工具箱 · @bath.tw</a>
+    <span class="pill">免費 · 免登入</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Chrome × Gemini</span>
+    <h1>Chrome 內建 Gemini<br>會<em>自動套用 AI 技能</em>了</h1>
+    <p class="lead">技能就是「教 Gemini 做特定任務的重複指令集」。挑一個情境，立刻產生可貼給 Gemini 的建立技能指令，順便看看適不適合讓它自動上場。</p>
+    <div class="facts">
+      <div class="fact"><b>01</b><span>網頁與任務相關時，技能會自己跳出來，例如用你的寫作風格草擬郵件。</span></div>
+      <div class="fact"><b>02</b><span>可直接跟 Gemini 聊天來建立技能，也能加上參考檔案當背景脈絡。</span></div>
+      <div class="fact"><b>03</b><span>AI 對瀏覽器的自主權變高，記得可以隨時手動開關。</span></div>
+    </div>
+  </section>
+
+  <h2><span>STEP 1</span>一鍵選你的情境</h2>
+  <div class="chips" id="chips"></div>
+
+  <h2><span>STEP 2</span>微調你的使用方式</h2>
+  <div class="card ctrl">
+    <div>
+      <label class="l" for="mode">你希望技能怎麼啟用</label>
+      <select id="mode">
+        <option value="manual">手動呼叫（我說了才用）</option>
+        <option value="confirm" selected>相關時先提示，我同意才執行</option>
+        <option value="auto">相關網頁就自動套用</option>
+      </select>
+    </div>
+    <div>
+      <label class="l" for="tone">輸出語氣</label>
+      <select id="tone">
+        <option value="自然口語，像朋友聊天">自然口語</option>
+        <option value="專業正式，用詞精準">專業正式</option>
+        <option value="簡潔俐落，直接講重點">簡潔俐落</option>
+        <option value="親切溫暖，帶一點關心">親切溫暖</option>
+      </select>
+    </div>
+    <div>
+      <label class="l" for="weekly">這個任務我每週大約做幾次 <output id="weeklyV">8 次</output></label>
+      <input type="range" id="weekly" min="1" max="30" value="8">
+    </div>
+  </div>
+
+  <h2><span>STEP 3</span>即時評估結果</h2>
+  <div class="card">
+    <div class="verdict">
+      <div class="ring" id="ring"><b id="total">0</b></div>
+      <div>
+        <p class="vt" id="vt"></p>
+        <p class="vd" id="vd"></p>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar">
+        <div class="t"><span>⏱ 省時度</span><b id="s1v"></b></div>
+        <div class="track"><div class="fill f-g" id="s1"></div></div>
+        <div class="hint">越常重複做的任務，越值得做成技能</div>
+      </div>
+      <div class="bar">
+        <div class="t"><span>🎯 自動套用適配度</span><b id="s2v"></b></div>
+        <div class="track"><div class="fill f-c" id="s2"></div></div>
+        <div class="hint">網頁越容易判斷是這個任務，自動跳出越準</div>
+      </div>
+      <div class="bar">
+        <div class="t"><span>🛡 安心度</span><b id="s3v"></b></div>
+        <div class="track"><div class="fill f-y" id="s3"></div></div>
+        <div class="hint">涉及個資越多、自動化越高，分數越低</div>
+      </div>
+    </div>
+    <p class="note">※ 分數為巴斯自訂的估算方式，僅供規劃參考，並非 Google 官方數據。</p>
+  </div>
+
+  <h2><span>STEP 4</span>技能會做的事</h2>
+  <div class="card"><ol class="steps" id="steps"></ol></div>
+
+  <h2><span>STEP 5</span>複製指令，貼給 Gemini</h2>
+  <div class="card">
+    <pre id="out"></pre>
+    <div class="btns">
+      <button class="btn pri" id="copy1" type="button">📋 複製建立技能指令</button>
+      <button class="btn sec" id="copy2" type="button">✅ 複製安全檢查清單</button>
+    </div>
+    <p class="note">用法：在 Chrome 開啟 Gemini 對話，把指令貼上，請它幫你建立技能。實際介面與選項請以 Chrome 官方為準。</p>
+  </div>
+
+  <h2><span>SAFETY</span>自動化前先看一下</h2>
+  <div class="card warn">
+    <h3>⚠️ AI 自主權變高，你要握好開關</h3>
+    <ul id="tips"></ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="btn line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
+    <p>來源：<a class="src" href="https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/" target="_blank" rel="noopener">TechCrunch｜Gemini in Chrome 可自動套用已儲存的 AI 技能</a></p>
+    <p>來源查核日期：2026/12/12 ・ 巴斯 AI 工具箱 · @bath.tw</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+(function(){
+  var S=[
+    {id:'mail',ic:'✉️',nm:'寫信草擬',skill:'用我的口吻草擬郵件',trigger:'我開啟寫信或回信的網頁時',
+     task:'閱讀對方來信，依我的寫作風格草擬回覆',
+     steps:['先讀懂對方來信的重點與需求','用我平常的語氣與稱呼草擬回覆','列出需要我補充確認的資訊','草擬完先給我看，不要自動寄出'],
+     ref:'我過去寄出的 3～5 封代表性信件（已去除個資）',freq:5,sens:4,web:5},
+    {id:'recipe',ic:'🍳',nm:'食譜踩雷檢查',skill:'食譜踩雷檢查員',trigger:'我瀏覽食譜頁面時',
+     task:'檢查食譜是否有不適合我的地方',
+     steps:['列出食材與份量','標出常見過敏原與我要避開的食材','指出步驟中容易失敗或不合理的地方','提供可替換的食材建議'],
+     ref:'我的飲食禁忌清單與家裡常備的廚具',freq:3,sens:2,web:5},
+    {id:'shop',ic:'🛒',nm:'下單前檢查',skill:'網購下單前檢查',trigger:'我瀏覽商品頁或結帳頁面時',
+     task:'幫我在下單前看清楚商品與條款',
+     steps:['整理商品規格與關鍵賣點','找出評價中重複出現的抱怨','檢查退換貨與保固條款','提醒我是否有更適合的替代規格'],
+     ref:'我的預算範圍與必要條件清單',freq:4,sens:3,web:4},
+    {id:'read',ic:'📰',nm:'長文摘要',skill:'長文重點摘要',trigger:'我開啟文章、報告或新聞頁面時',
+     task:'把長內容整理成我能快速吸收的重點',
+     steps:['用三句話說出核心結論','列出重要論點與依據','標示哪些是事實、哪些是作者意見','附上三個我可以追問的問題'],
+     ref:'我關心的主題與偏好的摘要格式',freq:4,sens:1,web:3},
+    {id:'study',ic:'📚',nm:'學習筆記',skill:'學習筆記整理',trigger:'我開啟課程、教學或文件頁面時',
+     task:'把學習內容整理成可複習的筆記',
+     steps:['拆解成章節式筆記','把專有名詞用白話解釋','出 3 題小測驗檢查理解','整理成可複習的清單'],
+     ref:'課程大綱或我慣用的筆記模板',freq:3,sens:1,web:3},
+    {id:'job',ic:'💼',nm:'職缺比對',skill:'職缺與履歷比對',trigger:'我瀏覽職缺頁面時',
+     task:'比對職缺需求與我的履歷',
+     steps:['擷取職缺的必備與加分條件','與我的履歷逐項比對','指出缺口與可補強的說法','草擬一段客製化自我介紹'],
+     ref:'我的履歷（請先去除身分證字號、住址等個資）',freq:3,sens:5,web:4},
+    {id:'social',ic:'📣',nm:'社群貼文',skill:'社群貼文草稿',trigger:'我開啟發文或後台頁面時',
+     task:'依我的品牌語氣產出貼文草稿',
+     steps:['確認貼文目的與目標受眾','依我的品牌語氣產出 3 種開頭','加上適合的標籤與行動呼籲','避免誇大與無法證實的說法'],
+     ref:'我過去表現不錯的貼文範例與品牌用語表',freq:4,sens:2,web:4},
+    {id:'support',ic:'🎧',nm:'客服回覆',skill:'客服回覆助手',trigger:'我開啟客服或訊息後台時',
+     task:'依常見問答草擬有禮貌的客服回覆',
+     steps:['判斷客人的問題類型與情緒','依常見問答草擬回覆','遇到退款或個資問題時標記為需人工處理','語氣保持有禮且不過度承諾'],
+     ref:'常見問答 FAQ 與退換貨政策',freq:5,sens:4,web:4}
+  ];
+  var MODE={
+    manual:{txt:'只在我明確要求時才使用這個技能。',fit:0,risk:0,label:'手動呼叫'},
+    confirm:{txt:'當網頁內容與此任務相關時，先提示我，經我同意後再套用。',fit:6,risk:4,label:'先提示再確認'},
+    auto:{txt:'當網頁內容與此任務相關時，可自動套用這個技能。',fit:10,risk:12,label:'自動套用'}
+  };
+  var cur=S[0];
+  var $=function(i){return document.getElementById(i)};
+  var clamp=function(n){return Math.max(0,Math.min(100,Math.round(n)))};
+
+  var chips=$('chips');
+  S.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip'+(i===0?' on':'');b.dataset.id=s.id;
+    b.innerHTML='<span class="ic">'+s.ic+'</span><span class="nm">'+s.nm+'</span>';
+    b.addEventListener('click',function(){
+      cur=s;
+      [].forEach.call(chips.children,function(c){c.classList.toggle('on',c===b)});
+      render();
+    });
+    chips.appendChild(b);
+  });
+
+  function build(){
+    var m=MODE[$('mode').value],tone=$('tone').value,w=$('weekly').value;
+    var t='請幫我建立一個 Chrome 的 AI 技能，內容如下：\n\n';
+    t+='【技能名稱】'+cur.skill+'\n';
+    t+='【任務目標】'+cur.task+'\n';
+    t+='【適用時機】'+cur.trigger+'\n';
+    t+='【執行步驟】\n';
+    cur.steps.forEach(function(x,i){t+=(i+1)+'. '+x+'\n'});
+    t+='【輸出語氣】'+tone+'\n';
+    t+='【參考檔案建議】'+cur.ref+'\n';
+    t+='【啟用方式】'+m.txt+'\n';
+    t+='【使用頻率】我大約每週會做 '+w+' 次這類任務\n';
+    t+='【安全限制】不要自動送出、發布、付款或修改任何內容；遇到密碼、證件號碼等敏感資訊請直接略過並提醒我；不確定時請先問我。\n\n';
+    t+='建立前，如果有哪裡不清楚，請先問我幾個問題。';
+    return t;
+  }
+
+  function checklist(){
+    return '【AI 技能安全檢查清單】'+cur.skill+'\n'+
+    '□ 我知道在哪裡可以手動開啟／關閉這個技能\n'+
+    '□ 參考檔案已去除密碼、證件號碼、住址等個資\n'+
+    '□ 技能不會自動送出、發布或付款\n'+
+    '□ 第一週每次套用後，我都會檢查輸出內容\n'+
+    '□ 事實、金額、日期等重點，我會再自行確認\n'+
+    '□ 結果不理想時，我會回頭修改技能指令\n'+
+    '□ 不再需要時，我會刪除或停用這個技能';
+  }
+
+  function render(){
+    var mk=$('mode').value,m=MODE[mk],w=+$('weekly').value;
+    $('weeklyV').textContent=w+' 次';
+    var time=clamp(20+cur.freq*8+w*2);
+    var fit=clamp(cur.web*18+m.fit);
+    var safe=clamp(100-cur.sens*14-m.risk);
+    var total=Math.round((time+fit+safe)/3);
+
+    $('s1').style.width=time+'%';$('s1v').textContent=time;
+    $('s2').style.width=fit+'%';$('s2v').textContent=fit;
+    $('s3').style.width=safe+'%';$('s3v').textContent=safe;
+
+    var ring=$('ring');
+    ring.style.setProperty('--p',total);
+    var col=total>=75?'#22c55e':(total>=55?'#ffe14a':'#38bdf8');
+    ring.style.setProperty('--c',col);
+    $('total').textContent=total;
+
+    var vt,vd;
+    if(total>=75){vt='值得建立，優先做這個';vd='重複度高、網頁特徵明顯，做成技能很划算。';}
+    else if(total>=55){vt='可以試試，邊用邊調整';vd='有幫助，但建議先觀察幾次輸出再放手讓它自動。';}
+    else{vt='先手動使用就好';vd='目前省下的時間有限或風險偏高，先保留人工控制。';}
+    if(safe<55&&mk==='auto'){vd='安心度偏低，建議改成「先提示再確認」或手動呼叫。';}
+    $('vt').textContent=vt;$('vd').textContent=vd;
+
+    var ol=$('steps');ol.innerHTML='';
+    cur.steps.forEach(function(x,i){
+      var li=document.createElement('li');
+      var n=document.createElement('i');n.textContent=i+1;
+      var sp=document.createElement('span');sp.textContent=x;
+      li.appendChild(n);li.appendChild(sp);ol.appendChild(li);
+    });
+
+    $('out').textContent=build();
+
+    var tips=['技能可以隨時手動開關，第一次使用先確認你找得到開關。'];
+    if(cur.sens>=4)tips.push('這個情境會接觸較多個人或客戶資料，參考檔案請務必去除個資。');
+    if(mk==='auto')tips.push('你選了自動套用：前幾次請逐次檢查輸出，確認它不會在不相關的網頁亂跳出來。');
+    if(mk==='manual')tips.push('手動模式最穩，但記得自己要主動呼叫，才能真正省到時間。');
+    if(cur.id==='shop')tips.push('結帳頁面含付款資訊，建議限制技能只做閱讀與整理，不要碰付款欄位。');
+    if(cur.id==='mail'||cur.id==='support')tips.push('對外發送的內容一定要自己看過再送出，AI 草稿可能漏掉細節。');
+    if(cur.id==='job')tips.push('履歷內容涉及隱私，建議只附去識別化版本。');
+    tips.push('AI 產生的內容仍可能出錯，金額、日期、條款請自行再確認。');
+    var ul=$('tips');ul.innerHTML='';
+    tips.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+  }
+
+  var tt;
+  function toast(msg){
+    var t=$('toast');t.textContent=msg;t.classList.add('show');
+    clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},1800);
+  }
+  function copy(text,msg){
+    function fb(){
+      var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      try{document.execCommand('copy');toast(msg)}catch(e){toast('複製失敗，請長按文字手動複製')}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){toast(msg)},fb);
+    }else fb();
+  }
+  $('copy1').addEventListener('click',function(){copy(build(),'✅ 已複製建立技能指令')});
+  $('copy2').addEventListener('click',function(){copy(checklist(),'✅ 已複製安全檢查清單')});
+  ['mode','tone'].forEach(function(id){$(id).addEventListener('change',render)});
+  $('weekly').addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
