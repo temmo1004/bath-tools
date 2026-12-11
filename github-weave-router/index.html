@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weave Router 分流省錢試算｜巴斯 AI 工具箱</title>
+<meta name="description" content="用 Weave Router 開源 AI 分流器，估算你每月 API 帳單能省多少。一鍵選情境、即時試算、一鍵複製清單。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:18px}
+.top a{color:#38bdf8;text-decoration:none;padding:8px 0}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#ffe14a}
+.sub{color:#9aa4b8;font-size:14px;margin:8px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:99px;background:#131824;border:1px solid #232b3d;color:#9aa4b8}
+.tags b{color:#22c55e;font-weight:600}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;color:#9aa4b8;font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:52px;border-radius:12px;border:1px solid #232b3d;background:#0f1320;color:#e8ecf4;font:inherit;font-size:14px;padding:8px 10px;text-align:left;cursor:pointer;line-height:1.3}
+.chip small{display:block;color:#7c869c;font-size:11px;margin-top:2px}
+.chip.on{border-color:#ffe14a;background:#1c1a0c;color:#ffe14a}
+.chip.on small{color:#c9b43a}
+.row{margin-bottom:16px}
+.row:last-child{margin-bottom:0}
+.row label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.row label b{color:#ffe14a;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:#ffe14a;background:transparent}
+select{width:100%;min-height:46px;background:#0f1320;color:#e8ecf4;border:1px solid #232b3d;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{text-align:center;padding:6px 0 14px}
+.big .n{font-size:44px;font-weight:800;color:#22c55e;line-height:1.1;font-variant-numeric:tabular-nums}
+.big .l{color:#9aa4b8;font-size:13px}
+.bar{margin:10px 0}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;color:#9aa4b8;margin-bottom:4px}
+.bar .t b{color:#e8ecf4;font-variant-numeric:tabular-nums}
+.track{height:12px;background:#0f1320;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .35s}
+.f1{background:#f87171}.f2{background:#22c55e}.f3{background:#38bdf8}
+.verdict{margin-top:12px;padding:12px;border-radius:12px;background:#0f1320;border-left:3px solid #ffe14a;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.y{background:#ffe14a;color:#14130a}
+.btn.l{background:#06c755;color:#fff}
+.btn.g{background:#131824;color:#38bdf8;border:1px solid #232b3d}
+ul.ck{list-style:none}
+ul.ck li{padding:10px 0;border-bottom:1px solid #1c2336;font-size:14px;display:flex;gap:10px}
+ul.ck li:last-child{border:0}
+ul.ck i{font-style:normal;color:#22c55e}
+ul.ck i.w{color:#ffe14a}
+.note{font-size:12px;color:#7c869c;margin-top:10px;line-height:1.6}
+footer{text-align:center;font-size:12px;color:#7c869c;margin-top:22px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(80px);background:#22c55e;color:#04210f;padding:12px 20px;border-radius:99px;font-weight:700;transition:transform .25s;z-index:9}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span style="color:#7c869c">免費・免登入</span></div>
+  <h1>你的 API 帳單，<br><em>分流後</em>能省多少？</h1>
+  <p class="sub">Weave Router 會在約 50 毫秒內，自動幫每個請求挑適合的模型。簡單的丟便宜模型，困難的才用貴的。</p>
+  <div class="tags"><span>Go 語言打造</span><span>支援 Claude / OpenAI / Gemini</span><span>GitHub <b>5,900+ ⭐</b></span><span>Cursor 可用</span></div>
+
+  <div class="card">
+    <h2>① 一鍵選你的情境</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 微調參數</h2>
+    <div class="row"><label>每月請求量<b id="vReq"></b></label><input type="range" id="req" min="500" max="200000" step="500"></div>
+    <div class="row"><label>簡單任務佔比<b id="vSimple"></b></label><input type="range" id="simple" min="0" max="95" step="5"></div>
+    <div class="row"><label>每次平均用量（千 tokens）<b id="vTok"></b></label><input type="range" id="tok" min="1" max="20" step="1"></div>
+    <div class="grid2">
+      <div class="row"><label>原本都用</label><select id="hi"></select></div>
+      <div class="row"><label>簡單任務改用</label><select id="lo"></select></div>
+    </div>
+    <p class="note">⚠️ 單價為「示意混合單價（每百萬 tokens）」，非官方報價，請依你實際使用的模型與官方定價調整。</p>
+  </div>
+
+  <div class="card">
+    <h2>③ 試算結果</h2>
+    <div class="big"><div class="n" id="save">$0</div><div class="l" id="saveSub"></div></div>
+    <div class="bar"><div class="t"><span>全用貴模型</span><b id="c1"></b></div><div class="track"><div class="fill f1" id="b1"></div></div></div>
+    <div class="bar"><div class="t"><span>用 Weave Router 分流</span><b id="c2"></b></div><div class="track"><div class="fill f2" id="b2"></div></div></div>
+    <div class="bar"><div class="t"><span>分流收益指數</span><b id="sc"></b></div><div class="track"><div class="fill f3" id="b3"></div></div></div>
+    <div class="verdict" id="verdict"></div>
+    <button class="btn y" id="copy">📋 複製試算結果＋自架清單</button>
+    <button class="btn g" id="copyCmd">複製 git clone 指令</button>
+  </div>
+
+  <div class="card">
+    <h2>自架前先確認（影片重點）</h2>
+    <ul class="ck">
+      <li><i>✓</i><span>需要安裝 <b>Docker</b> 與 <b>Go</b>，沒有就先裝好。</span></li>
+      <li><i>✓</i><span>確認你要接的供應商：Claude、OpenAI、Gemini 都支援。</span></li>
+      <li><i class="w">!</i><span>Cursor 也能用，但設定有細節要避坑，照官方 README 逐步設定，別跳步。</span></li>
+      <li><i class="w">!</i><span>分流有風險：簡單／困難的判斷不一定每次準，建議先小流量試跑再全面切換。</span></li>
+    </ul>
+    <a class="btn g" href="https://github.com/weave-os/router" target="_blank" rel="noopener">前往 GitHub 官方專案 ↗</a>
+    <p class="note">本頁為估算工具，不代表官方效能或實際節省金額。來源：github.com/weave-os/router</p>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h2>想要更多 AI 工具與實戰分享？</h2>
+    <a class="btn l" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
+  </div>
+  <footer>巴斯 AI 工具箱 · @bath.tw ｜ 來源查核日期 2026/12/12</footer>
+</div>
+<div id="toast">已複製 ✓</div>
+<script>
+const MODELS={hi:[["高階模型（示意 $10）",10],["旗艦模型（示意 $15）",15],["中高階模型（示意 $5）",5]],lo:[["輕量模型（示意 $0.5）",0.5],["中階模型（示意 $3）",3],["超輕量模型（示意 $0.2）",0.2]]};
+const SC=[
+ ["個人小專案","週末練功、偶爾問答",3000,70,3],
+ ["寫程式助理","補全、改 bug、解釋",30000,55,6],
+ ["客服機器人","FAQ 為主，少數複雜",60000,80,2],
+ ["內容生成","文案、摘要、翻譯",20000,65,4],
+ ["團隊 Cursor","多人每天重度使用",120000,50,8],
+ ["資料整理","分類、擷取、格式化",90000,85,2]
+];
+const $=id=>document.getElementById(id);
+const S={req:30000,simple:55,tok:6,hi:0,lo:0};
+const fmt=n=>"$"+(n>=100?Math.round(n).toLocaleString():n.toFixed(1));
+const TWD=32;
+function opts(el,list){el.innerHTML=list.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("")}
+opts($("hi"),MODELS.hi);opts($("lo"),MODELS.lo);
+$("chips").innerHTML=SC.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}<small>${s[1]}</small></button>`).join("");
+function calc(){
+ const tokM=S.req*S.tok*1000/1e6;
+ const ph=MODELS.hi[S.hi][1],pl=MODELS.lo[S.lo][1],r=S.simple/100;
+ const all=tokM*ph,routed=tokM*(r*pl+(1-r)*ph),save=all-routed;
+ return{all,routed,save,pct:all?save/all*100:0,tokM};
+}
+function render(){
+ const c=calc();
+ $("vReq").textContent=S.req.toLocaleString()+" 次";
+ $("vSimple").textContent=S.simple+"%";
+ $("vTok").textContent=S.tok+"k";
+ $("save").textContent="每月省 "+fmt(c.save);
+ $("saveSub").textContent=`約 NT$ ${Math.round(c.save*TWD).toLocaleString()}／月（匯率以 ${TWD} 試算）・省 ${c.pct.toFixed(0)}%`;
+ $("c1").textContent=fmt(c.all);$("c2").textContent=fmt(c.routed);
+ $("b1").style.width="100%";
+ $("b2").style.width=(c.all?c.routed/c.all*100:0)+"%";
+ const score=Math.min(100,Math.round(c.pct*1.25));
+ $("sc").textContent=score+" / 100";$("b3").style.width=score+"%";
+ let v;
+ if(c.save<5)v="💡 用量偏小，省下的金額有限。自架要裝 Docker 與 Go，可能不太划算，先觀望也行。";
+ else if(c.pct<30)v="🙂 有省但不算多。簡單任務比例再高一點，效益才會明顯。";
+ else if(c.pct<60)v="🔥 值得試！建議先小流量跑一週，確認回答品質沒掉再全面切換。";
+ else v="🚀 超有感！你的簡單任務很多，分流幾乎是必裝。仍要先抽樣檢查品質。";
+ $("verdict").textContent=v;
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.i==S.cur));
+ $("req").value=S.req;$("simple").value=S.simple;$("tok").value=S.tok;
+}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+ const s=SC[b.dataset.i];S.cur=b.dataset.i;S.req=s[2];S.simple=s[3];S.tok=s[4];render();
+});
+[["req","req"],["simple","simple"],["tok","tok"]].forEach(([id,k])=>$(id).oninput=e=>{S[k]=+e.target.value;S.cur=null;render()});
+$("hi").onchange=e=>{S.hi=+e.target.value;render()};
+$("lo").onchange=e=>{S.lo=+e.target.value;render()};
+function toast(){const t=$("toast");t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)}
+async function cp(txt){
+ try{await navigator.clipboard.writeText(txt)}catch(e){
+  const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+ toast();
+}
+$("copy").onclick=()=>{
+ const c=calc();
+ cp(`【Weave Router 分流試算】
+每月 ${S.req.toLocaleString()} 次、簡單任務 ${S.simple}%、每次 ${S.tok}k tokens
+原本：${fmt(c.all)}／月　分流後：${fmt(c.routed)}／月
+預估省 ${fmt(c.save)}／月（${c.pct.toFixed(0)}%）
+※ 單價為示意值，非官方報價
+
+【自架清單】
+□ 安裝 Docker
+□ 安裝 Go
+□ 準備 Claude / OpenAI / Gemini 的 API Key
+□ 照官方 README 設定（Cursor 要注意細節）
+□ 先小流量試跑，再全面切換
+來源：https://github.com/weave-os/router`);
+};
+$("copyCmd").onclick=()=>cp("git clone https://github.com/weave-os/router");
+S.cur=1;S.req=SC[1][2];S.simple=SC[1][3];S.tok=SC[1][4];render();
+</script>
+</body>
+</html>
