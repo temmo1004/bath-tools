@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XR Bootcamp 太空 AI 大賽・參賽衝刺規劃器 | 巴斯 AI 工具箱</title>
+<meta name="description" content="XR Bootcamp 太空 AI 大賽（Pico Space Program）獎金 51,000 美元。一鍵選情境，立即算出你的參賽準備度、路線與衝刺時程表。">
+<meta name="theme-color" content="#0b0d12">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  background-color:#0b0d12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:#e8ecf4;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,13,18,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid #1d2433;
+}
+header.top .wrap{display:flex;align-items:center;min-height:52px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:#ffe14a;font-weight:700;font-size:14px;padding:10px 0;
+}
+.hero{padding:26px 0 8px}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;
+  color:#38bdf8;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);
+  padding:3px 10px;border-radius:99px;margin-bottom:12px;
+}
+h1{font-size:clamp(26px,7.2vw,38px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#ffe14a}
+.lead{color:#a8b1c4;margin:0;font-size:15px}
+.card{
+  background:#131824;border:1px solid #1f2738;border-radius:18px;
+  padding:16px;margin-top:14px;
+}
+.card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card h2 .n{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:7px;background:#ffe14a;color:#0b0d12;font-size:13px;font-weight:800;
+}
+.sub{color:#8590a6;font-size:13px;margin:0 0 12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:#0f1320;border:1px solid #1c2334;border-radius:14px;padding:12px;min-width:0}
+.fact .k{font-size:12px;color:#8590a6}
+.fact .v{font-size:20px;font-weight:800;margin-top:2px;word-break:break-word}
+.fact .v.y{color:#ffe14a}.fact .v.g{color:#22c55e}.fact .v.c{color:#38bdf8}
+.fact .s{font-size:12px;color:#8590a6;margin-top:2px}
+.fact.wide{grid-column:1/-1}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{
+  appearance:none;border:1px solid #263049;background:#0f1320;color:#e8ecf4;
+  min-height:56px;border-radius:14px;padding:8px 10px;text-align:left;
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;gap:1px;
+  transition:transform .08s,border-color .15s,background .15s;
+}
+.chip small{font-weight:400;color:#8590a6;font-size:11.5px;line-height:1.3}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:#ffe14a;background:rgba(255,225,74,.09);box-shadow:0 0 0 1px #ffe14a inset}
+.chip.on small{color:#cdbf6a}
+.ctl{margin-top:14px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin-bottom:6px}
+.ctl label b{color:#ffe14a}
+select{
+  width:100%;min-height:48px;background:#0f1320;color:#e8ecf4;border:1px solid #263049;
+  border-radius:12px;padding:0 12px;font:inherit;font-size:15px;
+}
+input[type=range]{width:100%;height:36px;accent-color:#ffe14a;background:transparent}
+input[type=number]{
+  width:100%;min-height:48px;background:#0f1320;color:#e8ecf4;border:1px solid #263049;
+  border-radius:12px;padding:0 12px;font:inherit;font-size:16px;
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score-hero{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring{
+  --p:0;width:86px;height:86px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--c,#ffe14a) calc(var(--p)*1%),#1f2738 0);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.ring::after{content:"";position:absolute;inset:8px;background:#131824;border-radius:50%}
+.ring span{position:relative;z-index:1;font-size:24px;font-weight:800}
+.verdict h3{margin:0;font-size:18px}
+.verdict p{margin:2px 0 0;color:#a8b1c4;font-size:13.5px}
+.bar{margin-top:10px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;color:#a8b1c4;margin-bottom:4px}
+.bar .t b{color:#e8ecf4}
+.track{height:10px;background:#1b2232;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .35s ease}
+.route{
+  border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.07);
+  border-radius:14px;padding:12px;margin-top:14px;
+}
+.route b{color:#22c55e}
+.route p{margin:4px 0 0;font-size:13.5px;color:#c5cddd}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:10px 0;border-top:1px dashed #263049}
+.tl li:first-child{border-top:0}
+.tl .d{
+  flex:none;width:92px;font-size:12.5px;font-weight:800;color:#38bdf8;
+}
+.tl .d small{display:block;color:#8590a6;font-weight:400}
+.tl .x{font-size:14px;min-width:0;word-break:break-word}
+.tl .x strong{display:block;color:#fff}
+.tl .x span{color:#a8b1c4;font-size:13px}
+.btn{
+  appearance:none;border:0;cursor:pointer;width:100%;min-height:52px;border-radius:14px;
+  background:#ffe14a;color:#0b0d12;font:inherit;font-weight:800;font-size:16px;margin-top:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+}
+.btn:active{transform:scale(.98)}
+.btn.line{background:#22c55e;color:#04140a}
+.btn.ghost{background:transparent;border:1px solid #263049;color:#e8ecf4;font-weight:700}
+.note{font-size:12px;color:#7a8499;margin:10px 0 0}
+footer{padding:28px 0 40px;text-align:center}
+footer p{font-size:12.5px;color:#7a8499;margin:10px 0 0}
+footer a.src{color:#38bdf8}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
+  background:#22c55e;color:#04140a;font-weight:800;padding:12px 20px;border-radius:99px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:50;font-size:14px;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){.chips{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap"><a class="back" href="../">← 巴斯 AI 工具箱 · @bath.tw</a></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">XR Bootcamp × Pico Space Program</span>
+    <h1>太空 AI 大賽<br><em>參賽衝刺規劃器</em></h1>
+    <p class="lead">AI 結合 AR，總獎金高達 51,000 美元。選一個情境，立刻算出你的準備度、主打路線與倒數時程表。</p>
+  </section>
+
+  <section class="card">
+    <div class="facts">
+      <div class="fact"><div class="k">獎金（影片資訊）</div><div class="v y">US$51,000</div><div class="s">高達五萬一千美元</div></div>
+      <div class="fact"><div class="k">距離截止</div><div class="v g" id="cdDays">—</div><div class="s" id="cdSub">&nbsp;</div></div>
+      <div class="fact wide"><div class="k">比賽期間</div><div class="v c" style="font-size:17px">11/18 → 隔年 2/1</div><div class="s">空間運算或 AI 模型都能派上用場。年份依查核日推算為 2026/11/18 ~ 2027/02/01，時區與確切截止時間請以官方頁面為準。</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">1</span>一鍵選你的情境</h2>
+    <p class="sub">點下去，下方結果立刻更新</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>微調你的條件</h2>
+    <p class="sub">不確定也沒關係，先估個大概</p>
+    <div class="ctl">
+      <label for="ai">AI 熟悉度</label>
+      <select id="ai">
+        <option value="0">0・完全沒碰過</option>
+        <option value="1">1・會用 ChatGPT / API 工具</option>
+        <option value="2">2・做過 AI 應用或串接模型</option>
+        <option value="3">3・能自己訓練或調校模型</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="xr">XR / 空間運算熟悉度</label>
+      <select id="xr">
+        <option value="0">0・完全沒碰過</option>
+        <option value="1">1・玩過 VR / AR 但沒開發</option>
+        <option value="2">2・做過 Unity 或 3D 原型</option>
+        <option value="3">3・做過 XR 專案或上架</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="ctl">
+        <label for="team">團隊人數</label>
+        <select id="team">
+          <option value="1">1 人</option><option value="2">2 人</option>
+          <option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="hrs">每人每週 <b id="hrsV">10</b> 小時</label>
+        <input type="range" id="hrs" min="2" max="40" step="1" value="10">
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="result">
+    <h2><span class="n">3</span>你的參賽評估</h2>
+    <p class="sub">依你的條件即時計算</p>
+    <div class="score-hero">
+      <div class="ring" id="ring"><span id="total">0</span></div>
+      <div class="verdict"><h3 id="vTitle">—</h3><p id="vText">—</p></div>
+    </div>
+    <div class="bar"><div class="t"><span>技術組合</span><b id="b1v">0%</b></div><div class="track"><div class="fill" id="b1" style="background:#38bdf8"></div></div></div>
+    <div class="bar"><div class="t"><span>時間充裕度</span><b id="b2v">0%</b></div><div class="track"><div class="fill" id="b2" style="background:#ffe14a"></div></div></div>
+    <div class="bar"><div class="t"><span>分工彈性</span><b id="b3v">0%</b></div><div class="track"><div class="fill" id="b3" style="background:#22c55e"></div></div></div>
+    <div class="route"><b id="rTitle">—</b><p id="rText">—</p></div>
+    <p class="note" id="hoursNote"></p>
+    <p class="note">※ 評分與 120 小時基準為巴斯自訂的粗略估算，並非官方標準，僅供規劃參考。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>倒數衝刺時程表</h2>
+    <p class="sub" id="tlSub">—</p>
+    <ul class="tl" id="tl"></ul>
+    <button class="btn" id="copy">📋 一鍵複製我的衝刺清單</button>
+    <p class="note">提交規格、評審標準、平台與裝置要求，請務必回官方頁面確認。</p>
+  </section>
+
+  <section class="card">
+    <h2>💰 獎金概算（選用）</h2>
+    <p class="sub">匯率請自行輸入，僅供想像，實際獎金分配方式以官方規則為準</p>
+    <div class="row2">
+      <div class="ctl" style="margin-top:0"><label for="fx">1 美元 ≈ 台幣</label><input type="number" id="fx" value="32" min="20" max="50" step="0.1" inputmode="decimal"></div>
+      <div class="ctl" style="margin-top:0"><label>51,000 美元 ≈</label><div class="fact" style="padding:10px 12px"><div class="v y" style="font-size:18px" id="twd">—</div></div></div>
+    </div>
+  </section>
+
+  <a class="btn ghost" href="https://pico-space-program.devpost.com/" target="_blank" rel="noopener">前往官方頁面 Devpost ↗</a>
+</main>
+
+<footer class="wrap">
+  <a class="btn line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
+  <p>來源：<a class="src" href="https://pico-space-program.devpost.com/" target="_blank" rel="noopener">pico-space-program.devpost.com</a>　・　來源查核日期：2026/12/12</p>
+  <p>巴斯 AI 工具箱 · @bath.tw ｜ INNORA lab</p>
+</footer>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+(function(){
+  var START = new Date(2026,10,18,0,0,0);
+  var END   = new Date(2027,1,1,23,59,59);
+  var DAY = 86400000;
+  var BENCH = 120;
+
+  var SCEN = [
+    {n:"🤖 AI 工程師", s:"AI 強、XR 剛起步", ai:3, xr:1, team:1, h:10},
+    {n:"🥽 XR 開發老手", s:"Unity 熟、AI 剛接觸", ai:1, xr:3, team:1, h:12},
+    {n:"🤝 AI＋XR 雙人組", s:"各擅其長互補", ai:2, xr:2, team:2, h:15},
+    {n:"🌙 下班週末戰士", s:"時間少、要精準", ai:2, xr:1, team:1, h:6},
+    {n:"🚀 全職衝刺小隊", s:"三人投入大量時間", ai:2, xr:2, team:3, h:35},
+    {n:"🌱 新手試水溫", s:"想先學、順便參賽", ai:0, xr:0, team:1, h:5}
+  ];
+
+  var $ = function(id){return document.getElementById(id)};
+  var st = {ai:3, xr:1, team:1, h:10, sc:0};
+
+  var chips = $("chips");
+  SCEN.forEach(function(s,i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.innerHTML = s.n + "<small>" + s.s + "</small>";
+    b.onclick = function(){
+      st.sc = i; st.ai = s.ai; st.xr = s.xr; st.team = s.team; st.h = s.h;
+      $("ai").value = s.ai; $("xr").value = s.xr; $("team").value = s.team; $("hrs").value = s.h;
+      render();
+    };
+    chips.appendChild(b);
+  });
+
+  ["ai","xr","team"].forEach(function(id){
+    $(id).onchange = function(){ st[id] = +this.value; st.sc = -1; render(); };
+  });
+  $("hrs").oninput = function(){ st.h = +this.value; st.sc = -1; render(); };
+  $("fx").oninput = function(){
+    var v = parseFloat(this.value);
+    $("twd").textContent = isFinite(v) && v>0 ? "約 " + Math.round(51000*v).toLocaleString("zh-TW") + " 元" : "—";
+  };
+
+  function pad(n){return n}
+  function fmt(d){return (d.getMonth()+1) + "/" + d.getDate()}
+
+  function plan(){
+    var now = new Date();
+    var from = now > START ? new Date(now.getFullYear(),now.getMonth(),now.getDate()) : START;
+    var days = Math.ceil((END - from)/DAY);
+    return {from:from, days:days, now:now};
+  }
+
+  function countdown(){
+    var p = plan(), now = p.now;
+    if(now < START){
+      var d = Math.ceil((START-now)/DAY);
+      $("cdDays").textContent = "距開賽 " + d + " 天";
+      $("cdSub").textContent = "開賽後到 2/1 約 " + p.days + " 天";
+    } else if(now <= END){
+      var d2 = Math.ceil((END-now)/DAY);
+      $("cdDays").textContent = d2 + " 天";
+      $("cdSub").textContent = "依推算截止 2027/2/1";
+    } else {
+      $("cdDays").textContent = "已過期";
+      $("cdSub").textContent = "請查官方頁面是否有下一屆";
+    }
+  }
+
+  function calc(){
+    var p = plan();
+    var weeks = Math.max(p.days,0)/7;
+    var eff = st.h * weeks * (1 + 0.7*(st.team-1));
+    var tech = Math.min(1,(st.ai+st.xr)/6 + 0.1*(st.team-1));
+    var time = Math.min(1, eff/BENCH);
+    var flex = Math.min(1, 0.3 + 0.23*(st.team-1) + (Math.min(st.ai,st.xr)>=2?0.1:0));
+    var total = Math.round((0.4*tech + 0.4*time + 0.2*flex)*100);
+    if(p.days<=0) total = 0;
+    var route;
+    if(st.ai >= st.xr+1) route = "ai";
+    else if(st.xr >= st.ai+1) route = "xr";
+    else route = "mix";
+    return {p:p, eff:eff, tech:tech, time:time, flex:flex, total:total, route:route, weeks:weeks};
+  }
+
+  var ROUTES = {
+    ai:{t:"主打路線：AI 模型為核心，AR 當展示介面",
+        d:"你的強項是 AI，建議把力氣放在讓模型做出有感的結果，再用最簡單的 AR 畫面呈現，避免在 3D 細節上花太多時間。"},
+    xr:{t:"主打路線：空間運算為核心，AI 當功能引擎",
+        d:"你的強項是 XR，建議先做出順手的空間互動，再接一個 AI 功能（辨識、生成或對話）讓作品有亮點。"},
+    mix:{t:"主打路線：AI × AR 均衡混合",
+        d:"兩邊實力接近，最適合做「AI 與空間互動缺一不可」的作品。先定一個最小可展示情境，再擴充。"}
+  };
+
+  function milestones(c){
+    var r = c.route, D = c.p.days, f = c.p.from;
+    function dt(frac){return fmt(new Date(f.getTime() + Math.floor(D*frac)*DAY))}
+    var core = r==="ai" ? ["打通 AI 主流程","選定模型或 API，先讓「輸入 → 推論 → 輸出」能穩定跑起來。"]
+             : r==="xr" ? ["打通空間互動原型","完成放置、手勢或空間錨點等核心互動，先在裝置或模擬器上跑通。"]
+             : ["雙線並進打通核心","AI 流程與空間畫面各做一個最小版本，並在中段接起來。"];
+    var join = r==="ai" ? "把 AI 結果接到 AR 畫面，確保整段流程順暢。"
+             : r==="xr" ? "把 AI 功能接進空間場景，補上回饋與提示。"
+             : "整合 AI 與空間互動，砍掉不影響亮點的功能。";
+    var last = fmt(new Date(END.getTime() - 2*DAY));
+    return [
+      {d:dt(0)+" 起", s:"第 1 階段", t:"讀懂規則、確認提交項目", x:"回官方頁面確認資格、提交格式、評審標準與平台要求，並建立專案資料夾。"},
+      {d:dt(0.08), s:"約 8% 進度", t:"定題＋最小可展示情境", x:"用一句話說清楚：誰在什麼情境用 AI 與 AR 解決什麼問題。"},
+      {d:dt(0.25), s:"約 25% 進度", t:core[0], x:core[1]},
+      {d:dt(0.6), s:"約 60% 進度", t:"整合與砍功能", x:join},
+      {d:dt(0.8), s:"約 80% 進度", t:"錄 Demo、寫說明", x:"錄一支精簡的展示影片，準備作品介紹、使用技術與截圖（實際需求以官方為準）。"},
+      {d:last, s:"截止前緩衝", t:"提前完成提交", x:"預留 1～2 天處理上傳、網路或帳號問題，不要壓線。"}
+    ];
+  }
+
+  function render(){
+    var c = calc();
+    countdown();
+    // chips
+    Array.prototype.forEach.call(chips.children,function(el,i){el.classList.toggle("on",i===st.sc)});
+    $("hrsV").textContent = st.h;
+    // scores
+    var tot = c.total;
+    $("total").textContent = tot;
+    var ring = $("ring");
+    ring.style.setProperty("--p", tot);
+    var col = tot>=75 ? "#22c55e" : tot>=50 ? "#ffe14a" : "#f97316";
+    ring.style.setProperty("--c", col);
+    var vt, vx;
+    if(c.p.days<=0){ vt="這一輪似乎已截止"; vx="依推算時間已過，請到官方頁面確認是否有新一輪。"; }
+    else if(tot>=75){ vt="衝！條件相當漂亮"; vx="技術與時間都夠，重點是早點定題、早點提交。"; }
+    else if(tot>=50){ vt="可以衝，但要取捨"; vx="鎖定一個核心情境，功能寧少勿多，把 Demo 做順。"; }
+    else { vt="先縮小範圍做 MVP"; vx="時間或技術偏吃緊，建議只做一個亮點，必要時找隊友補位。"; }
+    $("vTitle").textContent = vt; $("vText").textContent = vx;
+    [["b1",c.tech],["b2",c.time],["b3",c.flex]].forEach(function(a){
+      $(a[0]).style.width = Math.round(a[1]*100)+"%";
+      $(a[0]+"v").textContent = Math.round(a[1]*100)+"%";
+    });
+    $("rTitle").textContent = ROUTES[c.route].t;
+    $("rText").textContent = ROUTES[c.route].d;
+    var hn = "預估可投入約 " + Math.round(c.eff) + " 小時（含團隊協作折損）。";
+    if(c.eff<40) hn += " 建議只做 1 個核心情境＋ 30 秒左右的展示。";
+    else if(c.eff<BENCH) hn += " 略低於 120 小時基準，建議控制範圍。";
+    else hn += " 已達 120 小時基準，可以多花時間打磨。";
+    $("hoursNote").textContent = c.p.days>0 ? hn : "";
+    // timeline
+    var tl = $("tl"); tl.innerHTML = "";
+    if(c.p.days<=0){
+      $("tlSub").textContent = "目前已超過推算的截止日。";
+    } else {
+      $("tlSub").textContent = "從 " + fmt(c.p.from) + " 到 2/1，共約 " + c.p.days + " 天（約 " + c.weeks.toFixed(1) + " 週）";
+      milestones(c).forEach(function(m){
+        var li = document.createElement("li");
+        li.innerHTML = '<div class="d">'+m.d+'<small>'+m.s+'</small></div><div class="x"><strong>'+m.t+'</strong><span>'+m.x+'</span></div>';
+        tl.appendChild(li);
+      });
+    }
+    window.__c = c;
+  }
+
+  function buildText(){
+    var c = calc(), L = [];
+    L.push("【XR Bootcamp 太空 AI 大賽・我的衝刺清單】");
+    L.push("獎金：高達 51,000 美元｜期間：11/18 ～ 隔年 2/1（以官方為準）");
+    L.push("官方頁面：https://pico-space-program.devpost.com/");
+    L.push("");
+    L.push("我的條件：AI " + st.ai + "／3、XR " + st.xr + "／3、" + st.team + " 人、每人每週 " + st.h + " 小時");
+    L.push("準備度：" + c.total + " 分｜" + ROUTES[c.route].t);
+    L.push("");
+    if(c.p.days>0){
+      milestones(c).forEach(function(m,i){
+        L.push("☐ " + m.d + "｜" + m.t + "：" + m.x);
+      });
+    } else L.push("目前超過推算截止日，請查官方頁面。");
+    L.push("");
+    L.push("工具：巴斯 AI 工具箱 @bath.tw");
+    return L.join("\n");
+  }
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function(){t.classList.remove("show")},1800);
+  }
+  $("copy").onclick = function(){
+    var txt = buildText();
+    function fb(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy"); toast("已複製衝刺清單！")}catch(e){toast("複製失敗，請手動選取")}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){toast("已複製衝刺清單！")},fb);
+    } else fb();
+  };
+
+  // init
+  $("ai").value = st.ai; $("xr").value = st.xr; $("team").value = st.team; $("hrs").value = st.h;
+  $("fx").oninput.call($("fx"));
+  render();
+})();
+</script>
+</body>
+</html>
