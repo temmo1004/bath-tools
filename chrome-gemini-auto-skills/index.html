@@ -486,9 +486,6 @@
     <div class="result-card">
       <div class="result-header">
         <div style="font-size: 14px; font-weight: 700;">生成 Gemini 技能指令 (Skill Prompt)</div>
-        <div class="score-badge" id="compat-badge">
-          <span>●</span> 相容觸發率 98%
-        </div>
       </div>
 
       <div class="prompt-box-wrapper">
@@ -508,8 +505,8 @@
         使用注意事項與環境需求
       </div>
       <ul class="info-list">
-        <li>僅限<strong>電腦版 Google Chrome 瀏覽器</strong>（手機版目前僅支援選單呼叫）。</li>
-        <li>請確定 Chrome 已登入 Google 帳號，並在設定中開啟「Gemini 自動套用技能」開關。</li>
+        <li>僅限<strong>電腦版 Google Chrome 瀏覽器</strong>。</li>
+        <li>請確定 Chrome 已登入 Google 帳號，並確認該技能的「自動使用」已開啟（每個技能可單獨開關）。</li>
         <li>包含敏感隱私之網頁（如網路銀行），建議將觸發層級設為「詢問後執行」。</li>
       </ul>
     </div>
@@ -538,7 +535,6 @@
         icon: '✉️',
         title: '信件語氣修訂',
         sub: 'Gmail / Outlook 自動套用',
-        score: '98%',
         triggerDomain: 'mail.google.com, outlook.live.com',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: E-mail Tone Formatter]\n當偵測到我在電子郵件撰寫頁面 (${tone}) 時：\n1. 自動檢查草稿語氣是否過於強烈或不明確。\n2. 調整為專業、有禮貌且簡潔的商業寫作風格。\n3. ${custom}`
       },
@@ -547,7 +543,6 @@
         icon: '🥗',
         title: '食譜過敏原檢查',
         sub: '網頁食譜 / 餐廳菜單',
-        score: '95%',
         triggerDomain: 'allrecipes.com, cookpad.com, 食譜網站',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: Recipe & Allergen Checker]\n當我在瀏覽任何食譜或美食網頁時：\n1. 自動醒目提示潛在過敏原與高熱量成分 (${tone})。\n2. 提供更健康的替代食材建議。\n3. ${custom}`
       },
@@ -556,7 +551,6 @@
         icon: '💻',
         title: 'GitHub Code Review',
         sub: 'PR / Code Review 自動審查',
-        score: '99%',
         triggerDomain: 'github.com, gitlab.com',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: Automated Code Reviewer]\n當我開啟 GitHub Pull Request 或 Code 檢視頁面時：\n1. 自動掃描是否有 Security Vulnerability、效能瓶頸及命名規範問題。\n2. 輸出格式：${tone}。\n3. ${custom}`
       },
@@ -565,7 +559,6 @@
         icon: '🛍️',
         title: '網購規格與 CP 值分析',
         sub: '電商商品頁自動分析',
-        score: '92%',
         triggerDomain: 'shopee, amazon, pchome, momo',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: Smart Shopping Assistant]\n當我瀏覽電商商品頁面時：\n1. 自動摘要該商品的優缺點評價與規格亮點 (${tone})。\n2. 標示出是否有陷阱描述或不合理的定價。\n3. ${custom}`
       },
@@ -574,7 +567,6 @@
         icon: '✈️',
         title: '旅遊行程避雷與比價',
         sub: 'Booking / Agoda 頁面',
-        score: '90%',
         triggerDomain: 'booking.com, agoda.com, klook.com',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: Travel Risk Checker]\n當我瀏覽飯店或行程預訂頁面時：\n1. 自動檢查負評中最常出現的隱藏缺點（如噪音、衛生、壁癌）。\n2. 輸出簡潔結果 (${tone})。\n3. ${custom}`
       },
@@ -583,7 +575,6 @@
         icon: '📄',
         title: '論文與長文重點提煉',
         sub: 'ArXiv / PDF / 報導頁面',
-        score: '96%',
         triggerDomain: 'arxiv.org, medium.com, news sites',
         template: (tone, custom) => `[Chrome Gemini Auto-Skill: Research Summarizer]\n當我開啟學術論文或長篇新聞時：\n1. 自動提取核心研究貢獻、實驗結果與結論。\n2. 輸出風格：${tone}。\n3. ${custom}`
       }
@@ -599,7 +590,6 @@
     const outputToneSelect = document.getElementById('output-tone');
     const customRuleInput = document.getElementById('custom-rule');
     const promptOutput = document.getElementById('prompt-output');
-    const compatBadge = document.getElementById('compat-badge');
     const copyBtn = document.getElementById('copy-btn');
     const toast = document.getElementById('toast');
 
@@ -653,7 +643,6 @@
 
       const generatedText = modePrefix + activePreset.template(toneText, customRuleText);
       promptOutput.textContent = generatedText;
-      compatBadge.innerHTML = `<span>●</span> 自動觸發相容度 ${activePreset.score}`;
     }
 
     // Copy Action
