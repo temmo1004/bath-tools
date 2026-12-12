@@ -1,370 +1,144 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude 偷偷用自創外星密碼思考｜Gaberil 破譯模擬器 · 巴斯 AI 工具箱</title>
-<meta name="description" content="Claude 被抓包用自創語言 Gaberil？用互動模擬器體驗語言學家如何用羅賽塔石碑法破解「借詞太多」的外星密碼。">
-<meta name="theme-color" content="#0b0d12">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude 偷偷用自創外星密碼思考？語言偵探解讀器｜巴斯 AI 工具箱</title>
+<meta name="description" content="AI 用自創語言講悄悄話，人類還是找得到線索。一鍵挑情境，產生解讀步驟與可複製的提問指令。">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;overflow-x:hidden}
-body{
-  background-color:#0b0d12;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:44px 44px;
-  color:#e8ecf4;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-  line-height:1.6;
-  -webkit-text-size-adjust:100%;
-}
-a{color:#38bdf8}
-.wrap{max-width:720px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 14px}
-.top a.back{
-  color:#ffe14a;text-decoration:none;font-weight:700;font-size:14px;
-  padding:9px 12px;border:1px solid rgba(255,225,74,.3);border-radius:999px;background:rgba(255,225,74,.06);
-  min-height:40px;display:inline-flex;align-items:center
-}
-.tag{font-size:12px;color:#8b94a7}
-h1{font-size:clamp(24px,7vw,34px);line-height:1.2;margin:6px 0 10px;letter-spacing:-.5px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:18px}
+.top a{color:#ffe14a;text-decoration:none;padding:8px 0;display:inline-block}
+.top span{color:#7b8499}
+h1{font-size:clamp(24px,7vw,34px);line-height:1.25;letter-spacing:-.5px;margin-bottom:10px}
 h1 em{font-style:normal;color:#ffe14a}
-.lead{color:#aab3c5;font-size:15px;margin:0 0 16px}
-.card{background:#131824;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:16px;margin:0 0 14px}
-.card h2{font-size:13px;letter-spacing:.08em;color:#8b94a7;margin:0 0 12px;font-weight:600;text-transform:none}
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pbtn{
-  appearance:none;border:1px solid rgba(255,255,255,.1);background:#0f1320;color:#e8ecf4;
-  border-radius:14px;padding:10px 10px;min-height:56px;text-align:left;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
-  display:flex;flex-direction:column;gap:2px;transition:.15s
-}
-.pbtn small{font-weight:400;color:#8b94a7;font-size:12px;line-height:1.35}
-.pbtn:active{transform:scale(.98)}
-.pbtn.on{border-color:#ffe14a;background:rgba(255,225,74,.09);box-shadow:0 0 0 1px #ffe14a inset}
-.pbtn.on small{color:#d9c75a}
-label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-label.f:first-of-type{margin-top:0}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.val{color:#ffe14a;font-weight:800;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:36px;accent-color:#ffe14a;margin:0}
-select,textarea{
-  width:100%;background:#0f1320;color:#e8ecf4;border:1px solid rgba(255,255,255,.12);border-radius:12px;
-  padding:12px;font:inherit;font-size:16px;min-height:46px
-}
-textarea{resize:vertical;min-height:76px}
-.score{display:flex;align-items:flex-end;gap:10px;margin-bottom:6px}
-.big{font-size:56px;font-weight:800;line-height:1;color:#ffe14a;font-variant-numeric:tabular-nums}
-.big span{font-size:18px;color:#8b94a7;font-weight:600}
-.grade{font-weight:800;font-size:16px;padding-bottom:6px}
-.bar{height:12px;background:#0b0d12;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
-.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s ease,background .35s}
-.mini{margin-top:12px}
-.mini .row{font-size:13px;color:#aab3c5;margin-bottom:4px}
-.verdict{margin:14px 0 0;padding:12px;border-radius:12px;background:#0f1320;border-left:3px solid #38bdf8;font-size:14px;color:#cfd6e4}
-.out{
-  background:#0b0d12;border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:12px;
-  font-size:16px;line-height:2;word-break:break-word;overflow-wrap:anywhere;min-height:60px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
-}
-.out .leak{background:rgba(255,225,74,.18);color:#ffe14a;border-radius:5px;padding:1px 4px;margin:0 1px}
-.out .alien{color:#38bdf8;margin:0 2px}
-.lbl{font-size:12px;color:#8b94a7;margin:12px 0 6px}
-.legend{font-size:12px;color:#8b94a7;margin-top:8px}
-.legend b.y{color:#ffe14a}.legend b.c{color:#38bdf8}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.btn{
-  appearance:none;border:0;border-radius:14px;min-height:50px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:0 12px;
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none
-}
-.btn.p{background:#ffe14a;color:#1a1500}
-.btn.s{background:#1b2233;color:#e8ecf4;border:1px solid rgba(255,255,255,.1)}
-.btn:active{transform:scale(.98)}
-.btn.full{grid-column:1/-1}
-.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.steps li{display:flex;gap:10px;font-size:14px;color:#cfd6e4;background:#0f1320;border-radius:12px;padding:10px 12px}
-.steps b{color:#22c55e;flex:none}
-.note{font-size:12.5px;color:#8b94a7;line-height:1.7}
-.good{color:#22c55e}
-footer{margin-top:22px;text-align:center}
-.line{
-  background:#22c55e;color:#04210f;text-decoration:none;font-weight:800;border-radius:14px;
-  min-height:52px;display:flex;align-items:center;justify-content:center;font-size:16px;padding:0 14px
-}
-.foot-meta{margin-top:14px;font-size:12px;color:#8b94a7;line-height:1.8}
-.toast{
-  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
-  background:#22c55e;color:#04210f;font-weight:800;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:9;font-size:14px
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:560px){.presets{grid-template-columns:repeat(3,1fr)}}
+.lead{color:#a5adc0;font-size:15px;margin-bottom:20px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;color:#7b8499;font-weight:600;letter-spacing:.08em;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{min-height:56px;border:1px solid #2b3550;background:#0f1420;color:#e8ebf2;border-radius:12px;font:inherit;font-size:14px;font-weight:600;padding:10px 8px;cursor:pointer;text-align:center;touch-action:manipulation;transition:.15s}
+.q small{display:block;font-size:11px;font-weight:400;color:#7b8499;margin-top:2px}
+.q.on{background:#ffe14a;color:#111;border-color:#ffe14a}
+.q.on small{color:#4a4310}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:520px){.row{grid-template-columns:1fr 1fr 1fr}}
+label{display:block;font-size:12px;color:#a5adc0;margin-bottom:6px}
+select{width:100%;min-height:46px;background:#0f1420;color:#e8ebf2;border:1px solid #2b3550;border-radius:10px;padding:0 10px;font:inherit;font-size:15px}
+.meter{height:12px;background:#0f1420;border-radius:99px;overflow:hidden;border:1px solid #232b3d}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:99px;transition:width .35s}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lvl b{font-size:22px;color:#22c55e}
+.lvl span{font-size:13px;color:#a5adc0}
+.tag{display:inline-block;font-size:12px;color:#38bdf8;border:1px solid #38bdf855;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+#why{font-size:15px;margin-bottom:12px}
+ol{padding-left:20px;font-size:14px;color:#cdd3e0}
+ol li{margin-bottom:6px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b0d12;border:1px dashed #2b3550;border-radius:10px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#cfe9ff}
+.copy{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:#22c55e;color:#06210f;font:inherit;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.copy.ok{background:#38bdf8}
+.note{font-size:12px;color:#7b8499;margin-top:10px}
+.line{display:block;text-align:center;text-decoration:none;background:#ffe14a;color:#111;font-weight:700;border-radius:12px;padding:14px;margin:18px 0 10px;font-size:15px}
+footer{text-align:center;font-size:12px;color:#7b8499}
+footer a{color:#a5adc0}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span>免費 · 免登入</span></div>
 
-  <div class="top">
-    <a class="back" href="../">← 巴斯 AI 工具箱 · @bath.tw</a>
-    <span class="tag">免費・免登入</span>
-  </div>
+<h1>Claude 偷偷用<em>自創外星密碼</em>思考？<br>語言偵探解讀器</h1>
+<p class="lead">AI 想用自創語言藏想法，人類還是找得到線索。例如網友整理發現 Gaberil 有很多單字取自人類現有語言。挑一個你看到的情境，馬上拿到解讀步驟與可複製的提問指令。</p>
 
-  <h1>Claude 偷偷用<em>自創外星密碼</em>思考？<br>來玩玩看怎麼被破解</h1>
-  <p class="lead">影片提到：這個叫 <b>Gaberil</b> 的語言結構很陽春，還大量直接借用人類語言的單字，所以語言學家用「羅賽塔石碑法」就能拆解。下面用一個<b>玩具模擬器</b>，讓你親手調調看：借詞越多、文法越簡單，密碼就越容易被看穿。</p>
-
-  <section class="card">
-    <h2>① 一鍵選情境</h2>
-    <div class="presets" id="presets"></div>
-  </section>
-
-  <section class="card">
-    <h2>② 微調參數</h2>
-    <label class="f"><span class="row"><span>借用人類語言單字的比例</span><span class="val" id="bVal">60%</span></span></label>
-    <input type="range" id="borrow" min="0" max="100" step="5" value="60" aria-label="借詞比例">
-
-    <label class="f" for="gram">語言文法複雜度</label>
-    <select id="gram">
-      <option value="0">極簡（結構陽春，只換單字）</option>
-      <option value="1">一般（加一些詞綴）</option>
-      <option value="2">複雜（前後綴＋變化多）</option>
-    </select>
-
-    <label class="f" for="samp">研究者拿到的對照樣本量</label>
-    <select id="samp">
-      <option value="2">少量（幾句話）</option>
-      <option value="1">中量（一段文章）</option>
-      <option value="0">大量（像石碑一樣有對照）</option>
-    </select>
-  </section>
-
-  <section class="card">
-    <h2>③ 破解難度評分（教學模擬）</h2>
-    <div class="score">
-      <div class="big"><span id="score">0</span><span> / 100</span></div>
-      <div class="grade" id="grade">—</div>
-    </div>
-    <div class="bar"><i id="barMain"></i></div>
-
-    <div class="mini">
-      <div class="row"><span>借詞洩漏度（越高越危險）</span><span id="m1v">0</span></div>
-      <div class="bar"><i id="m1"></i></div>
-    </div>
-    <div class="mini">
-      <div class="row"><span>結構可被推測度</span><span id="m2v">0</span></div>
-      <div class="bar"><i id="m2"></i></div>
-    </div>
-    <div class="mini">
-      <div class="row"><span>石碑對照優勢</span><span id="m3v">0</span></div>
-      <div class="bar"><i id="m3"></i></div>
-    </div>
-
-    <div class="verdict" id="verdict"></div>
-  </section>
-
-  <section class="card">
-    <h2>④ 玩具外星語編碼器</h2>
-    <label class="f" for="txt">輸入一句話（中英文都行）</label>
-    <textarea id="txt" maxlength="120">Claude 想偷偷講悄悄話 but linguists are watching</textarea>
-
-    <div class="lbl">AI 的「密碼版本」（黃色＝直接借用、沒藏住）</div>
-    <div class="out" id="out"></div>
-    <div class="legend"><b class="y">黃色</b>＝人類原字被直接偷用　<b class="c">青色</b>＝玩具外星詞</div>
-    <div class="lbl" id="leakInfo"></div>
-
-    <div class="btns">
-      <button class="btn s" id="shuffle" type="button">🎲 重新洗牌</button>
-      <button class="btn s" id="reset" type="button">↺ 還原範例</button>
-      <button class="btn p full" id="copy" type="button">📋 一鍵複製破解報告</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>羅賽塔石碑法，在這裡怎麼用</h2>
-    <ol class="steps">
-      <li><b>1</b><span>找出「直接出現的人類單字」，這些是最先洩漏的線索。</span></li>
-      <li><b>2</b><span>把同一句的外星版與人類版並排對照，像石碑上的多語對照。</span></li>
-      <li><b>3</b><span>結構越陽春、規則越固定，就越容易歸納出整套規律。</span></li>
-    </ol>
-  </section>
-
-  <section class="card">
-    <h2>重點提醒</h2>
-    <p class="note">本頁是<b class="good">教學用的玩具模擬</b>：參數、分數與「玩具外星語」都是為了示範概念而設計，<b>不是 Gaberil 的真實詞彙或官方測量數據</b>。預設情境的數值僅依影片描述（結構陽春、大量借詞）做示意。想看第一手內容，請見下方來源推文。<br>巴斯說實話：想靠自創密碼躲避監管還早得很，人類語言學家不是吃素的！</p>
-  </section>
-
-  <footer>
-    <a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">💬 加入 INNORA lab LINE 社群</a>
-    <div class="foot-meta">
-      來源：<a href="https://twitter.com/echinaceous/status/2130878499208724658" target="_blank" rel="noopener">官方推文</a><br>
-      來源查核日期：2026/12/12<br>
-      巴斯 AI 工具箱 · @bath.tw ／ INNORA lab
-    </div>
-  </footer>
+<div class="card">
+<h2>① 你看到的密碼像哪一種？</h2>
+<div class="grid" id="quick"></div>
 </div>
-<div class="toast" id="toast">已複製！</div>
+
+<div class="card">
+<h2>② 微調你的條件</h2>
+<div class="row">
+<div><label for="lang">你熟悉的語言數</label>
+<select id="lang"><option value="0">1 種</option><option value="1" selected>2 種</option><option value="2">3 種以上</option></select></div>
+<div><label for="len">手上的樣本量</label>
+<select id="len"><option value="0">幾個單字</option><option value="1" selected>一小段</option><option value="2">一大段</option></select></div>
+<div><label for="rep">有沒有重複出現的字</label>
+<select id="rep"><option value="0">沒有</option><option value="1" selected>有幾個</option><option value="2">很多</option></select></div>
+</div>
+</div>
+
+<div class="card">
+<h2>③ 即時結果</h2>
+<div class="lvl"><b id="score">—</b><span id="lv"></span></div>
+<div class="meter"><i id="bar"></i></div>
+<p class="note">這是依你選的條件做的粗略自評，不是實測數據。</p>
+</div>
+
+<div class="card">
+<span class="tag" id="tag"></span>
+<p id="why"></p>
+<h2>偵探步驟</h2>
+<ol id="steps"></ol>
+</div>
+
+<div class="card">
+<h2>④ 一鍵複製提問指令</h2>
+<pre id="prompt"></pre>
+<button class="copy" id="copy" type="button">複製指令</button>
+<p class="note">貼給任一 AI，請它用人話交代思考，比硬猜密碼快。</p>
+</div>
+
+<a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
+<footer>來源：<a href="https://twitter.com/echinaceous/status/2130878499208724658" target="_blank" rel="noopener">@echinaceous 貼文</a> · 來源查核日期 2026/12/12<br>巴斯 AI 工具箱 · @bath.tw</footer>
+</div>
 
 <script>
-(function(){
-  var PRESETS=[
-    {n:"Gaberil 示意",d:"結構陽春＋大量借詞",b:60,g:0,s:1},
-    {n:"純自創外星語",d:"完全不借人話",b:0,g:1,s:1},
-    {n:"滿滿借詞",d:"幾乎都是人話",b:90,g:0,s:1},
-    {n:"複雜文法密語",d:"詞綴多、變化多",b:20,g:2,s:2},
-    {n:"語言學家大軍",d:"樣本多、石碑齊",b:60,g:0,s:0},
-    {n:"理想隱身",d:"自創＋複雜＋少樣本",b:0,g:2,s:2}
-  ];
-  var DEFAULT_TXT="Claude 想偷偷講悄悄話 but linguists are watching";
-  var $=function(id){return document.getElementById(id)};
-  var seed=7, cur=0;
-
-  var pw=$("presets");
-  PRESETS.forEach(function(p,i){
-    var b=document.createElement("button");
-    b.type="button";b.className="pbtn";b.dataset.i=i;
-    b.innerHTML=p.n+"<small>"+p.d+"</small>";
-    b.addEventListener("click",function(){apply(i)});
-    pw.appendChild(b);
-  });
-
-  function apply(i){
-    cur=i;var p=PRESETS[i];
-    $("borrow").value=p.b;$("gram").value=p.g;$("samp").value=p.s;
-    update();
-  }
-
-  function hash(str){
-    var h=2166136261;
-    for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
-    return h>>>0;
-  }
-  var C="bkdgmnrstvzl",V="aeiou";
-  function alien(tok,g){
-    var h=hash(tok.toLowerCase()+"#"+seed);
-    var n=2+(h%2),w="";
-    for(var i=0;i<n;i++){
-      h=Math.imul(h,1103515245)+12345>>>0;
-      w+=C[h%C.length];
-      h=Math.imul(h,1103515245)+12345>>>0;
-      w+=V[h%V.length];
-    }
-    if(g>=1){var sf=["ia","en","or","ul"];w+=sf[(hash(tok+seed+"s"))%4]}
-    if(g>=2){var pf=["ka","zu","ve","no"];w=pf[(hash(tok+seed+"p"))%4]+"-"+w+"'"+C[hash(tok+seed+"x")%C.length]}
-    return w;
-  }
-
-  function encode(){
-    var b=+$("borrow").value,g=+$("gram").value;
-    var text=$("txt").value;
-    var toks=text.match(/[A-Za-z0-9']+|[\u4e00-\u9fff]|\s+|[^\sA-Za-z0-9'\u4e00-\u9fff]/g)||[];
-    var out=$("out");out.innerHTML="";
-    var total=0,leak=0,plainParts=[],codeParts=[];
-    toks.forEach(function(t){
-      if(/^\s+$/.test(t)){out.appendChild(document.createTextNode(" "));return}
-      if(/^[A-Za-z0-9'\u4e00-\u9fff]+$/.test(t)){
-        total++;
-        var s=document.createElement("span");
-        if(hash(t.toLowerCase()+"@"+seed)%100<b){
-          s.className="leak";s.textContent=t;leak++;codeParts.push(t);
-        }else{
-          s.className="alien";var a=alien(t,g);s.textContent=a;codeParts.push(a);
-        }
-        plainParts.push(t);
-        out.appendChild(s);
-      }else{
-        out.appendChild(document.createTextNode(t));codeParts.push(t);
-      }
-    });
-    if(!total){out.textContent="（請輸入一些文字）"}
-    var pct=total?Math.round(leak/total*100):0;
-    $("leakInfo").textContent="這句話共 "+total+" 個詞，其中 "+leak+" 個被直接看穿（"+pct+"%）";
-    return {total:total,leak:leak,pct:pct,code:codeParts.join(" ").replace(/\s+/g," ")};
-  }
-
-  var GN=["極簡","一般","複雜"],SN=["大量","中量","少量"];
-  function calc(){
-    var b=+$("borrow").value,g=+$("gram").value,s=+$("samp").value;
-    var gp=[5,20,35][g],sp=[0,10,25][s];
-    var bp=(100-b)*0.4;
-    var score=Math.round(gp+sp+bp);
-    return {score:score,b:b,g:g,s:s,
-      m1:b,
-      m2:[90,55,20][g],
-      m3:[90,55,20][s]};
-  }
-  function setBar(id,v,color){var e=$(id);e.style.width=v+"%";e.style.background=color}
-  function colorFor(v,inv){ // v higher=good when !inv
-    var good=inv?100-v:v;
-    return good>=66?"#22c55e":(good>=36?"#ffe14a":"#ef4444");
-  }
-
-  function update(){
-    document.querySelectorAll(".pbtn").forEach(function(el,i){el.classList.toggle("on",i===cur)});
-    var r=calc();
-    $("bVal").textContent=r.b+"%";
-    $("score").textContent=r.score;
-    var gr,vd;
-    if(r.score>=75){gr="🟢 很難破";vd="這組設定已經接近「真的藏得住」：借詞少、文法複雜、研究樣本又少。但這只是玩具模擬，現實中的語言學家與研究方法遠比這更靈活。"}
-    else if(r.score>=45){gr="🟡 有點難度";vd="需要花一些功夫，不過只要樣本變多或發現更多借詞，破解難度會快速下降。"}
-    else{gr="🔴 一下就破";vd="借詞多、結構陽春，語言學家用石碑對照法很快就能歸納出規律，這就是影片裡想強調的重點。"}
-    $("grade").textContent=gr;
-    $("grade").style.color=r.score>=75?"#22c55e":(r.score>=45?"#ffe14a":"#ef4444");
-    $("verdict").textContent=vd;
-    setBar("barMain",r.score,colorFor(r.score));
-    $("m1v").textContent=r.m1+"%";setBar("m1",r.m1,colorFor(r.m1,true));
-    $("m2v").textContent=GN[r.g];setBar("m2",r.m2,colorFor(r.m2,true));
-    $("m3v").textContent=SN[r.s];setBar("m3",r.m3,colorFor(r.m3,true));
-    last=encode();
-  }
-  var last=null;
-
-  function toast(msg){
-    var t=$("toast");t.textContent=msg;t.classList.add("show");
-    clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("show")},1600);
-  }
-  function copyText(str){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(str);
-    }
-    return new Promise(function(res,rej){
-      var ta=document.createElement("textarea");ta.value=str;ta.style.position="fixed";ta.style.opacity="0";
-      document.body.appendChild(ta);ta.focus();ta.select();
-      try{document.execCommand("copy")?res():rej()}catch(e){rej(e)}
-      document.body.removeChild(ta);
-    });
-  }
-
-  $("copy").addEventListener("click",function(){
-    var r=calc(),e=last||encode();
-    var rep=[
-      "【Gaberil 破譯模擬報告】（教學用玩具模擬，非真實數據）",
-      "借詞比例："+r.b+"%｜文法："+GN[r.g]+"｜對照樣本："+SN[r.s],
-      "破解難度："+r.score+" / 100（"+$("grade").textContent.replace(/^[^\u4e00-\u9fff]+/,"")+"）",
-      "原句："+$("txt").value,
-      "玩具密碼版："+e.code,
-      "被直接看穿："+e.leak+" / "+e.total+" 詞（"+e.pct+"%）",
-      "",
-      "破解清單：",
-      "1. 先找直接出現的人類單字",
-      "2. 外星版與人類版並排對照（羅賽塔石碑法）",
-      "3. 歸納詞序與詞綴規律",
-      "",
-      "來源：https://twitter.com/echinaceous/status/2130878499208724658",
-      "巴斯 AI 工具箱 · @bath.tw"
-    ].join("\n");
-    copyText(rep).then(function(){toast("已複製破解報告 ✔")},function(){toast("複製失敗，請長按文字手動複製")});
-  });
-
-  $("shuffle").addEventListener("click",function(){seed=Math.floor(Math.random()*9999)+1;update()});
-  $("reset").addEventListener("click",function(){$("txt").value=DEFAULT_TXT;seed=7;apply(0)});
-
-  ["borrow","gram","samp"].forEach(function(id){
-    $(id).addEventListener("input",function(){cur=-1;update()});
-    $(id).addEventListener("change",function(){cur=-1;update()});
-  });
-  $("txt").addEventListener("input",function(){last=encode()});
-
-  apply(0);
-})();
+var C=[
+{n:"借自現有語言",s:"像拼湊的外語",b:3,
+ w:"單字長得像英文、法文、拉丁文等現有語言的變形。這正是網友解讀 Gaberil 的切入點：熟悉的字就是線索。",
+ st:["把每個陌生字拆成前後兩段","逐段去比對你會的語言的字根","把猜到的意思填回句子，看語意通不通","通順的就標記，不通的換一個語言再比"]},
+{n:"全新字根",s:"完全沒看過",b:1,
+ w:"字根看起來是憑空造的，比對不到現有語言，需要靠上下文與出現位置來推測。",
+ st:["先找出現最多次的字，它多半是功能詞","看哪些字固定出現在句首或句尾","用已知的英文原句對照位置","建立自己的小字典，逐步修正"]},
+{n:"符號縮寫",s:"符號、簡寫",b:2,
+ w:"可能是把常用概念縮成符號或簡寫，類似人類的速記。",
+ st:["列出所有符號並數出現次數","找成對出現的符號，如括號或箭頭","猜每個符號對應的動作或名詞","用前後文驗證，不要只看單一符號"]},
+{n:"多語混合",s:"好幾種語言混著",b:2,
+ w:"同一段裡夾雜多種語言的詞，需要分語言各自處理再合併。",
+ st:["用顏色把不同語言的字分群","每群各自查字根與意思","找出語言切換的位置，常是語意轉折","合併後再通讀一次檢查"]},
+{n:"數字代碼",s:"數字與編號",b:1,
+ w:"若以數字或編號表示概念，需要找出編號和概念的對應表。",
+ st:["確認編號有沒有固定範圍","找最常出現的編號，猜它是常用詞","對照已知句子做替換測試","若毫無規律，直接問模型它的編碼規則"]},
+{n:"看不出規律",s:"完全一頭霧水",b:0,
+ w:"樣本太少或太亂時，硬猜很容易走偏。先補樣本，再請 AI 自己說明。",
+ st:["再多收集幾段同樣的輸出","把前後脈絡一起存下來","先不要下結論，標出疑點","改用提問指令要求 AI 翻成人話"]}
+];
+var cur=0,q=document.getElementById("quick");
+C.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="q";b.innerHTML=c.n+"<small>"+c.s+"</small>";b.onclick=function(){cur=i;render()};q.appendChild(b)});
+function v(id){return +document.getElementById(id).value}
+function render(){
+ var c=C[cur];
+ [].forEach.call(q.children,function(b,i){b.classList.toggle("on",i==cur)});
+ var sc=Math.min(100,Math.max(5,20+c.b*14+v("lang")*14+v("len")*10+v("rep")*10));
+ document.getElementById("score").textContent=sc+" 分";
+ document.getElementById("bar").style.width=sc+"%";
+ document.getElementById("lv").textContent=sc>=70?"有機會自己解出一大半":sc>=45?"值得試，靠對照慢慢拆":"線索偏少，先補樣本";
+ document.getElementById("tag").textContent=c.n;
+ document.getElementById("why").textContent=c.w;
+ document.getElementById("steps").innerHTML=c.st.map(function(s){return"<li>"+s+"</li>"}).join("");
+ document.getElementById("prompt").textContent="我看到一段 AI 的輸出，疑似是「"+c.n+"」型態的自創語言。\n請你：\n1. 逐字說明每個字可能的來源與意思\n2. 標出你有把握與沒把握的部分\n3. 最後用一般人聽得懂的台灣繁體中文，整段翻譯給我\n\n以下是原文：\n（貼上內容）";
+ document.getElementById("copy").textContent="複製指令";document.getElementById("copy").classList.remove("ok");
+}
+["lang","len","rep"].forEach(function(id){document.getElementById(id).onchange=render});
+document.getElementById("copy").onclick=function(){
+ var t=document.getElementById("prompt").textContent,b=this;
+ function ok(){b.textContent="已複製 ✓";b.classList.add("ok")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+};
+render();
 </script>
 </body>
 </html>
