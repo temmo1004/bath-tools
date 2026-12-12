@@ -65,7 +65,7 @@ footer .btn{margin:12px auto 10px;max-width:360px}
 <div class="fact"><b>US$51,000</b><span>現金獎總額</span></div>
 <div class="fact"><b>免頭盔</b><span>PICO 模擬器測試</span></div>
 <div class="fact"><b>線上交件</b><span>作品須能在模擬器跑</span></div>
-<div class="fact"><b>需合格隊伍</b><span>台灣人不能單獨報名</span></div>
+<div class="fact"><b>需合格隊伍</b><span>住在台灣的人不能單獨報名</span></div>
 </div>
 <p class="note">截止：美西時間 2027/2/1 中午（約台灣時間 2027/2/2 凌晨 4:00）。獎金只發給有資格的隊友。</p>
 </div>
@@ -154,7 +154,7 @@ const s3=Math.min(100,Math.round(cap/40*100));
 const avg=Math.round((s1*2+s2+s3)/4);
 $("verdict").textContent=ms<=0?"已截止，下次再來":t<2?"先解決組隊資格，再談寫程式":avg>=70?"準備度高，可以開工":avg>=50?"可行，抓緊時間":"偏吃緊，建議縮小作品範圍";
 const L=[];
-if(t==0)L.push(["warn","台灣人不能單獨報名：先找有資格的隊伍加入，到官方 Devpost 看隊伍規則"]);
+if(t==0)L.push(["warn","住在台灣的人不能單獨報名：先找有資格的隊伍加入，到官方 Devpost 看隊伍規則"]);
 if(t==1)L.push(["warn","隊友都沒資格＝獎金可能領不到：補進至少一位合格隊友（獎金只發給有資格的隊友）"]);
 if(t==2)L.push(["ok","資格面就位：與隊友確認分工與獎金分配方式"]);
 if(e==0&&!a)L.push(["warn","沒寫過 Kotlin 又沒 AI 代理：先裝一個 AI 寫程式代理再開工"]);
