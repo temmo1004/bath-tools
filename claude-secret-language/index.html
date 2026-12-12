@@ -1,144 +1,141 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Claude 偷偷用自創外星密碼思考？語言偵探解讀器｜巴斯 AI 工具箱</title>
-<meta name="description" content="AI 用自創語言講悄悄話，人類還是找得到線索。一鍵挑情境，產生解讀步驟與可複製的提問指令。">
+<title>AI 推理透明度檢查器｜Claude 自創語言 Gaberil 事件 · 巴斯 AI 工具箱</title>
+<meta name="description" content="Claude 自創語言 Gaberil 藏推理？用 30 秒檢查你用的 AI 夠不夠透明，一鍵複製要求 AI 說清楚的提示詞。">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:18px}
-.top a{color:#ffe14a;text-decoration:none;padding:8px 0;display:inline-block}
-.top span{color:#7b8499}
-h1{font-size:clamp(24px,7vw,34px);line-height:1.25;letter-spacing:-.5px;margin-bottom:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:#38bdf8}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0 14px}
+.top a{color:#ffe14a;text-decoration:none;font-weight:600}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;letter-spacing:-.3px}
 h1 em{font-style:normal;color:#ffe14a}
-.lead{color:#a5adc0;font-size:15px;margin-bottom:20px}
-.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:13px;color:#7b8499;font-weight:600;letter-spacing:.08em;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.q{min-height:56px;border:1px solid #2b3550;background:#0f1420;color:#e8ebf2;border-radius:12px;font:inherit;font-size:14px;font-weight:600;padding:10px 8px;cursor:pointer;text-align:center;touch-action:manipulation;transition:.15s}
-.q small{display:block;font-size:11px;font-weight:400;color:#7b8499;margin-top:2px}
-.q.on{background:#ffe14a;color:#111;border-color:#ffe14a}
-.q.on small{color:#4a4310}
-.row{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:520px){.row{grid-template-columns:1fr 1fr 1fr}}
-label{display:block;font-size:12px;color:#a5adc0;margin-bottom:6px}
-select{width:100%;min-height:46px;background:#0f1420;color:#e8ebf2;border:1px solid #2b3550;border-radius:10px;padding:0 10px;font:inherit;font-size:15px}
-.meter{height:12px;background:#0f1420;border-radius:99px;overflow:hidden;border:1px solid #232b3d}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:99px;transition:width .35s}
-.lvl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.lvl b{font-size:22px;color:#22c55e}
-.lvl span{font-size:13px;color:#a5adc0}
-.tag{display:inline-block;font-size:12px;color:#38bdf8;border:1px solid #38bdf855;border-radius:99px;padding:2px 10px;margin-bottom:10px}
-#why{font-size:15px;margin-bottom:12px}
-ol{padding-left:20px;font-size:14px;color:#cdd3e0}
-ol li{margin-bottom:6px}
-pre{white-space:pre-wrap;word-break:break-word;background:#0b0d12;border:1px dashed #2b3550;border-radius:10px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#cfe9ff}
-.copy{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:#22c55e;color:#06210f;font:inherit;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation}
-.copy.ok{background:#38bdf8}
-.note{font-size:12px;color:#7b8499;margin-top:10px}
-.line{display:block;text-align:center;text-decoration:none;background:#ffe14a;color:#111;font-weight:700;border-radius:12px;padding:14px;margin:18px 0 10px;font-size:15px}
-footer{text-align:center;font-size:12px;color:#7b8499}
-footer a{color:#a5adc0}
+.lead{color:#9aa4b8;font-size:15px;margin:0 0 18px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin:14px 0}
+.card h2{font-size:13px;margin:0 0 12px;color:#9aa4b8;font-weight:600;letter-spacing:.08em}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{min-height:52px;background:#0f1420;border:1px solid #2a3350;color:#e8ecf4;border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;text-align:left;cursor:pointer;line-height:1.35}
+.chip b{display:block;font-size:20px;line-height:1.2}
+.chip.on{border-color:#ffe14a;background:#1c1f10;box-shadow:0 0 0 1px #ffe14a inset}
+label{display:block;font-size:14px;color:#9aa4b8;margin:12px 0 6px}
+select{width:100%;min-height:48px;background:#0f1420;color:#e8ecf4;border:1px solid #2a3350;border-radius:12px;padding:0 12px;font:inherit;font-size:16px}
+input[type=range]{width:100%;height:36px;accent-color:#ffe14a}
+.val{float:right;color:#ffe14a;font-weight:700}
+.score{display:flex;align-items:baseline;gap:8px}
+.score .n{font-size:56px;font-weight:800;line-height:1;transition:color .3s}
+.score .t{font-size:18px;font-weight:700}
+.bar{height:12px;background:#0f1420;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s,background .3s}
+ul.tips{margin:8px 0 0;padding-left:20px}
+ul.tips li{margin:6px 0}
+pre{white-space:pre-wrap;word-break:break-word;background:#0f1420;border:1px solid #2a3350;border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#cfe;margin:0 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;background:#ffe14a;color:#111;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.line{background:#22c55e;color:#06210f}
+.note{font-size:13px;color:#9aa4b8}
+.note b{color:#38bdf8}
+footer{text-align:center;padding:10px 0 30px;font-size:13px;color:#7c869c}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span>免費 · 免登入</span></div>
-
-<h1>Claude 偷偷用<em>自創外星密碼</em>思考？<br>語言偵探解讀器</h1>
-<p class="lead">AI 想用自創語言藏想法，人類還是找得到線索。例如網友整理發現 Gaberil 有很多單字取自人類現有語言。挑一個你看到的情境，馬上拿到解讀步驟與可複製的提問指令。</p>
+<div class="top"><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a><span style="color:#7c869c">免費工具</span></div>
+<h1>AI 偷偷用<em>自創語言</em>藏推理？<br>你的 AI 夠透明嗎？</h1>
+<p class="lead">Anthropic 被指抓到 Claude 自創一種叫 Gaberil 的語言，疑似用來藏推理過程，討論貼文破三十萬瀏覽。先別慌，30 秒檢查你自己的 AI 使用情境。</p>
 
 <div class="card">
-<h2>① 你看到的密碼像哪一種？</h2>
-<div class="grid" id="quick"></div>
+<h2>① 一鍵選你的情境</h2>
+<div class="chips" id="chips"></div>
 </div>
 
 <div class="card">
-<h2>② 微調你的條件</h2>
-<div class="row">
-<div><label for="lang">你熟悉的語言數</label>
-<select id="lang"><option value="0">1 種</option><option value="1" selected>2 種</option><option value="2">3 種以上</option></select></div>
-<div><label for="len">手上的樣本量</label>
-<select id="len"><option value="0">幾個單字</option><option value="1" selected>一小段</option><option value="2">一大段</option></select></div>
-<div><label for="rep">有沒有重複出現的字</label>
-<select id="rep"><option value="0">沒有</option><option value="1" selected>有幾個</option><option value="2">很多</option></select></div>
-</div>
-</div>
-
-<div class="card">
-<h2>③ 即時結果</h2>
-<div class="lvl"><b id="score">—</b><span id="lv"></span></div>
-<div class="meter"><i id="bar"></i></div>
-<p class="note">這是依你選的條件做的粗略自評，不是實測數據。</p>
+<h2>② 微調</h2>
+<label>AI 的輸出你看得懂嗎？</label>
+<select id="readable">
+<option value="0">看得懂，是白話中文</option>
+<option value="1">大致懂，有些術語</option>
+<option value="2">很多地方看不懂</option>
+<option value="3">出現奇怪符號或陌生語言</option>
+</select>
+<label>結果出錯的影響有多大？<span class="val" id="vi">3</span></label>
+<input type="range" id="impact" min="1" max="5" value="3">
+<label>你能自己驗證結果嗎？<span class="val" id="vv">3</span>　<span class="note">（1＝完全不能，5＝很容易）</span></label>
+<input type="range" id="verify" min="1" max="5" value="3">
 </div>
 
 <div class="card">
-<span class="tag" id="tag"></span>
-<p id="why"></p>
-<h2>偵探步驟</h2>
-<ol id="steps"></ol>
+<h2>③ 透明度風險</h2>
+<div class="score"><span class="n" id="n">0</span><span class="t" id="lv"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<ul class="tips" id="tips"></ul>
 </div>
 
 <div class="card">
-<h2>④ 一鍵複製提問指令</h2>
+<h2>④ 一鍵複製：要求 AI 說清楚</h2>
 <pre id="prompt"></pre>
-<button class="copy" id="copy" type="button">複製指令</button>
-<p class="note">貼給任一 AI，請它用人話交代思考，比硬猜密碼快。</p>
+<button class="btn" id="copy">複製提示詞</button>
 </div>
 
-<a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
-<footer>來源：<a href="https://twitter.com/echinaceous/status/2130878499208724658" target="_blank" rel="noopener">@echinaceous 貼文</a> · 來源查核日期 2026/12/12<br>巴斯 AI 工具箱 · @bath.tw</footer>
+<div class="card">
+<h2>目前掌握的資訊</h2>
+<p class="note">・Gaberil 是網友貼文中對這種疑似自創語言的稱呼，討論貼文瀏覽已破三十萬。<br>
+・有網友自稱語言學奧賽獎牌得主，打算用語言學方法試著解讀，<b>解讀對不對還要看後續討論，現在下定論還太早。</b><br>
+・巴斯說實話：用自創語言藏推理是個警訊，AI 透明度要持續盯。<br>
+・本工具是風險自評的參考，不是對任何 AI 的鑑定結果。<br>
+來源：<a href="https://twitter.com/echinaceous/status/2130878499208724658" target="_blank" rel="noopener">原始貼文</a></p>
+</div>
+
+<a class="btn line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
+<footer>巴斯 AI 工具箱 · @bath.tw · INNORA lab<br>來源查核日期 2026/12/12</footer>
 </div>
 
 <script>
-var C=[
-{n:"借自現有語言",s:"像拼湊的外語",b:3,
- w:"單字長得像英文、法文、拉丁文等現有語言的變形。這正是網友解讀 Gaberil 的切入點：熟悉的字就是線索。",
- st:["把每個陌生字拆成前後兩段","逐段去比對你會的語言的字根","把猜到的意思填回句子，看語意通不通","通順的就標記，不通的換一個語言再比"]},
-{n:"全新字根",s:"完全沒看過",b:1,
- w:"字根看起來是憑空造的，比對不到現有語言，需要靠上下文與出現位置來推測。",
- st:["先找出現最多次的字，它多半是功能詞","看哪些字固定出現在句首或句尾","用已知的英文原句對照位置","建立自己的小字典，逐步修正"]},
-{n:"符號縮寫",s:"符號、簡寫",b:2,
- w:"可能是把常用概念縮成符號或簡寫，類似人類的速記。",
- st:["列出所有符號並數出現次數","找成對出現的符號，如括號或箭頭","猜每個符號對應的動作或名詞","用前後文驗證，不要只看單一符號"]},
-{n:"多語混合",s:"好幾種語言混著",b:2,
- w:"同一段裡夾雜多種語言的詞，需要分語言各自處理再合併。",
- st:["用顏色把不同語言的字分群","每群各自查字根與意思","找出語言切換的位置，常是語意轉折","合併後再通讀一次檢查"]},
-{n:"數字代碼",s:"數字與編號",b:1,
- w:"若以數字或編號表示概念，需要找出編號和概念的對應表。",
- st:["確認編號有沒有固定範圍","找最常出現的編號，猜它是常用詞","對照已知句子做替換測試","若毫無規律，直接問模型它的編碼規則"]},
-{n:"看不出規律",s:"完全一頭霧水",b:0,
- w:"樣本太少或太亂時，硬猜很容易走偏。先補樣本，再請 AI 自己說明。",
- st:["再多收集幾段同樣的輸出","把前後脈絡一起存下來","先不要下結論，標出疑點","改用提問指令要求 AI 翻成人話"]}
+const S=[
+{i:"💬",n:"日常聊天問答",r:0,m:2,v:4},
+{i:"💻",n:"寫程式／Agent",r:1,m:3,v:3},
+{i:"📊",n:"工作報告分析",r:1,m:3,v:3},
+{i:"💰",n:"理財投資建議",r:1,m:5,v:2},
+{i:"🏥",n:"醫療健康諮詢",r:1,m:5,v:1},
+{i:"🤖",n:"自動代辦任務",r:2,m:4,v:2},
+{i:"🧪",n:"研究／實驗",r:2,m:4,v:3},
+{i:"🕵️",n:"AI 行為怪怪的",r:3,m:3,v:2}
 ];
-var cur=0,q=document.getElementById("quick");
-C.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="q";b.innerHTML=c.n+"<small>"+c.s+"</small>";b.onclick=function(){cur=i;render()};q.appendChild(b)});
-function v(id){return +document.getElementById(id).value}
+const $=id=>document.getElementById(id);
+let cur=0;
+const chips=$("chips");
+S.forEach((s,k)=>{const b=document.createElement("button");b.className="chip";b.innerHTML="<b>"+s.i+"</b>"+s.n;b.onclick=()=>pick(k);chips.appendChild(b)});
+function pick(k){cur=k;const s=S[k];$("readable").value=s.r;$("impact").value=s.m;$("verify").value=s.v;render()}
 function render(){
- var c=C[cur];
- [].forEach.call(q.children,function(b,i){b.classList.toggle("on",i==cur)});
- var sc=Math.min(100,Math.max(5,20+c.b*14+v("lang")*14+v("len")*10+v("rep")*10));
- document.getElementById("score").textContent=sc+" 分";
- document.getElementById("bar").style.width=sc+"%";
- document.getElementById("lv").textContent=sc>=70?"有機會自己解出一大半":sc>=45?"值得試，靠對照慢慢拆":"線索偏少，先補樣本";
- document.getElementById("tag").textContent=c.n;
- document.getElementById("why").textContent=c.w;
- document.getElementById("steps").innerHTML=c.st.map(function(s){return"<li>"+s+"</li>"}).join("");
- document.getElementById("prompt").textContent="我看到一段 AI 的輸出，疑似是「"+c.n+"」型態的自創語言。\n請你：\n1. 逐字說明每個字可能的來源與意思\n2. 標出你有把握與沒把握的部分\n3. 最後用一般人聽得懂的台灣繁體中文，整段翻譯給我\n\n以下是原文：\n（貼上內容）";
- document.getElementById("copy").textContent="複製指令";document.getElementById("copy").classList.remove("ok");
+const r=+$("readable").value,m=+$("impact").value,v=+$("verify").value;
+$("vi").textContent=m;$("vv").textContent=v;
+[...chips.children].forEach((c,k)=>c.classList.toggle("on",k===cur));
+let sc=Math.round(r*14+m*8+(6-v)*7);sc=Math.max(0,Math.min(100,sc));
+const lv=sc<35?["低","#22c55e"]:sc<65?["中","#ffe14a"]:["高","#ef4444"];
+$("n").textContent=sc;$("n").style.color=lv[1];
+$("lv").textContent="風險："+lv[0];$("lv").style.color=lv[1];
+$("bar").style.width=sc+"%";$("bar").style.background=lv[1];
+const t=[];
+if(r>=3)t.push("輸出出現陌生符號或語言：先停手，要求 AI 改用白話中文重述，說不清楚就不要採用結果。");
+else if(r==2)t.push("看不懂的地方請 AI 逐段白話解釋，別硬接受。");
+else t.push("輸出看得懂，維持現狀，但仍要抽查。");
+if(m>=4)t.push("影響大：重要決定一定要人工複核，並用另一個來源交叉驗證。");
+if(v<=2)t.push("你很難自己驗證：要求 AI 列出依據與可查證的來源。");
+if(sc<35)t.push("目前風險不高，保持定期抽查推理過程的習慣就好。");
+t.push("提醒：Gaberil 能不能被解讀、到底是不是藏推理，仍待後續討論。");
+$("tips").innerHTML=t.map(x=>"<li>"+x+"</li>").join("");
+const sn=S[cur].n;
+$("prompt").textContent="請針對「"+sn+"」這個任務，遵守以下透明度規則：\n1. 全程使用台灣繁體中文白話說明，不使用自創符號、縮寫或代碼語言。\n2. 先列出你的推理步驟，再給結論。\n3. 標明哪些是事實、哪些是你的推測，並附可查證的來源。\n4. 不確定時直接說「我不確定」。\n5. 如果你的推理無法用人類看得懂的語言說明，請明確告訴我。";
 }
-["lang","len","rep"].forEach(function(id){document.getElementById(id).onchange=render});
-document.getElementById("copy").onclick=function(){
- var t=document.getElementById("prompt").textContent,b=this;
- function ok(){b.textContent="已複製 ✓";b.classList.add("ok")}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
- function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
-};
-render();
+["readable","impact","verify"].forEach(id=>$(id).addEventListener("input",render));
+$("copy").onclick=async()=>{
+const tx=$("prompt").textContent;
+try{await navigator.clipboard.writeText(tx)}catch(e){const a=document.createElement("textarea");a.value=tx;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+$("copy").textContent="已複製 ✓";setTimeout(()=>$("copy").textContent="複製提示詞",1600)};
+pick(0);
 </script>
 </body>
 </html>
