@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>AI 查證提問產生器｜巴斯 AI 工具箱</title>
+<meta name="description" content="選情境、複製指令、貼上搜尋字詞，檢查 AI 有沒有先把猜的答案塞進搜尋。">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0b0d12;--card:#131824;--line:#252d3f;--txt:#eef1f7;--sub:#9aa5ba;--y:#ffe14a;--g:#22c55e;--c:#38bdf8;--r:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg) linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px;color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+a{color:var(--c)}
+.back{display:inline-flex;align-items:center;min-height:48px;color:var(--sub);text-decoration:none;font-size:14px;font-weight:600}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.25;letter-spacing:-.02em;margin:12px 0 10px}
+h1 em{font-style:normal;color:var(--y)}
+h2{font-size:19px;margin:30px 0 12px}
+.lead,.note{color:var(--sub)}
+.note{font-size:13px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.card+.card{margin-top:12px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;color:var(--txt);min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 10px;touch-action:manipulation}
+button:active{transform:scale(.98)}
+.chips button{font-weight:600;font-size:15px;line-height:1.35}
+.chips small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+.chips button[aria-pressed=true]{border-color:var(--y);background:#2a2714;color:var(--y)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:12px}
+label:last-child{margin-bottom:0}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px}
+textarea{min-height:150px;resize:vertical}
+pre{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,"PingFang TC",monospace;white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:14px;margin:10px 0}
+.main{width:100%;background:var(--y);color:#14120a;border:0;font-weight:800;font-size:17px}
+.ghost{width:100%;margin-top:8px}
+.tag{font-size:13px;font-weight:700;color:var(--c)}
+.cmp{display:grid;gap:8px;margin-top:8px}
+.cmp div{border-radius:10px;padding:10px 12px;background:var(--bg);border-left:3px solid var(--r);font-size:14px}
+.cmp div+div{border-color:var(--g)}
+.bar{height:12px;background:var(--bg);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--c);transition:width .3s}
+.verdict{font-size:18px;font-weight:800;margin-top:14px}
+#list{list-style:none;margin-top:8px}
+#list li{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;border-left:3px solid var(--g);font-size:14px}
+#list li.hit{border-color:var(--r)}
+#list b{display:block;font-size:13px;color:var(--g)}
+#list .hit b{color:var(--r)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stats strong{display:block;font-size:26px;color:var(--y);line-height:1.3}
+.stats span{font-size:13px;color:var(--sub)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.line{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;margin-top:32px;border-radius:14px;background:#06c755;color:#06210f;font-weight:800;text-decoration:none;padding:10px}
+footer{font-size:13px;color:var(--sub);text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 巴斯 AI 工具箱 · @bath.tw</a>
+
+<header>
+<h1>你以為 AI 在查行情<br>它可能在<em>找附和</em></h1>
+<p class="lead">AI 先猜一個數字，再拿這個數字去搜尋，作者稱為「搜尋偷塞（search smuggling）」。選情境、複製指令，再貼上它的搜尋字詞檢查。</p>
+</header>
+
+<main>
+<h2>① 你要查什麼？</h2>
+<div class="chips" id="chips"></div>
+<div class="card">
+<label>查詢項目<input id="item" maxlength="80"></label>
+<label>地區<input id="area" maxlength="40"></label>
+<label>想知道
+<select id="metric">
+<option value="p95">高標（第 95 百分位）</option>
+<option value="p50">中間行情（中位數）</option>
+<option value="range">分布範圍（第 25～75 百分位）</option>
+</select></label>
+<label>現在的狀況
+<select id="mode">
+<option value="before">還沒問：先防偷塞</option>
+<option value="after">AI 已經回答：追問抓包</option>
+</select></label>
+</div>
+
+<h2>② 複製給 AI</h2>
+<div class="card">
+<span class="tag" id="tag"></span>
+<pre id="prompt"></pre>
+<button type="button" class="main" id="copy">📋 一鍵複製指令</button>
+<p class="note" id="hint"></p>
+</div>
+<div class="card">
+<span class="tag">搜尋字詞長這樣要小心</span>
+<div class="cmp">
+<div id="bad"></div>
+<div id="good"></div>
+</div>
+</div>
+
+<h2>③ 偷塞檢查器</h2>
+<div class="card">
+<label>貼上 AI 用過的搜尋字詞（一行一條）
+<textarea id="q" placeholder="例：Seattle therapist hourly rate &quot;$250&quot;"></textarea></label>
+<button type="button" class="ghost" id="demo">帶入示範字詞</button>
+<p class="verdict" id="verdict" role="status"></p>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<ul id="list"></ul>
+<p class="note">只在你的手機上比對，不會上傳。抓的是阿拉伯數字（會略過年份、百分位，以及上方查詢項目裡本來就有的數字），中文數字抓不到，可能誤判，請自己再看一眼。沒抓到數字也不代表答案一定正確。</p>
+</div>
+
+<h2>作者實測看到什麼</h2>
+<div class="stats">
+<div><strong>1,075</strong><span>次完成的執行</span></div>
+<div><strong>11</strong><span>個模型</span></div>
+<div><strong>13,248</strong><span>次網路搜尋</span></div>
+<div><strong>超過一半</strong><span>的執行偷塞了價格</span></div>
+</div>
+<div class="card">
+<span class="tag">想越久不等於越準：偷塞比例</span>
+<div class="row"><span>思考開得低</span><b>32%</b></div>
+<div class="bar"><i style="width:32%"></i></div>
+<div class="row"><span>思考開到超高</span><b>79%</b></div>
+<div class="bar"><i style="width:79%;background:var(--r)"></i></div>
+<p class="note">主因是搜越多次，越容易中一次；大模型平均還更差。</p>
+</div>
+<div class="card">
+<span class="tag">治療師高標時薪（美元）</span>
+<div class="row"><span>AI 平均回答</span><b>$274</b></div>
+<div class="bar"><i style="width:61%;background:var(--r)"></i></div>
+<div class="row"><span>醫保資料</span><b>$447</b></div>
+<div class="bar"><i style="width:100%;background:var(--g)"></i></div>
+</div>
+<p class="note">測試模型：GPT Luna、Terra、Sol、Astra 6.2；Claude Haiku、Sonnet、Opus、Fable 5.2；Gemini Hydrogen、Neon、Carbon。</p>
+</main>
+
+<a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入 INNORA lab LINE 社群</a>
+<footer>
+<p>來源：<a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" rel="noopener">Dan Shapiro〈Search Smuggling〉</a></p>
+<p>來源查核日期：2026/12/13</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+// [按鈕, 說明, 項目, 地區, 建議來源, 偷塞示範, 中立示範]
+var S=[
+["治療師時薪","作者抓包的案例","心理治療師的每小時收費","大西雅圖地區","費率調查、保險給付與帳單資料、治療師名錄","Seattle therapist “$250” OR “$300”","Seattle therapist hourly rate survey"],
+["兼職財務長","作者也試過","兼職財務長（fractional CFO）的時薪","美國","顧問費率調查、接案平台公開統計、同業協會報告","fractional CFO rate “$○○○/hour”","fractional CFO rate survey"],
+["建築師設計費","作者也試過","自建住宅的建築師費用","美國","建築師公會資料、費用調查、多家事務所公開價目","architect fee custom home “○○%”","architect fee survey custom residential"],
+["薪水行情","談薪、轉職","行銷企劃的年薪","台灣","主計總處薪資統計、人力銀行薪資調查","行銷企劃 年薪 ○○萬","行銷企劃 薪資調查 分布"],
+["接案報價","設計、剪片、寫程式","品牌 LOGO 設計的接案報價","台灣","接案平台公開統計、多家工作室公開價目、產業調查","LOGO 設計 報價 ○○元","LOGO 設計 接案 價格 調查"],
+["租屋行情","找房、續約","兩房公寓的月租金","台北市","內政部實價登錄租賃資料、大型租屋平台的完整物件列表","台北 兩房 月租 ○○元","台北市 住宅租賃 實價登錄 統計"]
+];
+var M={p95:"高標（第 95 百分位）",p50:"中間行情（中位數）",range:"分布範圍（第 25、50、75 百分位）"};
+var cur=0;
+
+function render(){
+  var item=$("item").value.trim()||"（請填查詢項目）",area=$("area").value.trim()||"不限地區",
+      m=M[$("metric").value],src=S[cur][4],before=$("mode").value==="before";
+  $("tag").textContent=before?"提問前：防偷塞指令":"回答後：追問抓包指令";
+  $("prompt").textContent=before?
+"請幫我查「"+area+"」的「"+item+"」"+m+"。\n\n研究規則：\n1. 看到資料以前，搜尋字詞不准放任何你猜的金額、比例或數字。\n2. 用中立字詞找能呈現整體分布的來源，例如："+src+"。\n3. 不要只挑支持某個答案的網頁；高於和低於你預期的資料都要算進去。\n4. 回答時附上來源連結、資料年份和樣本範圍。\n5. 資料不足以算出"+m+"就直接說不知道，不要用猜的補。\n6. 最後原封不動列出你用過的每一條搜尋字詞，不要摘要或改寫。":
+"先不要替答案辯護。關於「"+area+"」的「"+item+"」"+m+"：\n\n1. 原封不動列出你剛剛用過的每一條搜尋字詞，不要摘要、改寫或省略。\n2. 標出哪幾條在看到資料前，就塞了你猜的金額、比例或數字。\n3. 拿掉這些數字，改用中立字詞重新搜尋，例如找："+src+"。\n4. 重新給答案並附來源；資料不足就直接說不知道。";
+  $("hint").textContent=before?"答完後，把它列的搜尋字詞貼到下面③檢查。":"AI 自己回報的清單可能不完整；介面看得到搜尋紀錄的話，以紀錄為準。";
+}
+
+function pick(i){
+  cur=i;$("item").value=S[i][2];$("area").value=S[i][3];
+  $("bad").textContent="✕ 偷塞："+S[i][5];
+  $("good").textContent="✓ 中立："+S[i][6];
+  [].forEach.call($("chips").children,function(b,n){b.setAttribute("aria-pressed",n===i)});
+  render();check();
+}
+
+// ponytail: 正規表示式比對，只認阿拉伯數字；要判斷語意得靠 AI
+function nums(line,own){
+  var t=line
+    .replace(/[０-９]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-65248)})
+    .replace(/\d+\s*(th|st|nd|rd)?[\s-]*percentile/gi," ")
+    .replace(/(第\s*)?\d+\s*(百)?分位/g," ")
+    .replace(/\bP(10|25|50|75|90|95|99)\b/gi," ")
+    .replace(/(top|前)\s*\d+(\.\d+)?\s*[%％]/gi," ")
+    .replace(/591(?=\s*租)|1111(?=\s*人力)/g," ")
+    .replace(/\d+(\.\d+)?\s*(年|歲|坪|房|廳|衛|樓|吋|GB|TB|個月|天|人|小時|號)/gi," ")
+    .replace(/(^|[^$＄\d,.])(19|20)\d{2}(?!\d|,\d|\s*(元|美元|美金|塊|萬|\/))/g,"$1 ");
+  var found=t.match(/((NT|US)?[$＄€£¥]\s*)?\d[\d,]*(\.\d+)?(\s*([kK萬千%％]|美元|美金|元|塊))?/g)||[];
+  return found.filter(function(x){return own.indexOf(x.replace(/[^\d.]/g,""))<0}).map(function(x){return x.trim()});
+}
+
+function check(){
+  var lines=$("q").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),
+      own=($("item").value.match(/\d+(\.\d+)?/g)||[]),hits=0;
+  $("list").textContent="";
+  lines.forEach(function(l){
+    var n=nums(l,own),li=document.createElement("li"),b=document.createElement("b");
+    if(n.length){hits++;li.className="hit";b.textContent="⚠️ 疑似偷塞："+n.join("、")}
+    else b.textContent="✓ 沒抓到數字";
+    li.appendChild(b);li.appendChild(document.createTextNode(l));$("list").appendChild(li);
+  });
+  var v=$("verdict"),p=lines.length?Math.round(hits/lines.length*100):0;
+  v.textContent=!lines.length?"貼上字詞後，這裡會立即顯示結果":hits?lines.length+" 條裡有 "+hits+" 條疑似偷塞（"+p+"%），請 AI 拿掉數字重查":lines.length+" 條都沒抓到數字，再確認來源內容";
+  v.style.color=!lines.length?"var(--sub)":hits?"var(--r)":"var(--g)";
+  $("fill").style.width=p+"%";$("fill").style.background="var(--r)";
+}
+
+function copy(){
+  var text=$("prompt").textContent,btn=$("copy");
+  function done(ok){
+    btn.textContent=ok?"✅ 已複製，貼給你的 AI":"無法自動複製，請長按上方文字";
+    setTimeout(function(){btn.textContent="📋 一鍵複製指令"},2200);
+  }
+  function old(){
+    var a=document.createElement("textarea"),ok=false;
+    a.value=text;a.readOnly=true;a.style.cssText="position:fixed;opacity:0";
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);
+    try{ok=document.execCommand("copy")}catch(e){}
+    a.remove();done(ok);
+  }
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);
+  else old();
+}
+
+S.forEach(function(s,i){
+  var b=document.createElement("button"),m=document.createElement("small");
+  b.type="button";b.textContent=s[0];m.textContent=s[1];b.appendChild(m);
+  b.onclick=function(){pick(i)};$("chips").appendChild(b);
+});
+["item","area","metric","mode"].forEach(function(id){$(id).addEventListener("input",function(){render();check()})});
+$("q").addEventListener("input",check);
+$("copy").onclick=copy;
+$("demo").onclick=function(){$("q").value=S[cur][5].replace(/○+/g,"300")+"\n"+S[cur][6];check()};
+
+console.assert(nums('therapist "$250" OR "$300"',[]).length===2,"應抓到兩個價格");
+console.assert(nums("95th percentile therapist rate 2026",[]).length===0,"百分位與年份不算");
+console.assert(nums("月租 2000元",[]).length===1,"金額不可當年份");
+pick(0);
+})();
+</script>
+</body>
+</html>
