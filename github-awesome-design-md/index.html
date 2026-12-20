@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>風格指令產生器｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="風格指令產生器｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#0b0d12&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;選好情境，一鍵複製讓 AI 照 DESIGN.md 做網頁的指令。&quot;&gt;
+&lt;style&gt;
+:root{--bg:#0b0d12;--card:#131824;--line:#273043;--y:#ffe14a;--g:#22c55e;--c:#38bdf8;--t:#f4f6fb;--m:#a3adc2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg) linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px;color:var(--t);font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+body::before{content:&quot;&quot;;position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom))}
+a{color:var(--c)}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;font-size:14px;color:var(--m)}
+h1{font-size:clamp(27px,8vw,38px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--y)}
+.sub{color:var(--m)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px}
+h2{font-size:18px;margin-bottom:12px}
+h2 b{color:var(--y);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,select,.btn{font:inherit;color:inherit;cursor:pointer}
+.pick{min-height:64px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#0e121c;font-weight:700;line-height:1.35}
+.pick small{display:block;font-weight:400;color:var(--m);font-size:12px;margin-top:2px}
+.pick[aria-pressed=true]{border-color:var(--y);background:#ffe14a1a;box-shadow:inset 0 0 0 1px var(--y)}
+.pick[aria-pressed=true] small{color:var(--t)}
+label.f{display:block;font-size:13px;color:var(--m);margin-top:12px}
+select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#0e121c;color:var(--t);font-size:16px}
+.ck{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--g)}
+.checks{margin-top:14px}
+.meter{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter strong{color:var(--g)}
+.bar{height:10px;border-radius:99px;background:#0e121c;margin:6px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--g));transition:width .25s}
+pre{white-space:pre-wrap;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,&quot;PingFang TC&quot;,monospace;background:#080a0f;border:1px solid var(--line);border-radius:12px;padding:14px;user-select:all;-webkit-user-select:all}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:#0e121c;font-weight:800;text-decoration:none;text-align:center;padding:8px 14px}
+.btn.main{background:var(--y);border-color:var(--y);color:#14120a;font-size:17px}
+.btn.line{background:var(--g);border-color:var(--g);color:#04210f}
+.btn:active,.pick:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+ol{padding-left:22px}
+li{margin-bottom:8px}
+code{color:var(--y);font-family:ui-monospace,Menlo,monospace}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two div{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.note{font-size:13px;color:var(--m);margin-top:10px}
+.footer{text-align:center;font-size:13px;color:var(--m);margin-top:24px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;background:var(--g);color:#04210f;font-weight:800;text-align:center;border-radius:12px;padding:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;&lt;em&gt;134 份&lt;/em&gt;開源設計檔寶庫&lt;br&gt;免費風格指令產生器&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;做網站老是像公版？放一份純文字的 &lt;code&gt;DESIGN.md&lt;/code&gt; 進專案，讓 AI 照著它做。選好情境，直接複製指令。&lt;/p&gt;
+  &lt;div class=&quot;tags&quot;&gt;&lt;span&gt;134 份 DESIGN.md&lt;/span&gt;&lt;span&gt;整理自真實網站&lt;/span&gt;&lt;span&gt;純 Markdown&lt;/span&gt;&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;section aria-labelledby=&quot;h-s&quot;&gt;
+  &lt;h2 id=&quot;h-s&quot;&gt;&lt;b&gt;1&lt;/b&gt;你要做什麼頁面？&lt;/h2&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;picks&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-o&quot;&gt;
+  &lt;h2 id=&quot;h-o&quot;&gt;&lt;b&gt;2&lt;/b&gt;微調一下&lt;/h2&gt;
+  &lt;label class=&quot;f&quot;&gt;指令要給誰用
+    &lt;select id=&quot;tool&quot;&gt;
+      &lt;option value=&quot;agent&quot;&gt;AI 程式代理（能讀專案檔案）&lt;/option&gt;
+      &lt;option value=&quot;stitch&quot;&gt;Google Stitch&lt;/option&gt;
+      &lt;option value=&quot;chat&quot;&gt;聊天視窗（自己附上檔案）&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;f&quot;&gt;主要裝置
+    &lt;select id=&quot;device&quot;&gt;
+      &lt;option value=&quot;手機優先，再延伸到桌機版&quot;&gt;手機優先&lt;/option&gt;
+      &lt;option value=&quot;桌機優先，手機版也要能正常使用&quot;&gt;桌機優先&lt;/option&gt;
+      &lt;option value=&quot;手機、平板、桌機三種尺寸都要顧到&quot;&gt;三種尺寸都要&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;f&quot;&gt;產出格式
+    &lt;select id=&quot;stack&quot;&gt;
+      &lt;option value=&quot;單一 index.html，CSS 與 JS 全部內嵌&quot;&gt;單一 HTML 檔（最簡單）&lt;/option&gt;
+      &lt;option value=&quot;沿用這個專案現有的框架與寫法&quot;&gt;沿用現有專案&lt;/option&gt;
+      &lt;option value=&quot;React 元件&quot;&gt;React 元件&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;div class=&quot;checks&quot; id=&quot;checks&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-r&quot;&gt;
+  &lt;h2 id=&quot;h-r&quot;&gt;&lt;b&gt;3&lt;/b&gt;複製你的指令&lt;/h2&gt;
+  &lt;div class=&quot;meter&quot;&gt;&lt;span&gt;指令完整度（本工具的參考分數）&lt;/span&gt;&lt;strong id=&quot;score&quot;&gt;&lt;/strong&gt;&lt;/div&gt;
+  &lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;pre id=&quot;out&quot; tabindex=&quot;0&quot;&gt;&lt;/pre&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn main&quot; id=&quot;copy&quot;&gt;📋 一鍵複製指令&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-h&quot;&gt;
+  &lt;h2 id=&quot;h-h&quot;&gt;三步驟用起來&lt;/h2&gt;
+  &lt;ol id=&quot;steps&quot;&gt;
+    &lt;li&gt;到開源庫挑一份風格喜歡的 &lt;code&gt;DESIGN.md&lt;/code&gt;&lt;/li&gt;
+    &lt;li&gt;把檔案放進你的專案根目錄&lt;/li&gt;
+    &lt;li&gt;貼上指令，叫 AI 開始做&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;copySteps&quot;&gt;複製三步驟清單&lt;/button&gt;
+  &lt;p class=&quot;note&quot;&gt;找不到想要的網站？作者提供 &lt;span&gt;DESIGN.md 申請頁&lt;/span&gt;。&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-w&quot;&gt;
+  &lt;h2 id=&quot;h-w&quot;&gt;DESIGN.md 是什麼？&lt;/h2&gt;
+  &lt;p&gt;給 AI 讀的純文字設計系統文件。作者說 Markdown 是 AI 語言模型最容易讀懂的格式，不需要 Figma 匯出檔、JSON 結構或特殊工具。&lt;/p&gt;
+  &lt;div class=&quot;two&quot; style=&quot;margin-top:12px&quot;&gt;
+    &lt;div&gt;&lt;code&gt;AGENTS.md&lt;/code&gt;&lt;br&gt;給寫程式的代理看：專案&lt;b&gt;怎麼建&lt;/b&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;code&gt;DESIGN.md&lt;/code&gt;&lt;br&gt;給做設計的代理看：畫面&lt;b&gt;長怎樣&lt;/b&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;這些是依真實網站分析整理的設計說明。成品效果會因 AI 工具與需求而不同，做完記得自己看一遍。&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-l&quot;&gt;
+  &lt;h2 id=&quot;h-l&quot;&gt;一起玩 AI 工具&lt;/h2&gt;
+  &lt;p&gt;加入 INNORA lab LINE 社群，交流實用的 AI 做法。&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;footer&quot;&gt;
+  &lt;p&gt;資料來源：&lt;span&gt;VoltAgent/awesome-design-md&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;來源查核日期：2026/12/14&lt;/p&gt;
+  &lt;p&gt;情境與指令範本由本工具提供，非原作者內容。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var S=[
+ [&quot;🚀&quot;,&quot;產品首頁&quot;,&quot;介紹產品或服務&quot;,&quot;產品形象首頁&quot;,&quot;首屏主標與行動按鈕、三個重點特色、使用步驟、常見問題、頁尾&quot;],
+ [&quot;🎨&quot;,&quot;個人作品集&quot;,&quot;讓人看見你做過什麼&quot;,&quot;個人作品集網站&quot;,&quot;自我介紹、作品卡片列表、單一作品亮點、聯絡方式&quot;],
+ [&quot;📊&quot;,&quot;後台儀表板&quot;,&quot;數字一眼看懂&quot;,&quot;後台儀表板&quot;,&quot;側邊或底部導覽、關鍵數字卡、趨勢圖區塊、資料表格、空白與載入狀態&quot;],
+ [&quot;💰&quot;,&quot;價格方案頁&quot;,&quot;比較方案好下決定&quot;,&quot;價格方案頁&quot;,&quot;方案卡片並列比較、推薦方案標示、功能對照、常見問題、購買按鈕&quot;],
+ [&quot;🎟️&quot;,&quot;活動報名頁&quot;,&quot;講座、課程、聚會&quot;,&quot;活動報名頁&quot;,&quot;活動主題、時間地點、流程、講者介紹、報名表單與送出後提示&quot;],
+ [&quot;📝&quot;,&quot;部落格文章頁&quot;,&quot;長文好讀不累&quot;,&quot;部落格文章頁&quot;,&quot;文章標題、目錄、內文排版、引言與程式碼樣式、延伸閱讀&quot;]
+];
+var R=[
+ [&quot;顏色、字體、間距只用 DESIGN.md 的規則&quot;,&quot;顏色、字體、間距、圓角一律依照 DESIGN.md，不要自己新增樣式；文件沒寫到的地方，先告訴我你的假設。&quot;],
+ [&quot;手機不能左右滑、按鈕好按&quot;,&quot;手機寬度不可出現水平捲動，可點擊區域至少 44px。&quot;],
+ [&quot;用台灣繁體中文，不亂編內容&quot;,&quot;介面文字使用台灣繁體中文；沒有提供的數據、見證與價格用明顯的佔位文字，不要編造。&quot;],
+ [&quot;做完自己對照檢查一次&quot;,&quot;完成後逐項對照 DESIGN.md 自我檢查，列出不一致之處並修正。&quot;]
+];
+var cur=0,$=function(id){return document.getElementById(id)};
+function el(tag,text){var e=document.createElement(tag);if(text)e.textContent=text;return e}
+
+S.forEach(function(s,i){
+  var b=el(&quot;button&quot;,s[0]+&quot; &quot;+s[1]);b.type=&quot;button&quot;;b.className=&quot;pick&quot;;
+  b.appendChild(el(&quot;small&quot;,s[2]));
+  b.onclick=function(){cur=i;render()};
+  $(&quot;picks&quot;).appendChild(b);
+});
+R.forEach(function(r){
+  var l=el(&quot;label&quot;),c=el(&quot;input&quot;);l.className=&quot;ck&quot;;c.type=&quot;checkbox&quot;;c.checked=true;c.onchange=render;
+  l.appendChild(c);l.appendChild(el(&quot;span&quot;,r[0]));$(&quot;checks&quot;).appendChild(l);
+});
+[&quot;tool&quot;,&quot;device&quot;,&quot;stack&quot;].forEach(function(id){$(id).onchange=render});
+
+function render(){
+  var s=S[cur],tool=$(&quot;tool&quot;).value;
+  var head={
+    agent:&quot;請先完整讀過專案根目錄的 DESIGN.md，再幫我做一個「&quot;+s[3]+&quot;」，外觀要跟它的設計語言一致。&quot;,
+    stitch:&quot;請依照我提供的 DESIGN.md，設計一個「&quot;+s[3]+&quot;」，外觀要跟它的設計語言一致。&quot;,
+    chat:&quot;我會附上一份 DESIGN.md。請先完整讀過，再幫我做一個「&quot;+s[3]+&quot;」，外觀要跟它的設計語言一致。如果你沒看到附檔，先提醒我。&quot;
+  }[tool];
+  var rules=[],boxes=$(&quot;checks&quot;).querySelectorAll(&quot;input&quot;);
+  R.forEach(function(r,i){if(boxes[i].checked)rules.push(r[1])});
+  var text=head+&quot;\n\n頁面內容：&quot;+s[4]+&quot;。\n裝置：&quot;+$(&quot;device&quot;).value+&quot;。\n格式：&quot;+$(&quot;stack&quot;).value+&quot;。&quot;;
+  if(rules.length)text+=&quot;\n\n規則：\n&quot;+rules.map(function(x,i){return(i+1)+&quot;. &quot;+x}).join(&quot;\n&quot;);
+  text+=&quot;\n\n開始前，先用 3 行說明你從 DESIGN.md 讀到的主色、字體和整體風格。&quot;;
+  $(&quot;out&quot;).textContent=text;
+  var score=40+rules.length*15;
+  $(&quot;score&quot;).textContent=score+&quot; / 100&quot;;
+  $(&quot;fill&quot;).style.width=score+&quot;%&quot;;
+  Array.prototype.forEach.call($(&quot;picks&quot;).children,function(b,i){b.setAttribute(&quot;aria-pressed&quot;,i===cur)});
+}
+
+var timer;
+function toast(m){
+  var t=$(&quot;toast&quot;);t.textContent=m;t.className=&quot;on&quot;;
+  clearTimeout(timer);timer=setTimeout(function(){t.className=&quot;&quot;},2200);
+}
+function fallback(text){
+  var a=el(&quot;textarea&quot;);a.value=text;a.readOnly=true;a.style.cssText=&quot;position:fixed;top:0;opacity:0;font-size:16px&quot;;
+  document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);
+  var ok=false;try{ok=document.execCommand(&quot;copy&quot;)}catch(e){}
+  a.remove();
+  toast(ok?&quot;✅ 已複製，貼給 AI 就能用&quot;:&quot;複製失敗，請長按指令框手動複製&quot;);
+}
+function copy(text){
+  if(navigator.clipboard&amp;&amp;window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){toast(&quot;✅ 已複製到剪貼簿&quot;)},function(){fallback(text)});
+  }else fallback(text);
+}
+$(&quot;copy&quot;).onclick=function(){copy($(&quot;out&quot;).textContent)};
+$(&quot;copySteps&quot;).onclick=function(){
+  copy(Array.prototype.map.call($(&quot;steps&quot;).children,function(li,i){return(i+1)+&quot;. &quot;+li.textContent}).join(&quot;\n&quot;)+&quot;\nhttps://github.com/VoltAgent/awesome-design-md&quot;);
+};
+render();
+console.assert($(&quot;out&quot;).textContent.indexOf(&quot;DESIGN.md&quot;)&gt;-1&amp;&amp;$(&quot;score&quot;).textContent===&quot;100 / 100&quot;,&quot;指令產生器自我檢查失敗&quot;);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/14</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
