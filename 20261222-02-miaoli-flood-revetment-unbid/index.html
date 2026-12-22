@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>流標追問小幫手｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="流標追問小幫手｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;護岸流標追問小幫手&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:20px 14px 36px}
+h1{font-size:26px;line-height:1.35;margin-bottom:8px}
+h1 em{font-style:normal;color:#ffe14a}
+h2{font-size:18px;margin-bottom:10px}
+.lead{color:#c3cad8;font-size:15px}
+.card{background:#131824;border:1px solid #252c3d;border-radius:16px;padding:16px;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#0e121c;border:1px solid #252c3d;border-radius:12px;padding:10px;min-width:0}
+.stat b{display:block;font-size:20px;line-height:1.4;color:#ffe14a}
+.stat span{display:block;font-size:13px;color:#aab3c5}
+.note{font-size:15px;color:#c3cad8;margin-top:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;border:1px solid currentColor}
+.ok{color:#22c55e}.unk{color:#38bdf8}.guess{color:#fb923c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid #2d354a;background:#0e121c;color:#e8ecf4;padding:8px 10px;width:100%}
+.sc[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2713;color:#ffe14a;font-weight:700}
+label.f{display:block;font-size:14px;color:#aab3c5;margin:12px 0 4px}
+select,input[type=text]{width:100%;min-height:48px;font:inherit;font-size:16px;color:#e8ecf4;background-color:#0e121c;border:1px solid #2d354a;border-radius:12px;padding:8px 12px}
+input[type=range]{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#aab3c5}
+.now{font-size:15px;color:#38bdf8;font-weight:700;text-align:center}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #2d354a;border-radius:12px;padding:6px 12px;margin-top:8px;font-size:15px}
+.chk input{width:20px;height:20px;flex:none;accent-color:#22c55e}
+.bar{height:10px;background:#0e121c;border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:#22c55e;width:0;transition:width .25s}
+.alert{border:1px solid #fb923c;background:#2a1b10;color:#fdba74;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:15px}
+.tip{border-left:3px solid #38bdf8;padding-left:10px;margin-bottom:12px;color:#c3cad8;font-size:15px}
+.wrap{position:relative}
+.msg{white-space:pre-wrap;background:#0e121c;border:1px solid #2d354a;border-radius:12px;padding:12px;max-height:300px;overflow-y:auto;font-size:15px}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:54px;border-radius:0 0 12px 12px;background:linear-gradient(rgba(14,18,28,0),#0e121c 85%);pointer-events:none}
+.more{font-size:13px;color:#38bdf8;text-align:center;margin-top:4px}
+.url{font-size:12px;color:#38bdf8;word-break:normal;overflow-wrap:anywhere}
+.main{background:#ffe14a;border-color:#ffe14a;color:#14130a;font-weight:800;margin-top:10px}
+.sub{background:transparent;border-color:#38bdf8;color:#38bdf8;margin-top:8px}
+button.done{background:#22c55e;border-color:#22c55e;color:#06170c;font-weight:800}
+button.fail{background:#fb923c;border-color:#fb923c;color:#1d0f03;font-weight:800}
+.nw{white-space:nowrap}
+[hidden]{display:none!important}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;護岸流標了，&lt;em&gt;你可以怎麼問？&lt;/em&gt;&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;三步完成：第 1 步選情境，第 2 步調整內容，第 3 步複製後貼到你要用的地方。手機就能做完。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;這件案子查到什麼&lt;/h2&gt;
+&lt;p class=&quot;note&quot; style=&quot;margin:0 0 10px&quot;&gt;苗栗縣獅潭鄉公所要修 4 月豪雨沖壞的野溪護岸。案名寫「等2件」，表示發包的不只湖塘一處。&lt;/p&gt;
+&lt;div class=&quot;stats&quot;&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;1,902,000&lt;/b&gt;&lt;span&gt;公告預算，單位元&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;流標&lt;/b&gt;&lt;span&gt;12/18 公告寫的原因&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;6 張&lt;/b&gt;&lt;span&gt;同案號公開招標公告&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;5 張&lt;/b&gt;&lt;span&gt;同案號無法決標公告&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;公告統計期間是 2026 年 10/23 到 12/18。流標是指沒有廠商投標，或家數未達開標門檻。最新這張的投標家數是 0 家或未記載。&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag unk&quot;&gt;還不知道&lt;/span&gt;廠商為什麼不來。之後有沒有找到廠商，目前也沒查到。&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag guess&quot;&gt;巴斯推測&lt;/span&gt;護岸如果一直沒修好，下次大雨可能有風險。&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;第 1 步：選你的情境&lt;/h2&gt;
+&lt;div class=&quot;grid&quot; id=&quot;scs&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;第 2 步：調整內容&lt;/h2&gt;
+&lt;div id=&quot;msgOpts&quot;&gt;
+&lt;label class=&quot;f&quot; for=&quot;tone&quot;&gt;語氣&lt;/label&gt;
+&lt;select id=&quot;tone&quot;&gt;
+&lt;option value=&quot;polite&quot;&gt;客氣詢問&lt;/option&gt;
+&lt;option value=&quot;direct&quot;&gt;直接清楚&lt;/option&gt;
+&lt;option value=&quot;short&quot;&gt;精簡短版&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class=&quot;f&quot; for=&quot;urg&quot;&gt;急迫程度&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;urg&quot; min=&quot;0&quot; max=&quot;2&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;
+&lt;div class=&quot;ends&quot;&gt;&lt;span&gt;慢慢來&lt;/span&gt;&lt;span&gt;很趕&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;now&quot; id=&quot;urgNow&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;label class=&quot;f&quot; for=&quot;link&quot;&gt;公告網址&lt;/label&gt;
+&lt;select id=&quot;link&quot;&gt;
+&lt;option value=&quot;yes&quot;&gt;附上公告網址&lt;/option&gt;
+&lt;option value=&quot;no&quot;&gt;不附網址&lt;/option&gt;
+&lt;/select&gt;
+&lt;div id=&quot;site&quot;&gt;
+&lt;label class=&quot;f&quot; for=&quot;place&quot;&gt;地點，可不填&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;place&quot; maxlength=&quot;60&quot; placeholder=&quot;例如：某某橋旁的溪邊&quot; autocomplete=&quot;off&quot;&gt;
+&lt;label class=&quot;f&quot;&gt;你在安全位置看到的狀況&lt;/label&gt;
+&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;obs&quot; value=&quot;護岸有缺口或崩塌&quot;&gt;&lt;span&gt;護岸有缺口或崩塌&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;obs&quot; value=&quot;土石持續掉落&quot;&gt;&lt;span&gt;土石持續掉落&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;obs&quot; value=&quot;崩塌處靠近道路或房屋&quot;&gt;&lt;span&gt;崩塌處靠近道路或房屋&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;obs&quot; value=&quot;我手上有現場照片&quot;&gt;&lt;span&gt;我手上有現場照片&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;f&quot;&gt;現場資訊清楚程度&lt;/label&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;note&quot; id=&quot;score&quot; style=&quot;margin:0&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;第 3 步：複製後貼上&lt;/h2&gt;
+&lt;div class=&quot;alert&quot; id=&quot;alert&quot; hidden&gt;安全第一：不要為了拍照靠近溪邊或崩塌處。有立即危險就先離開，並向警消求助。&lt;/div&gt;
+&lt;p class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;div class=&quot;msg&quot; id=&quot;msg&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;fade&quot; id=&quot;fade&quot; hidden&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;more&quot; id=&quot;more&quot; hidden&gt;往下捲看全文&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;main copy&quot; id=&quot;copyMsg&quot;&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;sub copy&quot; id=&quot;copyUrl&quot;&gt;只複製公告網址&lt;/button&gt;
+&lt;p class=&quot;note url&quot; id=&quot;urlLine&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+var URL_TEXT=&quot;https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261218&amp;fn=NAI-1-71371885.xml&quot;;
+var CASE=&quot;115年度4月豪雨G1-獅潭鄉和興村湖塘野溪護岸崩塌災害復建工程等2件&quot;;
+var SC={
+ask:{name:&quot;問公所進度&quot;,btn:&quot;複製詢問訊息&quot;,site:true,msg:true,tip:&quot;貼到你聯絡公所的管道後送出。本頁資料沒有公所的電話或信箱，請自己向公所確認。&quot;},
+report:{name:&quot;現場變更糟了&quot;,btn:&quot;複製現場回報&quot;,site:true,msg:true,tip:&quot;盡快把回報傳給公所或村里長。本頁資料沒有聯絡方式，請自己確認。&quot;},
+village:{name:&quot;請村長幫忙追&quot;,btn:&quot;複製給村長的話&quot;,site:true,msg:true,tip:&quot;貼到你和村長聯絡的訊息視窗後送出。&quot;},
+neighbor:{name:&quot;提醒鄰居&quot;,btn:&quot;複製群組訊息&quot;,site:true,msg:true,tip:&quot;貼到鄰居或社區的群組。轉傳時請保留「還不知道」的部分。&quot;},
+vendor:{name:&quot;我是營造廠商&quot;,btn:&quot;複製評估清單&quot;,site:false,msg:false,tip:&quot;貼到備忘錄後逐項確認。招標文件怎麼領，本頁資料沒有寫，請點頁面最下方的「資料來源」自己看。&quot;},
+check:{name:&quot;想自己追公告&quot;,btn:&quot;複製追蹤清單&quot;,site:false,msg:false,tip:&quot;貼到備忘錄，之後照著核對。查詢網站的操作步驟，本頁資料沒有寫，請點頁面最下方的「資料來源」自己看。&quot;}
+};
+var URG=[&quot;想先了解進度&quot;,&quot;希望盡快回覆&quot;,&quot;有安全疑慮&quot;];
+var cur=&quot;ask&quot;,token=0;
+function $(id){return document.getElementById(id)}
+var obs=[].slice.call(document.querySelectorAll(&quot;.obs&quot;));
+var labels={};
+
+Object.keys(SC).forEach(function(k){
+  var b=document.createElement(&quot;button&quot;);
+  b.type=&quot;button&quot;;b.className=&quot;sc&quot;;b.textContent=SC[k].name;
+  b.addEventListener(&quot;click&quot;,function(){
+    cur=k;
+    if(k===&quot;report&quot;){$(&quot;urg&quot;).value=&quot;2&quot;}else{$(&quot;urg&quot;).value=&quot;0&quot;}
+    render();
+  });
+  $(&quot;scs&quot;).appendChild(b);labels[k]=b;
+});
+
+function checked(){return obs.filter(function(o){return o.checked}).map(function(o){return o.value})}
+
+function build(){
+  var withUrl=$(&quot;link&quot;).value===&quot;yes&quot;;
+  var tail=withUrl?&quot;\n\n公告網址：\n&quot;+URL_TEXT:&quot;&quot;;
+  if(cur===&quot;vendor&quot;){
+    return &quot;【投標前評估清單】\n案名：&quot;+CASE+&quot;\n機關：苗栗縣獅潭鄉公所\n預算：1,902,000 元\n\n□ 看最新公告，確認目前是否還在招標\n□ 確認投標資格和截止時間\n□ 案名寫「等2件」，確認各處位置和工作內容\n□ 評估進場道路、溪邊施工條件和工期\n□ 用自己的成本估算預算是否划算\n□ 有疑問就向公所詢問\n\n提醒：過去廠商沒來的原因，公告沒有寫。&quot;+tail;
+  }
+  if(cur===&quot;check&quot;){
+    return &quot;【護岸復建追蹤清單】\n案名：&quot;+CASE+&quot;\n機關：苗栗縣獅潭鄉公所\n\n目前查到：\n・預算 1,902,000 元\n・2026年10/23到12/18，公開招標公告 6 張、無法決標公告 5 張\n・12/18 公告原因是流標\n\n接下來核對：\n□ 有沒有新的招標公告\n□ 有沒有決標公告\n□ 預算或招標內容有沒有改\n□ 現場有沒有開始施工\n\n注意：公告傳輸次數包含更正公告，不等於招標次數。&quot;+tail;
+  }
+  var tone=$(&quot;tone&quot;).value,u=+$(&quot;urg&quot;).value,short=tone===&quot;short&quot;;
+  var place=$(&quot;place&quot;).value.trim(),seen=checked();
+  var fact=short
+    ?&quot;獅潭鄉湖塘野溪護岸復建工程，12/18 的公告是無法決標，原因是流標。&quot;
+    :&quot;政府電子採購網公告顯示，「&quot;+CASE+&quot;」預算 1,902,000 元。2026年10/23到12/18，同一案號有 5 張無法決標公告，12/18 那張的原因是流標。&quot;;
+  var site=&quot;&quot;;
+  if(place)site+=&quot;\n地點：&quot;+place;
+  if(seen.length)site+=&quot;\n我看到的狀況：\n・&quot;+seen.join(&quot;\n・&quot;);
+  var hi,ask,end;
+  if(cur===&quot;ask&quot;){
+    hi=tone===&quot;direct&quot;?&quot;公所您好，以下事項請協助說明。&quot;:&quot;公所您好，打擾了，想請教護岸復建的進度。&quot;;
+    ask=short?&quot;請問現在找到廠商了嗎？預計何時施工？&quot;:&quot;想請問：\n1. 目前找到廠商了嗎？\n2. 下一步怎麼處理，預計何時施工？\n3. 修好之前，現場有什麼防護措施？&quot;;
+    end=tone===&quot;direct&quot;?&quot;請回覆處理方式與時間，謝謝。&quot;:&quot;再麻煩您撥空回覆，謝謝您。&quot;;
+  }else if(cur===&quot;report&quot;){
+    hi=tone===&quot;direct&quot;?&quot;回報護岸現場狀況，請處理。&quot;:&quot;您好，想向您回報護岸的現場狀況，麻煩協助。&quot;;
+    ask=short?&quot;請派人查看並做臨時防護。&quot;:&quot;想請協助：\n1. 派人到現場查看\n2. 評估是否需要臨時防護或圍起警示\n3. 告知後續處理方式&quot;;
+    end=tone===&quot;direct&quot;?&quot;請回覆是否受理，謝謝。&quot;:&quot;辛苦了，再麻煩回覆是否收到，謝謝。&quot;;
+  }else if(cur===&quot;village&quot;){
+    hi=tone===&quot;direct&quot;?&quot;村長您好，護岸的事請您協助追蹤。&quot;:&quot;村長您好，不好意思打擾，想拜託您一件事。&quot;;
+    ask=short?&quot;能請您向公所問目前進度嗎？&quot;:&quot;能不能請您幫忙向公所詢問：\n1. 現在找到廠商了沒有\n2. 完工前怎麼保護附近居民\n3. 有消息時怎麼通知大家&quot;;
+    end=tone===&quot;direct&quot;?&quot;問到結果請告訴我，謝謝。&quot;:&quot;麻煩您了，非常感謝。&quot;;
+  }else{
+    hi=tone===&quot;direct&quot;?&quot;各位鄰居注意，護岸復建案的近況。&quot;:&quot;各位鄰居好，分享一下護岸復建案的消息。&quot;;
+    ask=&quot;廠商為什麼不投標、之後有沒有找到廠商，目前還不知道。&quot;+(short?&quot;&quot;:&quot;\n大雨前後請留意溪邊狀況，不要靠近崩塌處。&quot;);
+    end=tone===&quot;direct&quot;?&quot;有新消息請回報在群組。&quot;:&quot;如果有人知道最新進度，歡迎跟大家說，謝謝。&quot;;
+  }
+  var urgLine=cur===&quot;neighbor&quot;
+    ?[&quot;大家有空可以一起關心進度。&quot;,&quot;也請大家幫忙盡快確認進度。&quot;,&quot;有安全疑慮，請先不要靠近溪邊。&quot;][u]
+    :[&quot;目前想先了解狀況。&quot;,&quot;希望能盡快得到回覆。&quot;,&quot;現場有安全疑慮，請儘速派人查看。&quot;][u];
+  return hi+&quot;\n\n&quot;+fact+site+&quot;\n\n&quot;+ask+&quot;\n\n&quot;+urgLine+&quot;\n&quot;+end+tail;
+}
+
+function addUrl(el){
+  var s=document.createElement(&quot;span&quot;);s.className=&quot;url&quot;;
+  URL_TEXT.split(&quot;/&quot;).forEach(function(p,i,a){
+    s.appendChild(document.createTextNode(p+(i&lt;a.length-1?&quot;/&quot;:&quot;&quot;)));
+    if(i&lt;a.length-1)s.appendChild(document.createElement(&quot;wbr&quot;));
+  });
+  el.appendChild(s);
+}
+
+function fadeCheck(){
+  var m=$(&quot;msg&quot;),over=m.scrollHeight&gt;m.clientHeight+2;
+  $(&quot;more&quot;).hidden=!over;
+  $(&quot;fade&quot;).hidden=!over||m.scrollTop+m.clientHeight&gt;=m.scrollHeight-4;
+}
+
+function resetButtons(){
+  token++;
+  $(&quot;copyMsg&quot;).classList.remove(&quot;done&quot;,&quot;fail&quot;);
+  $(&quot;copyUrl&quot;).classList.remove(&quot;done&quot;,&quot;fail&quot;);
+  $(&quot;copyMsg&quot;).textContent=SC[cur].btn;
+  $(&quot;copyUrl&quot;).textContent=&quot;只複製公告網址&quot;;
+}
+
+function render(){
+  var c=SC[cur];
+  Object.keys(labels).forEach(function(k){labels[k].setAttribute(&quot;aria-pressed&quot;,String(k===cur))});
+  $(&quot;msgOpts&quot;).hidden=!c.msg;
+  $(&quot;site&quot;).hidden=!c.site;
+  $(&quot;urgNow&quot;).textContent=&quot;目前：&quot;+URG[+$(&quot;urg&quot;).value];
+  var seen=checked(),has=!!$(&quot;place&quot;).value.trim();
+  var n=seen.length+(has?1:0);
+  $(&quot;fill&quot;).style.width=(n/(obs.length+1)*100)+&quot;%&quot;;
+  $(&quot;score&quot;).textContent=!has?&quot;填上地點，對方比較好找。&quot;:(seen.length?&quot;有地點也有狀況，對方比較好判斷。&quot;:&quot;再勾選看到的狀況會更清楚。&quot;);
+  var danger=c.site&amp;&amp;(+$(&quot;urg&quot;).value===2||obs[1].checked);
+  $(&quot;alert&quot;).hidden=!danger;
+  $(&quot;tip&quot;).textContent=c.tip;
+  var m=$(&quot;msg&quot;);m.textContent=&quot;&quot;;
+  build().split(URL_TEXT).forEach(function(part,i){
+    if(i&gt;0)addUrl(m);
+    m.appendChild(document.createTextNode(part));
+  });
+  m.scrollTop=0;
+  resetButtons();
+  fadeCheck();
+}
+
+function select(el){
+  var r=document.createRange();r.selectNodeContents(el);
+  var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+}
+
+function fallback(text){
+  var t=document.createElement(&quot;textarea&quot;);
+  t.value=text;t.setAttribute(&quot;readonly&quot;,&quot;&quot;);
+  t.style.cssText=&quot;position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px&quot;;
+  document.body.appendChild(t);
+  t.focus();t.select();t.setSelectionRange(0,text.length);
+  var ok=false;
+  try{ok=document.execCommand(&quot;copy&quot;)}catch(e){}
+  document.body.removeChild(t);
+  return ok;
+}
+
+function copy(btn,text,target){
+  resetButtons();
+  var my=token;
+  function finish(ok){
+    if(my!==token)return;
+    btn.classList.add(ok?&quot;done&quot;:&quot;fail&quot;);
+    btn.textContent=ok?&quot;已複製&quot;:&quot;複製失敗，文字已選好，請自己按拷貝&quot;;
+    if(!ok)select(target);
+  }
+  function old(){if(my===token)finish(fallback(text))}
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){finish(true)},old);
+  }else{old()}
+}
+
+addUrl($(&quot;urlLine&quot;));
+$(&quot;copyMsg&quot;).addEventListener(&quot;click&quot;,function(){copy(this,build(),$(&quot;msg&quot;))});
+$(&quot;copyUrl&quot;).addEventListener(&quot;click&quot;,function(){copy(this,URL_TEXT,$(&quot;urlLine&quot;))});
+[&quot;tone&quot;,&quot;link&quot;].forEach(function(id){$(id).addEventListener(&quot;change&quot;,render)});
+[&quot;urg&quot;,&quot;place&quot;].forEach(function(id){$(id).addEventListener(&quot;input&quot;,render)});
+obs.forEach(function(o){o.addEventListener(&quot;change&quot;,render)});
+$(&quot;msg&quot;).addEventListener(&quot;scroll&quot;,fadeCheck);
+window.addEventListener(&quot;resize&quot;,fadeCheck);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261218&amp;fn=NAI-1-71371885.xml" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/22</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
