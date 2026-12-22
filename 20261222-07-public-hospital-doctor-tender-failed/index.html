@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>醫院標案查詢｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="醫院標案查詢｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;醫院標案查詢&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:22px 14px 32px}
+h1{font-size:30px;line-height:1.25;color:#ffe14a;letter-spacing:.5px}
+h2{font-size:18px;margin-bottom:10px;line-height:1.4}
+h3{font-size:16px;line-height:1.45}
+.lead{margin-top:8px;color:#c5ccda}
+.intro{margin-top:12px;padding:12px 14px;border:1px solid #2a3346;border-left:3px solid #38bdf8;border-radius:12px;background:#111622;font-size:15px}
+.card{background:#131824;border:1px solid #242c3e;border-radius:16px;padding:16px;margin-top:14px}
+.hos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid #2c354a;background:#0f131d;padding:8px 10px}
+button:active{transform:scale(.98)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.hos button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:62px}
+.hos button b{font-size:16px}
+.hos button small{font-size:12px;color:#98a2b6}
+.hos button[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#242210;box-shadow:0 0 0 1px #ffe14a inset}
+.hos .wide{grid-column:1/-1;min-height:54px}
+label{display:block;font-size:15px;color:#aab3c5;margin:12px 0 4px}
+select,input{width:100%;min-height:46px;font:inherit;color:#e8ebf2;background:#0f131d;border:1px solid #2c354a;border-radius:10px;padding:8px 12px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:8px;border:1px solid currentColor}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}
+.bar span{font-size:12px;text-align:center;border-radius:8px;padding:6px 2px;background:#0f131d;border:1px solid #2c354a;color:#8e98ac}
+.bar span.on{font-weight:700;color:#0b0d12;border-color:transparent}
+.bar .a.on{background:#38bdf8}.bar .b.on{background:#22c55e}.bar .c.on{background:#ff9f43}
+.facts{list-style:none;font-size:15px}
+.facts li{padding:6px 0;border-top:1px solid #222a3b}
+.out{background:#0b0e15;border:1px dashed #3a455e;border-radius:10px;padding:12px;font-size:15px;margin-bottom:10px}
+.out.url{font-size:12px}
+.copy{width:100%;font-weight:700}
+.primary{background:#ffe14a;border-color:#ffe14a;color:#14120a}
+.secondary{background:transparent;border-color:#38bdf8;color:#38bdf8;margin-top:12px}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#06150b}
+.copy.bad{background:#3a1b12;border-color:#ff7a45;color:#ffad8a}
+.copy:disabled{opacity:.45;cursor:not-allowed}
+textarea{width:100%;margin-top:8px;font:inherit;font-size:15px;line-height:1.6;color:#e8ebf2;background:#0b0e15;border:1px solid #ff7a45;border-radius:10px;padding:10px;resize:none;overflow:hidden}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 14px 40px;font-size:15px}
+ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;background:#ffe14a;color:#14120a;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.note{font-size:15px;color:#aab3c5}
+.words div{padding:10px 0;border-top:1px solid #222a3b;font-size:15px}
+.words b{display:block;font-size:16px}
+.nw{white-space:nowrap}
+.cta{border-color:#ffe14a;background:linear-gradient(135deg,#27240f,#131824);text-align:center}
+.cta strong{display:block;font-size:24px;color:#ffe14a;line-height:1.4}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;醫院標案查詢&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;看診醫師可能是標來的。點一家衛福部醫院，複製查法，自己查公告。&lt;/p&gt;
+  &lt;p class=&quot;intro&quot; id=&quot;intro&quot;&gt;&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;選一家醫院&lt;/h2&gt;
+    &lt;div class=&quot;hos&quot; id=&quot;hos&quot;&gt;
+      &lt;button type=&quot;button&quot; data-h=&quot;tn&quot; aria-pressed=&quot;true&quot;&gt;&lt;b&gt;臺南醫院&lt;/b&gt;&lt;small&gt;牙科案流標&lt;/small&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-h=&quot;tc&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;臺中醫院&lt;/b&gt;&lt;small&gt;支援醫師案決標&lt;/small&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-h=&quot;pz&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;朴子醫院&lt;/b&gt;&lt;small&gt;眼科案沒標出去&lt;/small&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-h=&quot;ch&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;彰化醫院&lt;/b&gt;&lt;small&gt;有整理頁可查&lt;/small&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;wide&quot; data-h=&quot;other&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;其他衛福部醫院&lt;/b&gt;&lt;small&gt;自己輸入醫院名稱&lt;/small&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;customBox&quot; hidden&gt;
+      &lt;label for=&quot;custom&quot;&gt;醫院全名&lt;/label&gt;
+      &lt;input id=&quot;custom&quot; type=&quot;text&quot; maxlength=&quot;30&quot; placeholder=&quot;衛生福利部＋醫院名&quot; autocomplete=&quot;off&quot;&gt;
+    &lt;/div&gt;
+    &lt;label for=&quot;way&quot;&gt;查法&lt;/label&gt;
+    &lt;select id=&quot;way&quot;&gt;
+      &lt;option value=&quot;search&quot;&gt;用關鍵字搜尋&lt;/option&gt;
+      &lt;option value=&quot;url&quot;&gt;直接貼網址&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;div id=&quot;searchOpts&quot;&gt;
+      &lt;label for=&quot;topic&quot;&gt;關鍵字&lt;/label&gt;
+      &lt;select id=&quot;topic&quot;&gt;
+        &lt;option value=&quot;case&quot;&gt;已知案件名稱&lt;/option&gt;
+        &lt;option value=&quot;support&quot;&gt;支援醫師&lt;/option&gt;
+        &lt;option value=&quot;service&quot;&gt;醫師醫療服務&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label for=&quot;kind&quot;&gt;公告類型&lt;/label&gt;
+      &lt;select id=&quot;kind&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;不限公告&lt;/option&gt;
+        &lt;option value=&quot;公開招標公告&quot;&gt;公開招標公告&lt;/option&gt;
+        &lt;option value=&quot;決標公告&quot;&gt;決標公告&lt;/option&gt;
+        &lt;option value=&quot;無法決標公告&quot;&gt;無法決標公告&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2 id=&quot;outTitle&quot;&gt;你的查詢關鍵字&lt;/h2&gt;
+    &lt;div class=&quot;out&quot; id=&quot;out&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy primary&quot; id=&quot;copyMain&quot;&gt;&lt;span&gt;複製關鍵字&lt;/span&gt;&lt;/button&gt;
+    &lt;textarea id=&quot;fbMain&quot; readonly hidden aria-label=&quot;手動拷貝的文字&quot;&gt;&lt;/textarea&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;照著做，共 4 步&lt;/h2&gt;
+    &lt;ol id=&quot;steps&quot;&gt;&lt;/ol&gt;
+    &lt;p class=&quot;note&quot; id=&quot;tip&quot;&gt;&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy secondary&quot; id=&quot;copySteps&quot;&gt;&lt;span&gt;複製完整步驟&lt;/span&gt;&lt;/button&gt;
+    &lt;textarea id=&quot;fbSteps&quot; readonly hidden aria-label=&quot;手動拷貝的步驟&quot;&gt;&lt;/textarea&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;這家目前查到什麼&lt;/h2&gt;
+    &lt;span class=&quot;badge&quot; id=&quot;badge&quot;&gt;&lt;/span&gt;
+    &lt;h3 id=&quot;caseName&quot;&gt;&lt;/h3&gt;
+    &lt;div class=&quot;bar&quot; aria-label=&quot;公告結果&quot;&gt;
+      &lt;span class=&quot;a&quot; id=&quot;barA&quot;&gt;公開招標&lt;/span&gt;
+      &lt;span class=&quot;b&quot; id=&quot;barB&quot;&gt;決標&lt;/span&gt;
+      &lt;span class=&quot;c&quot; id=&quot;barC&quot;&gt;沒標出去&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;facts&quot; id=&quot;facts&quot;&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card words&quot;&gt;
+    &lt;h2&gt;白話說明&lt;/h2&gt;
+    &lt;div&gt;&lt;b style=&quot;color:#38bdf8&quot;&gt;政府採購網&lt;/b&gt;政府機關公布採購公告的網站。&lt;/div&gt;
+    &lt;div&gt;&lt;b style=&quot;color:#38bdf8&quot;&gt;公開招標&lt;/b&gt;公開找廠商來投標。這裡找的是醫師的醫療服務。&lt;/div&gt;
+    &lt;div&gt;&lt;b style=&quot;color:#22c55e&quot;&gt;決標&lt;/b&gt;有標出去，選定得標的對象了。&lt;/div&gt;
+    &lt;div&gt;&lt;b style=&quot;color:#ff9f43&quot;&gt;流標&lt;/b&gt;沒廠商投標，或投標家數沒達到法定開標門檻。流標不一定是零家投標。&lt;/div&gt;
+    &lt;div&gt;&lt;b style=&quot;color:#ff9f43&quot;&gt;無法決標公告&lt;/b&gt;公告這案沒有標出去。流標是其中一種原因。&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;案號&lt;/b&gt;每件採購案的編號。看同一案號，才知道是不是同一案。&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;p class=&quot;card note&quot;&gt;查到標案，不代表這家醫院的醫師都是標來的。查不到，也不代表沒有。&lt;/p&gt;
+
+  &lt;section class=&quot;card cta&quot;&gt;
+    &lt;strong&gt;底下留言「巴斯」&lt;/strong&gt;
+    &lt;p&gt;就傳給你整理好的查醫院方法&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+var H={
+ tn:{name:&#x27;衛生福利部臺南醫院&#x27;,caseName:&#x27;牙科正顎手術專科醫師醫療服務&#x27;,state:&#x27;fail&#x27;,badge:&#x27;流標&#x27;,
+  url:&#x27;https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261221&amp;fn=NAI-1-71373924.xml&#x27;,
+  facts:[&#x27;預算 845 萬 5 千元，來自公開資料欄位。&#x27;,&#x27;公告期間是 2026-12-08 到 2026-12-21。&#x27;,&#x27;有公開招標公告 2 張、無法決標公告 1 張。&#x27;,&#x27;2 張招標公告可能含更正公告，不能當成招了 2 次。&#x27;,&#x27;沒寫幾家投標，不確定是不是零家。&#x27;,&#x27;沒拿到公告全文，不知道合約多久、找幾位醫師。&#x27;,&#x27;正顎手術是調整上下顎骨位置的手術。&#x27;]},
+ tc:{name:&#x27;衛生福利部臺中醫院&#x27;,caseName:&#x27;婦產科及泌尿科支援醫師採購案&#x27;,state:&#x27;won&#x27;,badge:&#x27;有標出去&#x27;,
+  url:&#x27;https://tobid.tw/org/A-21-100-36/%E8%A1%9B%E7%94%9F%E7%A6%8F%E5%88%A9%E9%83%A8%E8%87%BA%E4%B8%AD%E9%86%AB%E9%99%A2&#x27;,
+  facts:[&#x27;決標公告日期是 2026-10-01。&#x27;,&#x27;紀錄來自第三方標案整理網站。&#x27;]},
+ pz:{name:&#x27;衛生福利部朴子醫院&#x27;,caseName:&#x27;眼科支援醫師乙名&#x27;,state:&#x27;fail&#x27;,badge:&#x27;沒標出去&#x27;,
+  url:&#x27;https://tobid.tw/org/A-21-100-40/%E8%A1%9B%E7%94%9F%E7%A6%8F%E5%88%A9%E9%83%A8%E6%9C%B4%E5%AD%90%E9%86%AB%E9%99%A2&#x27;,
+  facts:[&#x27;無法決標公告日期是 2022-12-27。&#x27;,&#x27;案名的乙名，意思是一位。&#x27;,&#x27;紀錄來自第三方標案整理網站。&#x27;]},
+ ch:{name:&#x27;衛生福利部彰化醫院&#x27;,caseName:&#x27;&#x27;,state:&#x27;&#x27;,badge:&#x27;請自己查&#x27;,
+  url:&#x27;https://tobid.tw/org/A-21-100-37/%E8%A1%9B%E7%94%9F%E7%A6%8F%E5%88%A9%E9%83%A8%E5%BD%B0%E5%8C%96%E9%86%AB%E9%99%A2&#x27;,
+  facts:[&#x27;第三方標案整理網站有這家的頁面。&#x27;,&#x27;本工具沒有收錄它的個別案件。&#x27;]},
+ other:{name:&#x27;&#x27;,caseName:&#x27;&#x27;,state:&#x27;&#x27;,badge:&#x27;請自己查&#x27;,url:&#x27;&#x27;,facts:[&#x27;本工具沒有收錄這家的案件。&#x27;,&#x27;用關鍵字搜尋，自己核對公告。&#x27;]}
+};
+var cur=&#x27;tn&#x27;;
+function $(id){return document.getElementById(id);}
+var way=$(&#x27;way&#x27;),topic=$(&#x27;topic&#x27;),kind=$(&#x27;kind&#x27;),custom=$(&#x27;custom&#x27;);
+var buttons=[
+ {btn:$(&#x27;copyMain&#x27;),box:$(&#x27;fbMain&#x27;),label:&#x27;複製關鍵字&#x27;,get:function(){return mainText;}},
+ {btn:$(&#x27;copySteps&#x27;),box:$(&#x27;fbSteps&#x27;),label:&#x27;複製完整步驟&#x27;,get:function(){return stepsText;}}
+];
+var mainText=&#x27;&#x27;,stepsText=&#x27;&#x27;;
+
+function rich(el,text){
+ el.textContent=&#x27;&#x27;;
+ text.split(&#x27;tobid.tw&#x27;).forEach(function(part,i){
+  if(i){var s=document.createElement(&#x27;span&#x27;);s.className=&#x27;nw&#x27;;s.textContent=&#x27;tobid.tw&#x27;;el.appendChild(s);}
+  el.appendChild(document.createTextNode(part));
+ });
+}
+function showUrl(el,u){
+ el.textContent=&#x27;&#x27;;
+ u.split(&#x27;/&#x27;).forEach(function(p,i,a){
+  el.appendChild(document.createTextNode(p+(i&lt;a.length-1?&#x27;/&#x27;:&#x27;&#x27;)));
+  if(i&lt;a.length-1)el.appendChild(document.createElement(&#x27;wbr&#x27;));
+ });
+}
+function reset(){
+ buttons.forEach(function(b){
+  b.btn.classList.remove(&#x27;ok&#x27;,&#x27;bad&#x27;);
+  b.btn.firstElementChild.textContent=b.label;
+  b.box.hidden=true;
+ });
+}
+function render(){
+ reset();
+ var h=H[cur];
+ var name=cur===&#x27;other&#x27;?custom.value.trim():h.name;
+ $(&#x27;customBox&#x27;).hidden=cur!==&#x27;other&#x27;;
+ way.options[1].disabled=!h.url;
+ if(!h.url)way.value=&#x27;search&#x27;;
+ topic.options[0].disabled=!h.caseName;
+ if(!h.caseName&amp;&amp;topic.value===&#x27;case&#x27;)topic.value=&#x27;support&#x27;;
+ var isUrl=way.value===&#x27;url&#x27;;
+ $(&#x27;searchOpts&#x27;).hidden=isUrl;
+
+ var kw=topic.value===&#x27;case&#x27;?h.caseName:(topic.value===&#x27;support&#x27;?&#x27;支援醫師&#x27;:&#x27;醫師醫療服務&#x27;);
+ var ready=!!name;
+ mainText=!ready?&#x27;&#x27;:(isUrl?h.url:[name,kw,kind.value].filter(Boolean).join(&#x27; &#x27;));
+ $(&#x27;outTitle&#x27;).textContent=isUrl?&#x27;這家的查詢網址&#x27;:&#x27;你的查詢關鍵字&#x27;;
+ buttons[0].label=isUrl?&#x27;複製網址&#x27;:&#x27;複製關鍵字&#x27;;
+ $(&#x27;copyMain&#x27;).firstElementChild.textContent=buttons[0].label;
+ var out=$(&#x27;out&#x27;);
+ out.classList.toggle(&#x27;url&#x27;,isUrl);
+ if(!ready)out.textContent=&#x27;請先在上面輸入醫院全名&#x27;;
+ else if(isUrl)showUrl(out,mainText);
+ else out.textContent=mainText;
+ $(&#x27;copyMain&#x27;).disabled=!ready;
+ $(&#x27;copySteps&#x27;).disabled=!ready;
+
+ var act=isUrl?&#x27;複製網址&#x27;:&#x27;複製關鍵字&#x27;;
+ rich($(&#x27;intro&#x27;),isUrl
+  ?&#x27;共 4 步，手機就能做：選醫院並複製網址、貼到網址列打開、找到醫師案件、看公告類型。&#x27;
+  :&#x27;共 4 步，手機就能做：選醫院並複製關鍵字、貼到搜尋引擎、點開公告、看公告類型。&#x27;);
+ var steps=[&#x27;選好醫院，按「&#x27;+act+&#x27;」。&#x27;];
+ if(isUrl){
+  steps.push(&#x27;打開手機或電腦的瀏覽器。貼到上方網址列，送出。&#x27;);
+  steps.push(cur===&#x27;tn&#x27;
+   ?&#x27;這會開到臺南醫院這案的政府採購網公告。核對案名和預算。&#x27;
+   :&#x27;這會開到 tobid.tw 的醫院頁面。它是第三方整理標案的網站。找案名有「醫師」的案子。&#x27;);
+ }else{
+  steps.push(&#x27;打開瀏覽器的搜尋引擎。貼上關鍵字，送出。&#x27;);
+  steps.push(&#x27;點開政府採購網或 tobid.tw 的結果。先核對醫院名稱和案名。tobid.tw 是第三方整理標案的網站。&#x27;);
+ }
+ steps.push(&#x27;看公告類型。決標公告是有標出去。無法決標公告是沒標出去。只有公開招標公告，還看不出結果。&#x27;);
+ var ol=$(&#x27;steps&#x27;);ol.textContent=&#x27;&#x27;;
+ steps.forEach(function(s){var li=document.createElement(&#x27;li&#x27;);rich(li,s);ol.appendChild(li);});
+ var tip=isUrl
+  ?&#x27;頁面打不開時，改選「用關鍵字搜尋」。本片原公告可點頁面最下方的「資料來源」。&#x27;
+  :&#x27;找不到時，把公告類型改成「不限公告」，或換一個關鍵字。&#x27;;
+ rich($(&#x27;tip&#x27;),tip);
+ stepsText=&#x27;醫院標案查詢：&#x27;+name+&#x27;\n&#x27;+(isUrl?&#x27;網址：&#x27;:&#x27;關鍵字：&#x27;)+mainText+&#x27;\n\n&#x27;+steps.map(function(s,i){return (i+1)+&#x27;. &#x27;+s;}).join(&#x27;\n&#x27;)+&#x27;\n\n&#x27;+tip;
+
+ var badge=$(&#x27;badge&#x27;);
+ badge.textContent=h.badge;
+ badge.style.color=h.state===&#x27;won&#x27;?&#x27;#22c55e&#x27;:(h.state===&#x27;fail&#x27;?&#x27;#ff9f43&#x27;:&#x27;#38bdf8&#x27;);
+ $(&#x27;caseName&#x27;).textContent=(name||&#x27;其他衛福部醫院&#x27;)+(h.caseName?&#x27;：&#x27;+h.caseName:&#x27;&#x27;);
+ $(&#x27;barA&#x27;).classList.toggle(&#x27;on&#x27;,cur===&#x27;tn&#x27;);
+ $(&#x27;barB&#x27;).classList.toggle(&#x27;on&#x27;,h.state===&#x27;won&#x27;);
+ $(&#x27;barC&#x27;).classList.toggle(&#x27;on&#x27;,h.state===&#x27;fail&#x27;);
+ var ul=$(&#x27;facts&#x27;);ul.textContent=&#x27;&#x27;;
+ h.facts.forEach(function(f){var li=document.createElement(&#x27;li&#x27;);li.textContent=f;ul.appendChild(li);});
+}
+
+function legacy(text){
+ var t=document.createElement(&#x27;textarea&#x27;);
+ t.value=text;t.setAttribute(&#x27;readonly&#x27;,&#x27;&#x27;);
+ t.style.cssText=&#x27;position:fixed;top:0;left:0;opacity:0;font-size:16px&#x27;;
+ document.body.appendChild(t);
+ t.focus();t.select();t.setSelectionRange(0,text.length);
+ var ok=false;
+ try{ok=document.execCommand(&#x27;copy&#x27;);}catch(e){}
+ document.body.removeChild(t);
+ return ok;
+}
+function done(b,text,ok){
+ reset();
+ b.btn.classList.add(ok?&#x27;ok&#x27;:&#x27;bad&#x27;);
+ b.btn.firstElementChild.textContent=ok?&#x27;已複製&#x27;:&#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;
+ if(!ok){
+  b.box.value=text;b.box.hidden=false;
+  b.box.style.height=&#x27;auto&#x27;;b.box.style.height=(b.box.scrollHeight+4)+&#x27;px&#x27;;
+  b.box.focus();b.box.select();b.box.setSelectionRange(0,text.length);
+ }
+}
+buttons.forEach(function(b){
+ b.btn.addEventListener(&#x27;click&#x27;,function(){
+  var text=b.get();
+  reset();
+  function fallback(){if(text===b.get())done(b,text,legacy(text));}
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){if(text===b.get())done(b,text,true);},fallback);
+  }else fallback();
+ });
+});
+$(&#x27;hos&#x27;).addEventListener(&#x27;click&#x27;,function(e){
+ var btn=e.target.closest(&#x27;button&#x27;);
+ if(!btn)return;
+ cur=btn.getAttribute(&#x27;data-h&#x27;);
+ Array.prototype.forEach.call($(&#x27;hos&#x27;).children,function(x){x.setAttribute(&#x27;aria-pressed&#x27;,x===btn?&#x27;true&#x27;:&#x27;false&#x27;);});
+ topic.value=H[cur].caseName?&#x27;case&#x27;:&#x27;support&#x27;;
+ kind.value=&#x27;&#x27;;
+ render();
+});
+[way,topic,kind].forEach(function(el){el.addEventListener(&#x27;change&#x27;,render);});
+custom.addEventListener(&#x27;input&#x27;,render);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261221&amp;fn=NAI-1-71373924.xml" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/22</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
