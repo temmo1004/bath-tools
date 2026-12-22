@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>連網設備檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="連網設備檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;連網設備檢查表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  background-color:#0b0d12;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:#e8ebf2;
+  font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;
+}
+main{max-width:600px;margin:0 auto;padding:20px 14px 32px}
+h1,h2,h3,.t{text-wrap:balance;line-break:strict}
+p,.d{text-wrap:pretty}
+h1{font-size:28px;line-height:1.3;color:#ffe14a;margin-bottom:8px}
+h2{font-size:19px;margin-bottom:10px}
+h3{font-size:16px;color:#38bdf8;margin:18px 0 8px}
+.lead{color:#c3cad8}
+.card{background:#131824;border:1px solid #252d40;border-radius:16px;padding:14px;margin-top:14px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,select{font:inherit;min-height:48px;border-radius:12px}
+button{cursor:pointer}
+.preset{background:#1b2233;color:#e8ebf2;border:1px solid #2e3850;font-size:15px;padding:8px 4px}
+.preset[aria-pressed=&quot;true&quot;]{background:#ffe14a;color:#14130a;border-color:#ffe14a;font-weight:700}
+.field{display:block;margin-top:12px;font-size:15px;color:#c3cad8}
+select{display:block;width:100%;margin-top:4px;background-color:#1b2233;color:#e8ebf2;border:1px solid #2e3850;padding:0 36px 0 12px;font-size:16px}
+.hint{font-size:15px;color:#a9b2c4}
+.score{margin-top:12px;background:#0e121b;border-radius:12px;padding:12px}
+.score b{display:block;font-size:22px;color:#ffe14a}
+.score span{display:block;font-size:15px}
+.bar{height:10px;background:#252d40;border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.item{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:12px;margin-top:8px;background:#0e121b;border:1px solid #252d40;border-radius:12px;cursor:pointer}
+.item input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:#22c55e}
+.item&gt;span{display:block;flex:1;min-width:0}
+.t{display:block;font-weight:700;font-size:16px;line-height:1.5}
+.d{display:block;font-size:15px;color:#a9b2c4;margin-top:2px}
+.item.on{border-color:#22c55e;background:#0f1d18}
+textarea{display:block;width:100%;resize:none;overflow:hidden;background:#0e121b;color:#e8ebf2;border:1px solid #2e3850;border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7}
+.copy{display:block;width:100%;margin-top:10px;font-weight:700}
+.primary{background:#ffe14a;color:#14130a;border:1px solid #ffe14a}
+.secondary{background:transparent;color:#38bdf8;border:1px solid #38bdf8}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#06180d}
+.copy.bad{background:transparent;border-color:#fb923c;color:#fb923c}
+.msg{font-size:15px;color:#fb923c;margin-top:6px}
+.msg:empty{display:none}
+.sub{margin-top:22px}
+ul{padding-left:20px}
+li{margin-top:8px;font-size:15px;color:#c3cad8}
+.nw{white-space:nowrap}
+.call{margin-top:16px;text-align:center;font-size:15px;color:#ffe14a}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;連網設備檢查表&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;三步做完：選設備、勾項目、複製清單。手機就能做，免費也不用登入。&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;步驟 1：選設備&lt;/h2&gt;
+    &lt;div class=&quot;presets&quot; id=&quot;presets&quot;&gt;&lt;/div&gt;
+    &lt;label class=&quot;field&quot;&gt;誰在管這台設備
+      &lt;select id=&quot;owner&quot;&gt;
+        &lt;option value=&quot;vendor&quot;&gt;廠商代管&lt;/option&gt;
+        &lt;option value=&quot;self&quot;&gt;自己管&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;field&quot;&gt;需要從外面遠端操作嗎
+      &lt;select id=&quot;remote&quot;&gt;
+        &lt;option value=&quot;unsure&quot;&gt;不確定&lt;/option&gt;
+        &lt;option value=&quot;need&quot;&gt;需要遠端&lt;/option&gt;
+        &lt;option value=&quot;no&quot;&gt;不需要遠端&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;步驟 2：勾項目&lt;/h2&gt;
+    &lt;p class=&quot;hint&quot;&gt;確認做到了才打勾。這張表不會連到你的設備，也不用輸入密碼。&lt;/p&gt;
+    &lt;div class=&quot;score&quot; aria-live=&quot;polite&quot;&gt;
+      &lt;b id=&quot;count&quot;&gt;&lt;/b&gt;
+      &lt;span id=&quot;verdict&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;步驟 3：複製清單&lt;/h2&gt;
+    &lt;p class=&quot;hint&quot;&gt;貼到記事本或聊天室，照著沒打勾的項目補。&lt;/p&gt;
+    &lt;textarea id=&quot;todo&quot; readonly aria-label=&quot;待辦清單&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy primary&quot; id=&quot;btnTodo&quot;&gt;複製待辦清單&lt;/button&gt;
+    &lt;p class=&quot;msg&quot; id=&quot;msgTodo&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+    &lt;div class=&quot;sub&quot;&gt;
+      &lt;h2&gt;要問廠商時用&lt;/h2&gt;
+      &lt;textarea id=&quot;ask&quot; readonly aria-label=&quot;詢問廠商的訊息&quot;&gt;&lt;/textarea&gt;
+      &lt;button type=&quot;button&quot; class=&quot;copy secondary&quot; id=&quot;btnAsk&quot;&gt;複製詢問訊息&lt;/button&gt;
+      &lt;p class=&quot;msg&quot; id=&quot;msgAsk&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;冰櫃事件重點&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;歐盟12月14日宣布制裁，指控伊朗革命衛隊旗下單位發動攻擊。伊朗否認涉案。&lt;/li&gt;
+      &lt;li&gt;歐盟指控波及法國700家超市，至少引發15起火災。&lt;span class=&quot;nw&quot;&gt;HK01&lt;/span&gt; 引述巴黎檢方則說火警約20宗。&lt;/li&gt;
+      &lt;li&gt;端傳媒報導，除霜被改成一直跑，溫度設定調到攝氏50度。&lt;/li&gt;
+      &lt;li&gt;聯合報引述法國檢方，超溫警報同時被停用。&lt;/li&gt;
+      &lt;li&gt;起火原因目前沒有查到。&lt;/li&gt;
+      &lt;li&gt;買冷凍食品時，看到退冰再結凍的痕跡要留意。&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;p class=&quot;call&quot;&gt;同事也需要？到影片底下留言「巴斯」就能拿到&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+  var devices = [
+    {id:&#x27;freezer&#x27;, name:&#x27;冰櫃控制器&#x27;,
+      alarm:[&#x27;超溫警報有開著&#x27;,&#x27;看設定頁，確認警報沒有被關掉。&#x27;],
+      backup:[&#x27;另裝獨立溫度警報&#x27;,&#x27;不跟冰櫃控制系統共用，才能互相補位。&#x27;],
+      extra:[&#x27;除霜排程有核對&#x27;,&#x27;記下平常的除霜時段，跟現在的設定比對。&#x27;],
+      askAlarm:&#x27;超溫警報有開嗎？&#x27;},
+    {id:&#x27;camera&#x27;, name:&#x27;店面監視器&#x27;,
+      alarm:[&#x27;離線通知有開著&#x27;,&#x27;鏡頭斷線時，手機要收得到通知。&#x27;],
+      backup:[&#x27;固定有人看畫面&#x27;,&#x27;通知沒跳出來，也有人能發現異常。&#x27;],
+      askAlarm:&#x27;斷線會通知嗎？&#x27;},
+    {id:&#x27;router&#x27;, name:&#x27;家用路由器&#x27;,
+      note:&#x27;路由器是分配家裡網路的那台機器。&#x27;,
+      alarm:[&#x27;陌生裝置會通知&#x27;,&#x27;有這個功能就打開。&#x27;],
+      backup:[&#x27;固定查連線清單&#x27;,&#x27;看到不認得的裝置，先查清楚。&#x27;],
+      askAlarm:&#x27;有新裝置會通知嗎？&#x27;},
+    {id:&#x27;nas&#x27;, name:&#x27;網路硬碟&#x27;,
+      note:&#x27;網路硬碟是透過網路存取檔案的儲存設備。&#x27;,
+      alarm:[&#x27;登入通知有開著&#x27;,&#x27;有人登入失敗或成功，要能知道。&#x27;],
+      backup:[&#x27;固定看登入紀錄&#x27;,&#x27;不認得的時間或地點要追查。&#x27;],
+      askAlarm:&#x27;異常登入會通知嗎？&#x27;},
+    {id:&#x27;pos&#x27;, name:&#x27;收銀系統&#x27;,
+      alarm:[&#x27;異常通知有開著&#x27;,&#x27;異常登入或斷線時，要有人收到。&#x27;],
+      backup:[&#x27;備好手動收款法&#x27;,&#x27;系統停擺時，店員知道怎麼結帳。&#x27;],
+      askAlarm:&#x27;出現異常會通知嗎？&#x27;},
+    {id:&#x27;home&#x27;, name:&#x27;智慧家電&#x27;,
+      note:&#x27;智慧家電是能用手機或網路控制的電器。&#x27;,
+      alarm:[&#x27;異常通知有開著&#x27;,&#x27;在控制用的手機程式裡打開通知。&#x27;],
+      backup:[&#x27;知道怎麼手動關&#x27;,&#x27;網路控制失靈時，能直接斷電或關機。&#x27;],
+      askAlarm:&#x27;出現異常會通知嗎？&#x27;}
+  ];
+  var current = devices[0];
+  var checked = {};
+  var copyRun = 0;
+
+  function $(id){ return document.getElementById(id); }
+
+  function groups(){
+    var owner = $(&#x27;owner&#x27;).value, remote = $(&#x27;remote&#x27;).value;
+    var net = [[&#x27;expose&#x27;,&#x27;外網連不進設定頁&#x27;,&#x27;設定頁是改設備設定的畫面。用行動網路試開，打不開才對。&#x27;]];
+    if(remote === &#x27;need&#x27;) net.push([&#x27;vpn&#x27;,&#x27;遠端走加密通道&#x27;,&#x27;用 VPN 這種加密的專用通道連進來。&#x27;]);
+    else if(remote === &#x27;no&#x27;) net.push([&#x27;off&#x27;,&#x27;遠端功能已關閉&#x27;,&#x27;用不到就關掉，少一個入口。&#x27;]);
+    else net.push([&#x27;who&#x27;,&#x27;查清楚誰能遠端&#x27;,&#x27;問安裝的人或看設定頁，用不到就關。&#x27;]);
+    net.push(owner === &#x27;vendor&#x27;
+      ? [&#x27;vacc&#x27;,&#x27;廠商帳號有清單&#x27;,&#x27;請廠商列出誰能登入，不需要的停用。&#x27;]
+      : [&#x27;sacc&#x27;,&#x27;多餘帳號已刪掉&#x27;,&#x27;只留下現在真的要用的帳號。&#x27;]);
+
+    var pass = [
+      [&#x27;default&#x27;,&#x27;出廠密碼換掉了&#x27;, owner === &#x27;vendor&#x27; ? &#x27;請廠商確認，出廠預設密碼不能留著。&#x27; : &#x27;出廠預設密碼不能留著，登入設定頁更改。&#x27;],
+      [&#x27;unique&#x27;,&#x27;密碼沒有重複用&#x27;,&#x27;不跟其他設備或網站用同一組。&#x27;],
+      [&#x27;mfa&#x27;,&#x27;有開登入驗證&#x27;,&#x27;設備支援的話，密碼之外多一道確認。&#x27;]
+    ];
+
+    var alarm = [[&#x27;alarm&#x27;].concat(current.alarm), [&#x27;backup&#x27;].concat(current.backup),
+      [&#x27;person&#x27;,&#x27;有人負責收警報&#x27;,&#x27;講好誰收通知，收到後找誰處理。&#x27;]];
+    if(current.extra) alarm.push([&#x27;extra&#x27;].concat(current.extra));
+
+    return [[&#x27;網路暴露&#x27;,net],[&#x27;預設密碼&#x27;,pass],[&#x27;備用警報&#x27;,alarm]];
+  }
+
+  function key(id){ return current.id + &#x27;:&#x27; + $(&#x27;owner&#x27;).value + &#x27;:&#x27; + $(&#x27;remote&#x27;).value + &#x27;:&#x27; + id; }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text) n.textContent = text;
+    return n;
+  }
+
+  function renderList(){
+    var box = $(&#x27;list&#x27;);
+    box.textContent = &#x27;&#x27;;
+    if(current.note){
+      var note = el(&#x27;p&#x27;,&#x27;hint&#x27;,current.note);
+      note.style.marginTop = &#x27;12px&#x27;;
+      box.appendChild(note);
+    }
+    groups().forEach(function(g){
+      box.appendChild(el(&#x27;h3&#x27;,&#x27;&#x27;,g[0]));
+      g[1].forEach(function(it){
+        var k = key(it[0]);
+        var label = el(&#x27;label&#x27;,&#x27;item&#x27; + (checked[k] ? &#x27; on&#x27; : &#x27;&#x27;));
+        var input = el(&#x27;input&#x27;);
+        input.type = &#x27;checkbox&#x27;;
+        input.checked = !!checked[k];
+        var body = el(&#x27;span&#x27;);
+        body.appendChild(el(&#x27;span&#x27;,&#x27;t&#x27;,it[1]));
+        body.appendChild(el(&#x27;span&#x27;,&#x27;d&#x27;,it[2]));
+        label.appendChild(input);
+        label.appendChild(body);
+        input.addEventListener(&#x27;change&#x27;, function(){
+          checked[k] = input.checked;
+          label.classList.toggle(&#x27;on&#x27;, input.checked);
+          update();
+        });
+        box.appendChild(label);
+      });
+    });
+  }
+
+  function fit(t){
+    t.style.height = &#x27;auto&#x27;;
+    t.style.height = (t.scrollHeight + 2) + &#x27;px&#x27;;
+  }
+
+  function resetCopy(){
+    copyRun++;
+    [[&#x27;btnTodo&#x27;,&#x27;msgTodo&#x27;,&#x27;複製待辦清單&#x27;],[&#x27;btnAsk&#x27;,&#x27;msgAsk&#x27;,&#x27;複製詢問訊息&#x27;]].forEach(function(c){
+      var b = $(c[0]);
+      b.textContent = c[2];
+      b.classList.remove(&#x27;ok&#x27;,&#x27;bad&#x27;);
+      $(c[1]).textContent = &#x27;&#x27;;
+    });
+  }
+
+  function update(){
+    resetCopy();
+    var total = 0, done = 0, lines = [];
+    groups().forEach(function(g){
+      lines.push(&#x27;&#x27;, &#x27;＜&#x27; + g[0] + &#x27;＞&#x27;);
+      g[1].forEach(function(it){
+        total++;
+        var on = !!checked[key(it[0])];
+        if(on) done++;
+        lines.push((on ? &#x27;✓ &#x27; : &#x27;□ &#x27;) + it[1]);
+      });
+    });
+    $(&#x27;count&#x27;).textContent = &#x27;做到 &#x27; + done + &#x27;／&#x27; + total + &#x27; 項&#x27;;
+    $(&#x27;verdict&#x27;).textContent = done === 0 ? &#x27;先從密碼跟警報查起&#x27; :
+      done === total ? &#x27;都勾完了，記得定期複查&#x27; : &#x27;還有項目要補&#x27;;
+    $(&#x27;fill&#x27;).style.width = (done / total * 100) + &#x27;%&#x27;;
+
+    var owner = $(&#x27;owner&#x27;), remote = $(&#x27;remote&#x27;);
+    $(&#x27;todo&#x27;).value = [
+      &#x27;【&#x27; + current.name + &#x27;檢查表】&#x27;,
+      &#x27;管理：&#x27; + owner.options[owner.selectedIndex].text,
+      &#x27;遠端：&#x27; + remote.options[remote.selectedIndex].text,
+      &#x27;已做到 &#x27; + done + &#x27;／&#x27; + total + &#x27; 項&#x27;
+    ].concat(lines).join(&#x27;\n&#x27;);
+
+    var q = remote.value === &#x27;need&#x27; ? &#x27;能用加密通道連嗎？&#x27; :
+            remote.value === &#x27;no&#x27; ? &#x27;遠端功能關了嗎？&#x27; : &#x27;現在誰能遠端連？&#x27;;
+    $(&#x27;ask&#x27;).value = [
+      &#x27;你好，想確認&#x27; + current.name + &#x27;：&#x27;,
+      &#x27;・外網打得開設定頁嗎？&#x27;,
+      &#x27;・&#x27; + q,
+      &#x27;・出廠密碼換了嗎？&#x27;,
+      &#x27;・&#x27; + current.askAlarm,
+      &#x27;・備用警報怎麼做？&#x27;,
+      &#x27;麻煩回覆我，謝謝。&#x27;
+    ].join(&#x27;\n&#x27;);
+
+    fit($(&#x27;todo&#x27;));
+    fit($(&#x27;ask&#x27;));
+  }
+
+  function copy(areaId, btnId, msgId){
+    resetCopy();
+    var run = copyRun;
+    var area = $(areaId), btn = $(btnId);
+
+    function ok(){
+      if(run !== copyRun) return;
+      btn.textContent = &#x27;已複製&#x27;;
+      btn.classList.add(&#x27;ok&#x27;);
+    }
+    function select(){
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+    }
+    function fallback(){
+      if(run !== copyRun) return;
+      var done = false;
+      select();
+      try{ done = document.execCommand(&#x27;copy&#x27;); }catch(e){ done = false; }
+      if(done){ ok(); return; }
+      btn.textContent = &#x27;複製失敗&#x27;;
+      btn.classList.add(&#x27;bad&#x27;);
+      $(msgId).textContent = &#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;
+      select();
+    }
+    if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText){
+      navigator.clipboard.writeText(area.value).then(ok, fallback);
+    }else{
+      fallback();
+    }
+  }
+
+  devices.forEach(function(d){
+    var b = el(&#x27;button&#x27;,&#x27;preset&#x27;,d.name);
+    b.type = &#x27;button&#x27;;
+    b.setAttribute(&#x27;aria-pressed&#x27;, d === current ? &#x27;true&#x27; : &#x27;false&#x27;);
+    b.addEventListener(&#x27;click&#x27;, function(){
+      current = d;
+      Array.prototype.forEach.call($(&#x27;presets&#x27;).children, function(c){
+        c.setAttribute(&#x27;aria-pressed&#x27;, c === b ? &#x27;true&#x27; : &#x27;false&#x27;);
+      });
+      renderList();
+      update();
+    });
+    $(&#x27;presets&#x27;).appendChild(b);
+  });
+
+  [&#x27;owner&#x27;,&#x27;remote&#x27;].forEach(function(id){
+    $(id).addEventListener(&#x27;change&#x27;, function(){ renderList(); update(); });
+  });
+  $(&#x27;btnTodo&#x27;).addEventListener(&#x27;click&#x27;, function(){ copy(&#x27;todo&#x27;,&#x27;btnTodo&#x27;,&#x27;msgTodo&#x27;); });
+  $(&#x27;btnAsk&#x27;).addEventListener(&#x27;click&#x27;, function(){ copy(&#x27;ask&#x27;,&#x27;btnAsk&#x27;,&#x27;msgAsk&#x27;); });
+  window.addEventListener(&#x27;resize&#x27;, function(){ fit($(&#x27;todo&#x27;)); fit($(&#x27;ask&#x27;)); });
+
+  renderList();
+  update();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://www.ithome.com.tw/news/181493" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/22</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
