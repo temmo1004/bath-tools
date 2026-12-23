@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>驗證碼應變檢查單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="驗證碼應變檢查單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;驗證碼是最後一道門&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:15px;line-height:1.7;padding:16px 14px 40px}
+.wrap{max-width:560px;margin:0 auto;width:100%}
+h1{font-size:24px;line-height:1.3;margin:6px 0 10px;letter-spacing:.5px}
+h1 .y{color:#ffe14a}
+h2{font-size:17px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+h2 .n{background:#ffe14a;color:#0b0d12;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.lead{color:#c3cadb;margin-bottom:14px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
+.steps{background:#131824;border:1px solid #232b3d;border-left:3px solid #ffe14a;border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#dfe5f2}
+.steps b{color:#ffe14a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{min-height:56px;padding:8px 10px;border-radius:12px;border:1px solid #2a3350;background:#0f1420;color:#e8ecf4;font-size:15px;font-family:inherit;cursor:pointer;text-align:center;line-height:1.35}
+.sc[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#1c2233;color:#ffe14a;font-weight:700}
+label{display:block;font-size:14px;color:#9fb0cc;margin:12px 0 6px}
+select{width:100%;min-height:44px;font-size:15px;font-family:inherit;color:#e8ecf4;background:#0f1420;border:1px solid #2a3350;border-radius:10px;padding:0 10px}
+.bar{height:14px;border-radius:8px;background:#0f1420;border:1px solid #2a3350;overflow:hidden;margin:10px 0 8px}
+.fill{height:100%;width:30%;background:#22c55e;transition:width .3s,background .3s}
+.lv{display:inline-block;font-weight:800;font-size:16px;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.lv.g{color:#22c55e}.lv.y{color:#ffe14a}.lv.o{color:#fb923c}
+.note{color:#9fb0cc;font-size:14px}
+.tag{display:inline-block;font-size:12px;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:0 6px;margin-right:6px;white-space:nowrap}
+ol.todo{padding-left:22px;margin:10px 0}
+ol.todo li{margin-bottom:6px}
+.boxw{position:relative;margin:10px 0 6px}
+textarea{display:block;width:100%;height:190px;resize:none;background:#0f1420;color:#e8ecf4;border:1px solid #2a3350;border-radius:10px;padding:10px 10px 36px;font-size:15px;font-family:inherit;line-height:1.6}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:42px;border-radius:0 0 10px 10px;background:linear-gradient(transparent,#0f1420 85%);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:#9fb0cc;padding-bottom:4px}
+.btn{width:100%;min-height:50px;border-radius:12px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:6px}
+.btn.main{background:#ffe14a;color:#0b0d12;border:0}
+.btn.alt{background:transparent;color:#38bdf8;border:1.5px solid #38bdf8}
+.msg{min-height:22px;font-size:14px;margin:4px 0 2px;font-weight:700}
+.msg.ok{color:#22c55e}.msg.bad{color:#fb923c}
+.tl{list-style:none}
+.tl li{padding:8px 0 8px 14px;border-left:2px solid #2a3350;margin-left:4px;position:relative}
+.tl li::before{content:&quot;&quot;;position:absolute;left:-6px;top:16px;width:10px;height:10px;border-radius:50%;background:#38bdf8}
+.nw{white-space:nowrap}
+.q{background:#0f1420;border-radius:10px;padding:10px 12px;margin-top:8px;color:#c3cadb}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;驗證碼是&lt;span class=&quot;y&quot;&gt;最後一道門&lt;/span&gt;&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;收到沒操作的驗證碼，不等於被駭。選你的情境，馬上看該做什麼。&lt;/p&gt;
+
+&lt;div class=&quot;steps&quot;&gt;&lt;b&gt;共 3 步：&lt;/b&gt;1 選情境，2 微調兩個選項，3 複製清單照著做。全程用手機就能做，不用電腦。&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;&lt;span&gt;選你遇到的情境&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;grid&quot; id=&quot;sc&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot; id=&quot;meaning&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;n&quot;&gt;2&lt;/span&gt;&lt;span&gt;微調兩個選項&lt;/span&gt;&lt;/h2&gt;
+&lt;label for=&quot;A&quot;&gt;我對簡訊做過什麼&lt;/label&gt;
+&lt;select id=&quot;A&quot;&gt;
+&lt;option value=&quot;0&quot;&gt;什麼都沒做&lt;/option&gt;
+&lt;option value=&quot;1&quot;&gt;回覆了簡訊&lt;/option&gt;
+&lt;option value=&quot;2&quot;&gt;輸入了驗證碼&lt;/option&gt;
+&lt;option value=&quot;3&quot;&gt;把驗證碼給別人&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;B&quot;&gt;登入紀錄查得如何&lt;/label&gt;
+&lt;select id=&quot;B&quot;&gt;
+&lt;option value=&quot;0&quot;&gt;還沒查&lt;/option&gt;
+&lt;option value=&quot;1&quot;&gt;只有失敗紀錄&lt;/option&gt;
+&lt;option value=&quot;2&quot;&gt;有陌生成功登入&lt;/option&gt;
+&lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;n&quot;&gt;3&lt;/span&gt;&lt;span&gt;複製清單照著做&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;note&quot;&gt;門的狀態，依你選的情境推估&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;span class=&quot;lv&quot; id=&quot;lv&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;p id=&quot;verdict&quot; style=&quot;margin-top:8px&quot;&gt;&lt;/p&gt;
+&lt;ol class=&quot;todo&quot; id=&quot;todo&quot;&gt;&lt;/ol&gt;
+&lt;div class=&quot;boxw&quot;&gt;
+&lt;textarea id=&quot;ta1&quot; readonly aria-label=&quot;自保清單&quot;&gt;&lt;/textarea&gt;
+&lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+&lt;/div&gt;
+&lt;button class=&quot;btn main&quot; id=&quot;b1&quot; type=&quot;button&quot;&gt;複製自保清單&lt;/button&gt;
+&lt;div class=&quot;msg&quot; id=&quot;m1&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;note&quot; style=&quot;margin-top:10px&quot;&gt;做完才會用到：把狀況說給銀行客服。&lt;/div&gt;
+&lt;div class=&quot;boxw&quot;&gt;
+&lt;textarea id=&quot;ta2&quot; readonly aria-label=&quot;給客服的說明&quot; style=&quot;height:130px&quot;&gt;&lt;/textarea&gt;
+&lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;b2&quot; type=&quot;button&quot;&gt;複製給客服的說明&lt;/button&gt;
+&lt;div class=&quot;msg&quot; id=&quot;m2&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;風險燈號是這個工具依你的選項做的簡單推估，不是銀行或 iThome 的判定。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;報導怎麼說&lt;/span&gt;&lt;/h2&gt;
+&lt;ul class=&quot;tl&quot;&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;網友&lt;/span&gt;12月20日上午，多名客戶在臉書發文，說沒操作卻收到智能助理阿發的身分驗證簡訊。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;銀行&lt;/span&gt;12月21日上午6時50分，國泰金控代國泰世華發布重大訊息，說攻擊已成功阻擋，並暫停網路銀行網頁版和阿發個人化服務。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;銀行&lt;/span&gt;攻擊者可能掌握部分客戶資訊，除了直接試登入，也試圖用阿發的帳密重設服務。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;銀行&lt;/span&gt;就算掌握部分資訊，重設密碼還是要通過身分驗證。iThome 的解讀是：收到簡訊，代表驗證程序被觸發，不代表已通過。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;銀行&lt;/span&gt;公司表示這次沒有造成客戶資產損失或個資外洩。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class=&quot;note&quot; style=&quot;margin-top:8px&quot;&gt;AI 客服也可能被拿來當入口，這是這件事最值得記的一點。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;還不確定的事&lt;/span&gt;&lt;/h2&gt;
+&lt;ul style=&quot;padding-left:20px&quot;&gt;
+&lt;li&gt;資料從哪來。銀行初步認為不是從該行流出，還在調查。&lt;/li&gt;
+&lt;li&gt;受影響人數。iThome 問了，銀行沒有回答。&lt;/li&gt;
+&lt;li&gt;暫停的驗證功能何時恢復。銀行還沒說。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class=&quot;note&quot; style=&quot;margin-top:8px&quot;&gt;各國 IP 的說法來自網友與媒體轉述，不是銀行公布的。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var S=[
+{n:&quot;沒操作卻收到驗證碼&quot;,b:1,m:&quot;簡訊被觸發，不代表對方已通過身分驗證。這是 iThome 引述銀行說法的解讀。&quot;},
+{n:&quot;連續收到多封簡訊&quot;,b:1,m:&quot;有網友說上午8時42分到9時41分之間連續收到多封。這是網友的說法，不是銀行公布的。&quot;},
+{n:&quot;帳號或密碼被鎖&quot;,b:2,m:&quot;銀行說，外部異常嘗試讓部分客戶的網銀用戶代號或密碼被系統鎖定。&quot;},
+{n:&quot;登入紀錄有境外 IP&quot;,b:2,m:&quot;有客戶看到多筆境外 IP 登入失敗。東森報導的一名存戶，是因密碼錯誤沒成功。&quot;},
+{n:&quot;改密碼後仍被查詢&quot;,b:2,m:&quot;TVBS 報導，有人改了密碼後還是一直被查詢。這是網友的說法。&quot;},
+{n:&quot;有人要我給驗證碼&quot;,b:3,m:&quot;銀行的防法寫得很清楚：不要把驗證碼給別人。&quot;}
+];
+var AN=[&quot;什麼都沒做&quot;,&quot;回覆了簡訊&quot;,&quot;輸入了驗證碼&quot;,&quot;把驗證碼給別人&quot;];
+var BN=[&quot;還沒查&quot;,&quot;只有失敗紀錄&quot;,&quot;有陌生成功登入&quot;];
+var cur=0;
+var $=function(i){return document.getElementById(i)};
+var scBox=$(&quot;sc&quot;);
+S.forEach(function(s,i){
+var b=document.createElement(&quot;button&quot;);
+b.type=&quot;button&quot;;b.className=&quot;sc&quot;;b.textContent=s.n;
+b.addEventListener(&quot;click&quot;,function(){cur=i;resetCopy();render()});
+scBox.appendChild(b);
+});
+function resetCopy(){
+$(&quot;b1&quot;).textContent=&quot;複製自保清單&quot;;$(&quot;b2&quot;).textContent=&quot;複製給客服的說明&quot;;
+$(&quot;m1&quot;).textContent=&quot;&quot;;$(&quot;m2&quot;).textContent=&quot;&quot;;
+$(&quot;m1&quot;).className=&quot;msg&quot;;$(&quot;m2&quot;).className=&quot;msg&quot;;
+}
+function build(){
+var a=+$(&quot;A&quot;).value,b=+$(&quot;B&quot;).value,s=S[cur];
+var t=s.b+a+(b===2?3:0);
+var lv,cls,col,w,vd;
+if(t&lt;=1){lv=&quot;門還鎖著&quot;;cls=&quot;g&quot;;col=&quot;#22c55e&quot;;vd=&quot;目前看來驗證還擋在門口。照下面做就好。&quot;}
+else if(t&lt;=3){lv=&quot;要多留意&quot;;cls=&quot;y&quot;;col=&quot;#ffe14a&quot;;vd=&quot;先守住驗證碼，再把登入紀錄查清楚。&quot;}
+else{lv=&quot;請立刻處理&quot;;cls=&quot;o&quot;;col=&quot;#fb923c&quot;;vd=&quot;你的選項有風險。先聯絡銀行，不要等。&quot;}
+w=20+t*10;if(w&gt;100)w=100;
+var st=[
+&quot;不要輸入驗證碼。&quot;,
+&quot;不要回覆簡訊。&quot;,
+&quot;不要把驗證碼給任何人。&quot;,
+&quot;打開 CUBE App，到帳戶安全健檢頁，查看登入紀錄。&quot;
+];
+if(a&gt;=1)st.push(&quot;你已經回覆或輸入過。請盡快用官方管道聯絡銀行說明。這是一般建議，原文沒寫。&quot;);
+if(a===3)st.push(&quot;驗證碼已經給出去。請馬上聯絡銀行，並說明給了誰。&quot;);
+if(b===0)st.push(&quot;登入紀錄還沒查。先查再往下判斷。&quot;);
+if(b===2)st.push(&quot;看到陌生成功登入。請立刻聯絡銀行，不要點簡訊裡的連結。&quot;);
+if(cur===4)st.push(&quot;改密碼後仍被查詢，先持續觀察登入紀錄。&quot;);
+return {lv:lv,cls:cls,col:col,w:w,vd:vd,st:st,a:a,b:b,s:s};
+}
+function render(){
+var r=build();
+var bs=scBox.children;
+for(var i=0;i&lt;bs.length;i++)bs[i].setAttribute(&quot;aria-pressed&quot;,i===cur?&quot;true&quot;:&quot;false&quot;);
+$(&quot;meaning&quot;).textContent=r.s.m;
+var f=$(&quot;fill&quot;);f.style.width=r.w+&quot;%&quot;;f.style.background=r.col;
+var l=$(&quot;lv&quot;);l.textContent=r.lv;l.className=&quot;lv &quot;+r.cls;
+$(&quot;verdict&quot;).textContent=r.vd;
+var ol=$(&quot;todo&quot;);ol.innerHTML=&quot;&quot;;
+r.st.forEach(function(x){var li=document.createElement(&quot;li&quot;);li.textContent=x;ol.appendChild(li)});
+var txt=&quot;驗證碼自保清單\n情境：&quot;+r.s.n+&quot;\n我做過：&quot;+AN[r.a]+&quot;\n登入紀錄：&quot;+BN[r.b]+&quot;\n門的狀態：&quot;+r.lv+&quot;\n\n&quot;;
+r.st.forEach(function(x,i){txt+=(i+1)+&quot;. &quot;+x+&quot;\n&quot;});
+txt+=&quot;\n提醒：收到簡訊代表驗證程序被觸發，不代表對方已通過驗證。&quot;;
+$(&quot;ta1&quot;).value=txt;
+$(&quot;ta2&quot;).value=&quot;我沒有操作，卻遇到這個狀況：&quot;+r.s.n+&quot;。\n我對簡訊做過的事：&quot;+AN[r.a]+&quot;。\n我查登入紀錄的結果：&quot;+BN[r.b]+&quot;。\n請幫我確認帳戶是否安全，並告訴我下一步該怎麼做。&quot;;
+}
+function copy(btnId,taId,msgId,otherBtn,otherMsg,label,otherLabel){
+var btn=$(btnId),ta=$(taId),msg=$(msgId);
+$(otherBtn).textContent=otherLabel;
+$(otherMsg).textContent=&quot;&quot;;$(otherMsg).className=&quot;msg&quot;;
+function ok(){btn.textContent=&quot;已複製&quot;;msg.textContent=&quot;已複製&quot;;msg.className=&quot;msg ok&quot;}
+function bad(){
+btn.textContent=label;
+msg.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;msg.className=&quot;msg bad&quot;;
+ta.focus();ta.select();try{ta.setSelectionRange(0,99999)}catch(e){}
+}
+function fallback(){
+ta.removeAttribute(&quot;readonly&quot;);
+ta.focus();ta.select();
+var done=false;
+try{ta.setSelectionRange(0,99999);done=document.execCommand(&quot;copy&quot;)}catch(e){done=false}
+ta.setAttribute(&quot;readonly&quot;,&quot;&quot;);
+if(done)ok();else bad();
+}
+if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+navigator.clipboard.writeText(ta.value).then(ok,fallback);
+}else fallback();
+}
+$(&quot;b1&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;b1&quot;,&quot;ta1&quot;,&quot;m1&quot;,&quot;b2&quot;,&quot;m2&quot;,&quot;複製自保清單&quot;,&quot;複製給客服的說明&quot;)});
+$(&quot;b2&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;b2&quot;,&quot;ta2&quot;,&quot;m2&quot;,&quot;b1&quot;,&quot;m1&quot;,&quot;複製給客服的說明&quot;,&quot;複製自保清單&quot;)});
+$(&quot;A&quot;).addEventListener(&quot;change&quot;,function(){resetCopy();render()});
+$(&quot;B&quot;).addEventListener(&quot;change&quot;,function(){resetCopy();render()});
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://www.ithome.com.tw/news/181500" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/21</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
