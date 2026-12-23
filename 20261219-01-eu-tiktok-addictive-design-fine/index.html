@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>短影音使用環境檢查清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="短影音使用環境檢查清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;停不下來是設計問題嗎？環境自查小工具&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.7 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;padding:16px 14px 40px}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:24px;line-height:1.35;margin:6px 0 10px;color:#fff}
+h1 em{font-style:normal;color:#ffe14a}
+h2{font-size:18px;margin-bottom:10px;color:#fff}
+.lead{font-size:15px;color:#c3cadb;margin-bottom:14px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-bottom:14px}
+.step{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:13px;background:#ffe14a;color:#0b0d12;font-size:14px;font-weight:700;margin-right:8px}
+.h{display:flex;align-items:center;margin-bottom:10px}
+.h span.t{font-size:18px;font-weight:700;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;border-radius:12px;border:1px solid #2c3550;background:#0f1420;color:#e8ecf4;font:inherit;font-size:15px;padding:8px 6px;cursor:pointer}
+.chip.on{border-color:#ffe14a;background:#2a2610;color:#ffe14a;font-weight:700}
+label{display:block;font-size:15px;color:#c3cadb;margin:12px 0 6px}
+select{width:100%;min-height:44px;font:inherit;font-size:15px}
+input[type=range]{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#8d97b0}
+.cur{font-size:15px;color:#38bdf8;margin-top:4px}
+.bar{height:14px;background:#0b0d12;border-radius:7px;overflow:hidden;border:1px solid #232b3d}
+.bar i{display:block;height:100%;width:0;border-radius:7px;transition:width .3s,background .3s}
+.row{margin-bottom:14px}
+.row b{display:block;font-size:15px;margin-bottom:6px}
+.tag{font-size:13px;color:#8d97b0;margin-top:4px}
+.dz{border-top:1px solid #232b3d;padding:10px 0;font-size:15px}
+.dz b{color:#38bdf8}
+.facts li{font-size:15px;color:#c3cadb;margin:0 0 8px 18px}
+.facts{margin-top:4px}
+.box{position:relative}
+textarea{width:100%;height:230px;background:#0b0d12;color:#e8ecf4;border:1px solid #2c3550;border-radius:12px;padding:12px 12px 40px;font:inherit;font-size:15px;line-height:1.6;resize:none}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:44px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,#0b0d12);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:#8d97b0;padding-bottom:4px}
+.btn{width:100%;min-height:52px;margin-top:12px;border-radius:12px;border:0;background:#ffe14a;color:#0b0d12;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.msg{min-height:24px;font-size:15px;margin-top:8px;text-align:center}
+.ok{color:#22c55e}.bad{color:#fb923c}
+.note{font-size:13px;color:#8d97b0;margin-top:8px}
+.nw{white-space:nowrap}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;停不下來，是你&lt;em&gt;意志力&lt;/em&gt;差，還是&lt;em&gt;設計&lt;/em&gt;在拉你？&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;一共四步：選情境、調整三個選項、看結果、複製清單照著改。全程用手機就能做。&lt;/p&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;歐盟這次說了什麼&lt;/h2&gt;
+&lt;ul class=&quot;facts&quot;&gt;
+&lt;li&gt;歐盟執委會 12/17 宣布，TikTok 違反《數位服務法》，罰款 19.1 億歐元，並要求修改服務設計。&lt;/li&gt;
+&lt;li&gt;點名無限捲動、自動播放、短影音和高度個人化推薦，認為會助長過度及強迫性使用。&lt;/li&gt;
+&lt;li&gt;原文寫公開資料顯示，使用者每天可輕易看超過 500 支影片。&lt;/li&gt;
+&lt;li&gt;歐盟認為螢幕使用時間限制等工具沒發揮效果，要求建立有效的休息機制，並禁止未成年人夜間使用。&lt;/li&gt;
+&lt;li&gt;TikTok 強烈反對，說將上訴，並說已替 18 歲以下使用者預設每天 60 分鐘上限。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class=&quot;note&quot;&gt;以上來自 iThome 報導 &lt;span class=&quot;nw&quot;&gt;ithome.com.tw/news/181459&lt;/span&gt; 的查核摘要。下方結果是巴斯的簡易自查，不是歐盟或 TikTok 的判定。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;h&quot;&gt;&lt;span class=&quot;step&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;選一個你最像的情境&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;grid&quot; id=&quot;sc&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;h&quot;&gt;&lt;span class=&quot;step&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;微調三個選項&lt;/span&gt;&lt;/div&gt;
+&lt;label for=&quot;tm&quot;&gt;你常在什麼時候滑&lt;/label&gt;
+&lt;select id=&quot;tm&quot;&gt;
+&lt;option value=&quot;night&quot;&gt;睡前躺床上&lt;/option&gt;
+&lt;option value=&quot;commute&quot;&gt;通勤路上&lt;/option&gt;
+&lt;option value=&quot;break&quot;&gt;休息空檔&lt;/option&gt;
+&lt;option value=&quot;work&quot;&gt;讀書工作中&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;rm&quot;&gt;時間提醒跳出來時&lt;/label&gt;
+&lt;select id=&quot;rm&quot;&gt;
+&lt;option value=&quot;dismiss&quot;&gt;我會直接點掉&lt;/option&gt;
+&lt;option value=&quot;pause&quot;&gt;我會停一下&lt;/option&gt;
+&lt;option value=&quot;none&quot;&gt;我沒開提醒&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;fq&quot;&gt;一滑起來的狀況&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;fq&quot; min=&quot;0&quot; max=&quot;4&quot; step=&quot;1&quot; value=&quot;2&quot;&gt;
+&lt;div class=&quot;ends&quot;&gt;&lt;span&gt;輕&lt;/span&gt;&lt;span&gt;重&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;cur&quot; id=&quot;fqv&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;h&quot;&gt;&lt;span class=&quot;step&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;看結果&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;b&gt;設計拉力：&lt;span id=&quot;l1&quot;&gt;&lt;/span&gt;&lt;/b&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;b1&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;b&gt;時間提醒擋得住嗎：&lt;span id=&quot;l2&quot;&gt;&lt;/span&gt;&lt;/b&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;b2&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;dz&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;這是依你的選項簡單推算，不是醫療或法律判斷。影片的看法是：要改的可能是使用環境，不只是逼自己忍住。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;h&quot;&gt;&lt;span class=&quot;step&quot;&gt;4&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;複製清單，照著改&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;textarea id=&quot;out&quot; readonly&gt;&lt;/textarea&gt;
+&lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+&lt;/div&gt;
+&lt;button class=&quot;btn&quot; id=&quot;cp&quot; type=&quot;button&quot;&gt;複製清單&lt;/button&gt;
+&lt;div class=&quot;msg&quot; id=&quot;msg&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;貼到備忘錄，然後一項一項到 App 和手機設定裡去改。各 App 的設定位置不同，原始頁面沒有寫，請點頁面最下方的「資料來源」自己看。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var SC=[
+{k:&#x27;bed&#x27;,n:&#x27;睡前躺床上&#x27;,t:&#x27;night&#x27;,r:&#x27;dismiss&#x27;,f:3,x:[]},
+{k:&#x27;com&#x27;,n:&#x27;通勤路上&#x27;,t:&#x27;commute&#x27;,r:&#x27;pause&#x27;,f:2,x:[]},
+{k:&#x27;brk&#x27;,n:&#x27;休息空檔&#x27;,t:&#x27;break&#x27;,r:&#x27;dismiss&#x27;,f:2,x:[]},
+{k:&#x27;wrk&#x27;,n:&#x27;讀書工作中&#x27;,t:&#x27;work&#x27;,r:&#x27;dismiss&#x27;,f:3,x:[]},
+{k:&#x27;par&#x27;,n:&#x27;家有青少年&#x27;,t:&#x27;night&#x27;,r:&#x27;none&#x27;,f:3,x:[&#x27;歐盟要求禁止未成年人夜間使用。家長可先和孩子約好夜間不在床上滑。&#x27;,&#x27;TikTok 說已替 18 歲以下使用者預設每天 60 分鐘上限。可以一起看看這個設定有沒有開。&#x27;]},
+{k:&#x27;cre&#x27;,n:&#x27;創作者自查&#x27;,t:&#x27;break&#x27;,r:&#x27;pause&#x27;,f:1,x:[&#x27;做內容的人也要留意：推薦越準，自己越容易滑過頭。先設好收工時間再開 App。&#x27;]}
+];
+var FQ=[&#x27;短暫看一下&#x27;,&#x27;看一小段&#x27;,&#x27;一滑就一陣子&#x27;,&#x27;常滑到忘了時間&#x27;,&#x27;滑到停不下來&#x27;];
+var cur=SC[0],x=cur.x;
+var $=function(i){return document.getElementById(i)};
+var tm=$(&#x27;tm&#x27;),rm=$(&#x27;rm&#x27;),fq=$(&#x27;fq&#x27;),out=$(&#x27;out&#x27;),msg=$(&#x27;msg&#x27;),cp=$(&#x27;cp&#x27;);
+var sc=$(&#x27;sc&#x27;);
+SC.forEach(function(s){
+var b=document.createElement(&#x27;button&#x27;);b.type=&#x27;button&#x27;;b.className=&#x27;chip&#x27;;b.textContent=s.n;b.id=&#x27;c_&#x27;+s.k;
+b.addEventListener(&#x27;click&#x27;,function(){cur=s;tm.value=s.t;rm.value=s.r;fq.value=s.f;render();});
+sc.appendChild(b);
+});
+function lv(n){return n&lt;35?[&#x27;偏低&#x27;,&#x27;#22c55e&#x27;]:n&lt;65?[&#x27;中等&#x27;,&#x27;#ffe14a&#x27;]:[&#x27;偏高&#x27;,&#x27;#fb923c&#x27;]}
+function render(){
+SC.forEach(function(s){$(&#x27;c_&#x27;+s.k).className=&#x27;chip&#x27;+(s===cur?&#x27; on&#x27;:&#x27;&#x27;)});
+var f=+fq.value,t=tm.value,r=rm.value;
+$(&#x27;fqv&#x27;).textContent=&#x27;目前：&#x27;+FQ[f];
+var tb={night:20,work:10,commute:5,&#x27;break&#x27;:0}[t];
+var rb={dismiss:20,pause:0,none:10}[r];
+var p=Math.min(100,f*15+tb+rb);
+var L=lv(p);
+$(&#x27;l1&#x27;).textContent=L[0];$(&#x27;b1&#x27;).style.width=Math.max(8,p)+&#x27;%&#x27;;$(&#x27;b1&#x27;).style.background=L[1];
+var e={dismiss:[&#x27;幾乎擋不住&#x27;,12,&#x27;#fb923c&#x27;],pause:[&#x27;有點效果&#x27;,60,&#x27;#22c55e&#x27;],none:[&#x27;沒有提醒可擋&#x27;,6,&#x27;#fb923c&#x27;]}[r];
+$(&#x27;l2&#x27;).textContent=e[0];$(&#x27;b2&#x27;).style.width=e[1]+&#x27;%&#x27;;$(&#x27;b2&#x27;).style.background=e[2];
+var tn={night:&#x27;睡前躺床上&#x27;,commute:&#x27;通勤路上&#x27;,&#x27;break&#x27;:&#x27;休息空檔&#x27;,work:&#x27;讀書工作中&#x27;}[t];
+var A=[
+[&#x27;無限捲動&#x27;,&#x27;把 App 移出手機首頁，要滑之前多一個動作。&#x27;],
+[&#x27;自動播放&#x27;,&#x27;有關閉選項就關掉。看完一支就停，自己決定下一支。&#x27;],
+[&#x27;個人化推薦&#x27;,&#x27;推薦越準越難停。只在固定時段打開，不要隨手點開。&#x27;]
+];
+if(t===&#x27;night&#x27;)A.push([&#x27;睡前&#x27;,&#x27;手機放到伸手拿不到的地方，改用鬧鐘叫自己起床。&#x27;]);
+if(t===&#x27;work&#x27;)A.push([&#x27;工作中&#x27;,&#x27;讀書工作時把 App 登出或關通知，要看再登入。&#x27;]);
+if(t===&#x27;commute&#x27;)A.push([&#x27;通勤&#x27;,&#x27;上車前先決定只看到哪一站，到站就收起來。&#x27;]);
+if(t===&#x27;break&#x27;)A.push([&#x27;空檔&#x27;,&#x27;先開手機計時，時間到就換成站起來走動。&#x27;]);
+if(r===&#x27;dismiss&#x27;)A.push([&#x27;提醒&#x27;,&#x27;提醒容易被點掉，改成提醒一出現就放下手機。&#x27;]);
+if(r===&#x27;none&#x27;)A.push([&#x27;提醒&#x27;,&#x27;先開啟時間提醒，再搭配上面的環境改法。&#x27;]);
+if(r===&#x27;pause&#x27;)A.push([&#x27;提醒&#x27;,&#x27;你會停一下，很好。把停下來的動作固定下來。&#x27;]);
+if(f&gt;=3)A.push([&#x27;重度&#x27;,&#x27;如果常滑到忘了時間，找信任的人聊聊，一起約定使用方式。&#x27;]);
+x=cur.x;
+$(&#x27;dz&#x27;).innerHTML=A.concat(x.map(function(s){return [&#x27;提醒&#x27;,s]})).map(function(a){return &#x27;&lt;div class=&quot;dz&quot;&gt;&lt;b&gt;&#x27;+a[0]+&#x27;&lt;/b&gt;　&#x27;+a[1]+&#x27;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;);
+var T=&#x27;我的短影音環境自查\n情境：&#x27;+tn+&#x27;\n設計拉力：&#x27;+L[0]+&#x27;\n時間提醒：&#x27;+e[0]+&#x27;\n目前狀況：&#x27;+FQ[f]+&#x27;\n\n我要改的事：\n&#x27;;
+A.concat(x.map(function(s){return [&#x27;提醒&#x27;,s]})).forEach(function(a,i){T+=(i+1)+&#x27;. 【&#x27;+a[0]+&#x27;】&#x27;+a[1]+&#x27;\n&#x27;});
+T+=&#x27;\n背景：歐盟執委會 12/17 宣布，TikTok 因成癮性設計違反《數位服務法》，罰款 19.1 億歐元。出處是 iThome 報導 ithome.com.tw/news/181459。\n以上對策是巴斯的建議，不是歐盟或 TikTok 的規定。&#x27;;
+out.value=T;
+resetCopy();
+}
+function resetCopy(){msg.textContent=&#x27;&#x27;;msg.className=&#x27;msg&#x27;;cp.textContent=&#x27;複製清單&#x27;}
+function done(){msg.textContent=&#x27;已複製&#x27;;msg.className=&#x27;msg ok&#x27;;cp.textContent=&#x27;已複製&#x27;}
+function fail(){out.focus();out.select();out.setSelectionRange(0,out.value.length);msg.textContent=&#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;msg.className=&#x27;msg bad&#x27;}
+function legacy(){try{out.focus();out.select();out.setSelectionRange(0,out.value.length);if(document.execCommand(&#x27;copy&#x27;))done();else fail()}catch(e){fail()}}
+cp.addEventListener(&#x27;click&#x27;,function(){
+resetCopy();
+if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+navigator.clipboard.writeText(out.value).then(done,legacy);
+}else legacy();
+});
+tm.addEventListener(&#x27;change&#x27;,render);
+rm.addEventListener(&#x27;change&#x27;,render);
+fq.addEventListener(&#x27;input&#x27;,render);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://www.ithome.com.tw/news/181459" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/20</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
