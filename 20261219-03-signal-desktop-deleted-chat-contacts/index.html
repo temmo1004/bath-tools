@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>電腦隱私清理檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="電腦隱私清理檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;刪掉對話電腦還記得？&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:24px;line-height:1.3;margin:6px 0 8px;color:#fff}
+h2{font-size:17px;margin:0 0 10px;color:#ffe14a;display:flex;align-items:center;gap:8px}
+.lead{font-size:15px;color:#c3c9d6;margin:0 0 14px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:14px;padding:14px;margin-bottom:14px}
+ol.steps{margin:0;padding-left:22px;font-size:15px}
+ol.steps li{margin:4px 0}
+.note{font-size:15px;color:#c3c9d6;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid #2a3350;background:#0f1420;color:#e8ebf2;font-size:15px;font-weight:600;cursor:pointer;text-align:center;line-height:1.35}
+.chip[aria-pressed=&quot;true&quot;]{background:#ffe14a;color:#111;border-color:#ffe14a}
+label.lb{display:block;font-size:15px;color:#c3c9d6;margin:12px 0 6px}
+select{width:100%;min-height:44px;font-size:15px}
+input[type=range]{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:#9aa3b5}
+.val{font-size:15px;color:#38bdf8;font-weight:700;margin-top:2px}
+.lvl{font-size:20px;font-weight:800;margin:0 0 8px}
+.bar{height:12px;background:#0b0d12;border:1px solid #232b3d;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:50%;border-radius:99px;background:#ffe14a;transition:width .3s}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid #2a3350;color:#9aa3b5;margin-top:8px}
+ul.l{margin:6px 0 0;padding-left:20px;font-size:15px}
+ul.l li{margin:4px 0}
+.h3{font-size:15px;font-weight:700;color:#38bdf8;margin:14px 0 2px}
+.nw{white-space:nowrap}
+.url{font-size:12px;color:#9aa3b5;word-break:break-all}
+.fade{position:relative}
+.fade textarea{width:100%;height:190px;resize:none;background:#0b0d12;color:#e8ebf2;border:1px solid #2a3350;border-radius:12px;padding:10px 10px 36px;font-size:15px;line-height:1.6;font-family:inherit}
+.fade::after{content:&quot;&quot;;position:absolute;left:1px;right:1px;bottom:1px;height:40px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,#131824);pointer-events:none}
+.fade span.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#9aa3b5;z-index:2;pointer-events:none}
+.btn{width:100%;min-height:48px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn.pri{background:#ffe14a;color:#111;border:0}
+.btn.sec{background:transparent;color:#ffe14a;border:1.5px solid #ffe14a}
+.btn.ok{background:#22c55e;color:#06210f;border-color:#22c55e}
+.st{min-height:22px;font-size:15px;margin-top:6px;font-weight:700}
+.st.bad{color:#ff8a3d}
+.warn{border-color:#3a3320}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;刪掉對話，電腦還記得？&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;全部共 4 步：1 選情境，2 調整選項，3 看結果，4 複製清單照著做。第 4 步起要用電腦；手機做到一半，到電腦打開同一個頁面接著做。&lt;/p&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;步驟總覽&lt;/span&gt;&lt;/h2&gt;
+&lt;ol class=&quot;steps&quot;&gt;
+&lt;li&gt;選一個最像你的情境。這一步手機可以做。第 4 步起要用電腦。&lt;/li&gt;
+&lt;li&gt;用下方選單和滑桿微調。&lt;/li&gt;
+&lt;li&gt;看右邊結果區的判斷和殘留清單。&lt;/li&gt;
+&lt;li&gt;複製清單，到電腦的 Signal 電腦版照著做。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;1 選情境&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;grid&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+
+&lt;h2 style=&quot;margin-top:16px&quot;&gt;&lt;span&gt;2 微調&lt;/span&gt;&lt;/h2&gt;
+&lt;label class=&quot;lb&quot; for=&quot;app&quot;&gt;你用的軟體&lt;/label&gt;
+&lt;select id=&quot;app&quot;&gt;
+&lt;option value=&quot;signal&quot;&gt;Signal 電腦版&lt;/option&gt;
+&lt;option value=&quot;other&quot;&gt;其他聊天軟體&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class=&quot;lb&quot; for=&quot;goal&quot;&gt;你想做什麼&lt;/label&gt;
+&lt;select id=&quot;goal&quot;&gt;
+&lt;option value=&quot;clean&quot;&gt;想清乾淨&lt;/option&gt;
+&lt;option value=&quot;know&quot;&gt;只想知道風險&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class=&quot;lb&quot; for=&quot;care&quot;&gt;在意程度&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;care&quot; min=&quot;1&quot; max=&quot;3&quot; step=&quot;1&quot; value=&quot;2&quot;&gt;
+&lt;div class=&quot;ends&quot;&gt;&lt;span&gt;隨意&lt;/span&gt;&lt;span&gt;謹慎&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;val&quot; id=&quot;careVal&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot; id=&quot;res&quot;&gt;
+&lt;h2&gt;&lt;span&gt;3 結果&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;lvl&quot; id=&quot;lvl&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;barFill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;span class=&quot;tag&quot;&gt;本工具依原文整理的簡易判斷，不是原文數字&lt;/span&gt;
+&lt;p class=&quot;note&quot; id=&quot;title&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;h3&quot;&gt;可能留下什麼&lt;/div&gt;
+&lt;ul class=&quot;l&quot; id=&quot;remain&quot;&gt;&lt;/ul&gt;
+&lt;div class=&quot;h3&quot;&gt;建議怎麼做&lt;/div&gt;
+&lt;ul class=&quot;l&quot; id=&quot;acts&quot;&gt;&lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card warn&quot;&gt;
+&lt;h2&gt;&lt;span&gt;先講清楚&lt;/span&gt;&lt;/h2&gt;
+&lt;ul class=&quot;l&quot;&gt;
+&lt;li&gt;這不代表 Signal 不安全，也不代表加密被破解。&lt;/li&gt;
+&lt;li&gt;研究團隊還不確定這些紀錄會留多久。&lt;/li&gt;
+&lt;li&gt;報告只測了 Signal 電腦版。其他軟體會不會這樣，現在還不知道。&lt;/li&gt;
+&lt;li&gt;測試版本是 Signal Desktop 8.32.0，系統是 macOS 27.0.1，Apple silicon。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;4 複製清單&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;note&quot; style=&quot;margin-top:0&quot;&gt;先複製下面的處理清單，到電腦照著做。&lt;/p&gt;
+&lt;div class=&quot;fade&quot;&gt;&lt;textarea id=&quot;t1&quot; readonly&gt;&lt;/textarea&gt;&lt;span class=&quot;hint&quot;&gt;往下捲看全文&lt;/span&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn pri&quot; id=&quot;b1&quot;&gt;複製處理清單&lt;/button&gt;
+&lt;div class=&quot;st&quot; id=&quot;s1&quot;&gt;&lt;/div&gt;
+
+&lt;p class=&quot;note&quot;&gt;做完之後，再複製這份檢查清單對一遍。&lt;/p&gt;
+&lt;div class=&quot;fade&quot;&gt;&lt;textarea id=&quot;t2&quot; readonly&gt;&lt;/textarea&gt;&lt;span class=&quot;hint&quot;&gt;往下捲看全文&lt;/span&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn sec&quot; id=&quot;b2&quot;&gt;複製做完檢查清單&lt;/button&gt;
+&lt;div class=&quot;st&quot; id=&quot;s2&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;資料來源&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;note&quot; style=&quot;margin-top:0&quot;&gt;研究單位是 RESIDENT.NGO Threat Lab，報告發表日是 2026-10-23。團隊在 2026-10-05 用新帳號測試，同一天回報給 Signal。報告網址：&lt;/p&gt;
+&lt;p class=&quot;url&quot;&gt;resident.ngo/&lt;wbr&gt;lab/&lt;wbr&gt;writeups/&lt;wbr&gt;signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;報告也提到團隊檢查自己的資料庫備份，發現幾十個以為早就刪掉的敏感聯絡人。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var REMAIN=[&quot;對方的 Signal 個人資料名稱&quot;,&quot;你在本機設定的暱稱&quot;,&quot;固定的 Signal 帳號識別碼&quot;,&quot;跟帳號有關的加密紀錄&quot;,&quot;帶時間的資料，例如身分金鑰的時間和最後一次抓取個人資料的時間&quot;];
+var S=[
+{id:&quot;del1&quot;,label:&quot;電腦版刪了一個對話&quot;,lv:&quot;high&quot;,title:&quot;你在 Signal 電腦版刪掉單一對話。畫面上看不到了，但本機資料庫可能還記得對方是誰。&quot;,remain:REMAIN,note:&quot;原文測試中，訊息內容沒有留下來。&quot;},
+{id:&quot;group&quot;,label:&quot;對方跟我同群組&quot;,lv:&quot;high&quot;,title:&quot;對方跟你在同一個群組。原文測了同群組和不同群組各一位，刪除對話後兩人的資料都還在。&quot;,remain:REMAIN,note:&quot;同群組不是唯一會留下的情況。&quot;},
+{id:&quot;relink&quot;,label:&quot;重新連結過電腦版&quot;,lv:&quot;mid&quot;,title:&quot;你重新連結了電腦版。原文說已刪掉的聯絡人資料還會被同步回來。&quot;,remain:[&quot;已刪除的聯絡人資料可能再次出現在電腦版&quot;,&quot;先前清掉的名稱和識別資訊可能一起回來&quot;],note:&quot;清乾淨之後再連結，等於又把資料帶回來。&quot;},
+{id:&quot;restore&quot;,label:&quot;從備份還原過&quot;,lv:&quot;mid&quot;,title:&quot;你從備份還原過資料。原文說這可能讓聯絡人資料再回來。&quot;,remain:[&quot;備份裡的聯絡人資料可能被還原&quot;,&quot;已刪除的對象可能重新出現&quot;],note:&quot;備份裡有什麼，還原後就可能有什麼。&quot;},
+{id:&quot;wipe&quot;,label:&quot;已刪整個應用資料&quot;,lv:&quot;low&quot;,title:&quot;你已用設定→一般→刪除應用程式資料清過。這是原文目前建議的做法。&quot;,remain:[&quot;本機資料庫已整包清掉，殘留風險比單刪對話低&quot;,&quot;但之後重新連結或從備份還原，聯絡人可能又回來&quot;],note:&quot;清完後要小心，別又把資料帶回來。&quot;},
+{id:&quot;phone&quot;,label:&quot;只在手機刪對話&quot;,lv:&quot;unk&quot;,title:&quot;你只在手機刪了對話。原文只測了 Signal 電腦版，這個情境原文沒有寫。&quot;,remain:[&quot;原文沒有給結論&quot;,&quot;不能說有，也不能說沒有&quot;],note:&quot;想確認的話，要看電腦版本機有沒有這些資料。&quot;},
+{id:&quot;other&quot;,label:&quot;我用別的軟體&quot;,lv:&quot;unk&quot;,title:&quot;你用的不是 Signal 電腦版。你常用的軟體會不會這樣，現在還不知道。&quot;,remain:[&quot;原文沒有測別的軟體&quot;,&quot;不能直接套用這份報告的結果&quot;],note:&quot;想清乾淨，得先知道資料存在哪。&quot;}
+];
+var LV={high:{t:&quot;很可能還在&quot;,w:&quot;90%&quot;,c:&quot;#ffe14a&quot;},mid:{t:&quot;可能被同步或還原回來&quot;,w:&quot;62%&quot;,c:&quot;#ff8a3d&quot;},low:{t:&quot;本機殘留較少&quot;,w:&quot;25%&quot;,c:&quot;#22c55e&quot;},unk:{t:&quot;還不知道&quot;,w:&quot;50%&quot;,c:&quot;#38bdf8&quot;}};
+var CARE=[&quot;普通&quot;,&quot;在意&quot;,&quot;很在意&quot;];
+var cur=&quot;del1&quot;;
+var chips=document.getElementById(&quot;chips&quot;),app=document.getElementById(&quot;app&quot;),goal=document.getElementById(&quot;goal&quot;),care=document.getElementById(&quot;care&quot;);
+var btns={};
+S.forEach(function(s){var b=document.createElement(&quot;button&quot;);b.type=&quot;button&quot;;b.className=&quot;chip&quot;;b.textContent=s.label;b.addEventListener(&quot;click&quot;,function(){cur=s.id;app.value=(s.id===&quot;other&quot;)?&quot;other&quot;:&quot;signal&quot;;change()});chips.appendChild(b);btns[s.id]=b});
+function find(id){for(var i=0;i&lt;S.length;i++)if(S[i].id===id)return S[i]}
+function fill(ul,arr){ul.textContent=&quot;&quot;;arr.forEach(function(x){var li=document.createElement(&quot;li&quot;);li.textContent=x;ul.appendChild(li)})}
+function actions(s,g,c){
+var a=[];
+if(s.id===&quot;other&quot;||s.id===&quot;phone&quot;){
+a.push(&quot;先別假設已經清乾淨。按下刪除可能只是看不到。&quot;);
+a.push(&quot;找出你的軟體把資料存在哪，再決定怎麼清。&quot;);
+a.push(&quot;原始頁面沒有寫這個軟體怎麼清，請點頁面最下方的資料來源自己看。&quot;);
+return g===&quot;know&quot;?a.slice(0,2):a}
+if(s.id===&quot;wipe&quot;){
+a.push(&quot;確認電腦版已經清完，不要馬上重新連結。&quot;);
+a.push(&quot;不要從備份還原，聯絡人資料可能再回來。&quot;);
+if(c&gt;=2)a.push(&quot;要再用電腦版時，先想清楚會同步回什麼。&quot;);
+return g===&quot;know&quot;?a.slice(0,1):a}
+a.push(&quot;只刪單一對話靠不住。&quot;);
+a.push(&quot;在電腦版打開設定→一般→刪除應用程式資料。&quot;);
+a.push(&quot;或是完全關掉 Signal，再刪除整個資料夾。資料夾位置原始頁面沒有寫，請點頁面最下方的資料來源自己看。&quot;);
+a.push(&quot;清完後不要重新連結電腦版，也別從備份還原。&quot;);
+if(c&gt;=2)a.push(&quot;刪除應用程式資料會清掉整個電腦版的資料，按之前先想好。&quot;);
+if(c&gt;=3)a.push(&quot;身分金鑰時間和最後抓取個人資料的時間，可能被用來推出大概的時間線。&quot;);
+return g===&quot;know&quot;?a.slice(0,2):a}
+function render(){
+var s=find(cur),g=goal.value,c=+care.value,L=LV[s.lv];
+document.getElementById(&quot;careVal&quot;).textContent=&quot;目前：第 &quot;+c+&quot; 段，&quot;+CARE[c-1];
+var lv=document.getElementById(&quot;lvl&quot;);lv.textContent=L.t;lv.style.color=L.c;
+var bf=document.getElementById(&quot;barFill&quot;);bf.style.width=L.w;bf.style.background=L.c;
+document.getElementById(&quot;title&quot;).textContent=s.title+&quot; &quot;+s.note;
+fill(document.getElementById(&quot;remain&quot;),s.remain);
+var acts=actions(s,g,c);
+fill(document.getElementById(&quot;acts&quot;),acts);
+var gl=g===&quot;clean&quot;?&quot;想清乾淨&quot;:&quot;只想知道風險&quot;;
+var t1=&quot;Signal 電腦版刪除對話後的處理清單\n情境：&quot;+s.label+&quot;\n判斷：&quot;+L.t+&quot;\n目標：&quot;+gl+&quot;，在意程度：&quot;+CARE[c-1]+&quot;\n\n可能留下：\n&quot;+s.remain.map(function(x){return &quot;- &quot;+x}).join(&quot;\n&quot;)+&quot;\n\n建議步驟：\n&quot;+acts.map(function(x,i){return (i+1)+&quot;. &quot;+x}).join(&quot;\n&quot;)+&quot;\n\n提醒：這不代表加密被破解，團隊也還不確定資料會留多久。報告只測了 Signal 電腦版。\n來源：RESIDENT.NGO Threat Lab，resident.ngo/lab/writeups/signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/&quot;;
+var chk=[&quot;已看過上面的處理清單&quot;,&quot;已照清單在電腦上做完&quot;,&quot;清完後沒有重新連結電腦版&quot;,&quot;沒有從備份還原&quot;];
+if(s.id===&quot;other&quot;||s.id===&quot;phone&quot;)chk=[&quot;已找出這個軟體把資料存在哪&quot;,&quot;已確認它有沒有提供清除資料的功能&quot;,&quot;沒有假設刪除就等於清乾淨&quot;];
+if(c&gt;=2)chk.push(&quot;再看一次聯絡人清單，確認已刪的對象沒有回來&quot;);
+if(c&gt;=3)chk.push(&quot;清完的電腦如果要交給別人，再確認一次資料夾&quot;);
+var t2=&quot;做完檢查清單（&quot;+s.label+&quot;）\n&quot;+chk.map(function(x){return &quot;□ &quot;+x}).join(&quot;\n&quot;);
+document.getElementById(&quot;t1&quot;).value=t1;
+document.getElementById(&quot;t2&quot;).value=t2;
+Object.keys(btns).forEach(function(k){btns[k].setAttribute(&quot;aria-pressed&quot;,k===cur?&quot;true&quot;:&quot;false&quot;)});
+}
+var B1=document.getElementById(&quot;b1&quot;),B2=document.getElementById(&quot;b2&quot;),S1=document.getElementById(&quot;s1&quot;),S2=document.getElementById(&quot;s2&quot;);
+var L1=&quot;複製處理清單&quot;,L2=&quot;複製做完檢查清單&quot;;
+function resetCopy(){B1.textContent=L1;B2.textContent=L2;B1.classList.remove(&quot;ok&quot;);B2.classList.remove(&quot;ok&quot;);S1.textContent=&quot;&quot;;S2.textContent=&quot;&quot;;S1.className=&quot;st&quot;;S2.className=&quot;st&quot;}
+function selectAll(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}}
+function doCopy(ta,btn,st){
+resetCopy();
+function ok(){btn.textContent=&quot;已複製&quot;;btn.classList.add(&quot;ok&quot;);st.textContent=&quot;已複製&quot;;st.className=&quot;st&quot;;st.style.color=&quot;#22c55e&quot;}
+function bad(){selectAll(ta);st.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;st.className=&quot;st bad&quot;;st.style.color=&quot;&quot;}
+function fb(){var r=false;try{selectAll(ta);r=document.execCommand(&quot;copy&quot;)}catch(e){r=false}if(r)ok();else bad()}
+try{if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,fb)}else{fb()}}catch(e){fb()}
+}
+B1.addEventListener(&quot;click&quot;,function(){doCopy(document.getElementById(&quot;t1&quot;),B1,S1)});
+B2.addEventListener(&quot;click&quot;,function(){doCopy(document.getElementById(&quot;t2&quot;),B2,S2)});
+function change(){resetCopy();render()}
+app.addEventListener(&quot;change&quot;,function(){if(app.value===&quot;other&quot;)cur=&quot;other&quot;;else if(cur===&quot;other&quot;)cur=&quot;del1&quot;;change()});
+goal.addEventListener(&quot;change&quot;,change);
+care.addEventListener(&quot;input&quot;,change);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://resident.ngo/lab/writeups/signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/20</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
