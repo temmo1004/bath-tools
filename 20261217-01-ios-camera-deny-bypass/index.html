@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>相機漏洞版本查詢｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="相機漏洞版本查詢｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;相機漏洞版本查詢&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;overflow-wrap:break-word}
+main{max-width:640px;margin:0 auto;padding:24px 14px 40px}
+h1{font-size:30px;line-height:1.3;color:#ffe14a;letter-spacing:.5px}
+h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+.lead{margin-top:10px;color:#c5cddc}
+.card{background:#131824;border:1px solid #252d40;border-radius:16px;padding:16px;margin-top:14px;scroll-margin-top:10px}
+.n{white-space:nowrap}
+.sub{font-size:15px;color:#aab3c5}
+button{font:inherit;font-size:15px;color:#e8ecf4;background:#1b2233;border:1px solid #333d55;border-radius:12px;min-height:48px;padding:8px 12px;cursor:pointer;line-height:1.4;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.hero{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.deny{flex:1 1 130px;font-size:22px;font-weight:700;color:#ff8a80;border:2px solid #ff6b60;background:#261519;min-height:96px}
+.checks{flex:2 1 190px;list-style:none;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.checks li{display:flex;gap:8px;align-items:center;font-size:15px}
+.box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid #48536f;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#07130b}
+li.done .box{background:#22c55e;border-color:#22c55e}
+li.done .box::after{content:&quot;✓&quot;}
+.hint{margin-top:10px;font-size:15px;color:#ffe14a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2b2813;color:#ffe14a}
+label{display:block;font-size:15px;color:#aab3c5;margin:12px 0 4px}
+select,input{width:100%;min-height:48px;font:inherit;font-size:16px;color:#e8ecf4;background-color:#0e121c;border:1px solid #333d55;border-radius:12px;padding:0 12px}
+.how{background:#0e121c;border-radius:12px;padding:12px;font-size:15px;margin-bottom:10px}
+.how b{color:#38bdf8}
+.wide{width:100%}
+.result{border-width:2px}
+.verdict{font-size:30px;font-weight:800;line-height:1.3;margin-bottom:8px}
+.bar{height:12px;background:#252d40;border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.ok{border-color:#22c55e}.ok .verdict{color:#22c55e}.ok .bar i{width:100%;background:#22c55e}
+.bad{border-color:#ff6b60}.bad .verdict{color:#ff8a80}.bad .bar i{width:30%;background:#ff6b60}
+.unk{border-color:#ffb020}.unk .verdict{color:#ffb020}.unk .bar i{width:55%;background:#ffb020}
+.wait .verdict{color:#aab3c5}
+textarea{width:100%;display:block;resize:none;overflow:hidden;font:inherit;font-size:15px;line-height:1.6;color:#c5cddc;background:#0e121c;border:1px solid #2a3348;border-radius:12px;padding:12px;margin:12px 0 10px}
+.primary{width:100%;background:#ffe14a;border-color:#ffe14a;color:#14120a;font-weight:700}
+.outline{width:100%;background:transparent;border-color:#38bdf8;color:#38bdf8}
+button.copied{background:#22c55e;border-color:#22c55e;color:#06140b;font-weight:700}
+button.failed{background:#ffb020;border-color:#ffb020;color:#1a1000;font-weight:700}
+.done3{width:100%;margin-top:10px}
+.done3[aria-pressed=&quot;true&quot;]{border-color:#22c55e;color:#22c55e}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #252d40;vertical-align:top}
+th{color:#aab3c5;font-weight:600;font-size:13px}
+.facts{list-style:none}
+.facts li{padding:8px 0 8px 16px;position:relative;font-size:15px}
+.facts li::before{content:&quot;&quot;;position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:#38bdf8}
+.cta{border-color:#ffe14a;text-align:center}
+.cta strong{display:block;font-size:19px;color:#ffe14a}
+a{color:#38bdf8;display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;相機漏洞版本查詢&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;按了「不允許」之後，版本也要跟上。照三步做：查系統版本、在這頁選版本、依結果處理。用手機就能完成。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot; aria-label=&quot;進度清單&quot;&gt;
+  &lt;div class=&quot;hero&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;deny&quot; id=&quot;deny&quot;&gt;不允許&lt;/button&gt;
+    &lt;ul class=&quot;checks&quot;&gt;
+      &lt;li id=&quot;c1&quot;&gt;&lt;span class=&quot;box&quot;&gt;&lt;/span&gt;&lt;span&gt;第 1 步：查系統版本&lt;/span&gt;&lt;/li&gt;
+      &lt;li id=&quot;c2&quot;&gt;&lt;span class=&quot;box&quot;&gt;&lt;/span&gt;&lt;span&gt;第 2 步：選版本看結果&lt;/span&gt;&lt;/li&gt;
+      &lt;li id=&quot;c3&quot;&gt;&lt;span class=&quot;box&quot;&gt;&lt;/span&gt;&lt;span&gt;第 3 步：依結果處理&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;hint&quot; id=&quot;denyHint&quot; aria-live=&quot;polite&quot;&gt;點一下左邊的按鈕，看看接下來要做什麼。&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot; id=&quot;step1&quot;&gt;
+  &lt;h2&gt;第 1 步：查系統版本&lt;/h2&gt;
+  &lt;p class=&quot;sub&quot; style=&quot;margin-bottom:10px&quot;&gt;系統版本是裝置目前安裝的系統編號。&lt;/p&gt;
+  &lt;div class=&quot;how&quot;&gt;
+    &lt;p&gt;&lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt;、&lt;span class=&quot;n&quot;&gt;iPad&lt;/span&gt;：打開&lt;b&gt;設定&lt;/b&gt;，按&lt;b&gt;一般&lt;/b&gt;，再按&lt;b&gt;關於本機&lt;/b&gt;。&lt;/p&gt;
+    &lt;p&gt;&lt;span class=&quot;n&quot;&gt;Vision Pro&lt;/span&gt;：同樣從&lt;b&gt;設定&lt;/b&gt;裡的&lt;b&gt;一般&lt;/b&gt;查看。&lt;/p&gt;
+    &lt;p&gt;&lt;span class=&quot;n&quot;&gt;Mac&lt;/span&gt;：按左上角&lt;b&gt;蘋果選單&lt;/b&gt;，再按&lt;b&gt;關於這台 &lt;span class=&quot;n&quot;&gt;Mac&lt;/span&gt;&lt;/b&gt;。&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wide&quot; id=&quot;seen&quot;&gt;我看到版本號了&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot; id=&quot;step2&quot;&gt;
+  &lt;h2&gt;第 2 步：選版本看結果&lt;/h2&gt;
+  &lt;p class=&quot;sub&quot; style=&quot;margin-bottom:8px&quot;&gt;點最接近你的情況，或在下面自己選。&lt;/p&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;quick&quot;&gt;&lt;/div&gt;
+
+  &lt;label for=&quot;device&quot;&gt;我的裝置&lt;/label&gt;
+  &lt;select id=&quot;device&quot;&gt;
+    &lt;option value=&quot;iPhone&quot;&gt;iPhone&lt;/option&gt;
+    &lt;option value=&quot;iPad&quot;&gt;iPad&lt;/option&gt;
+    &lt;option value=&quot;Mac&quot;&gt;Mac&lt;/option&gt;
+    &lt;option value=&quot;Vision Pro&quot;&gt;Vision Pro&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;label for=&quot;major&quot;&gt;版本號最前面的數字&lt;/label&gt;
+  &lt;select id=&quot;major&quot;&gt;&lt;/select&gt;
+  &lt;label for=&quot;cmp&quot;&gt;跟修補版比較&lt;/label&gt;
+  &lt;select id=&quot;cmp&quot;&gt;&lt;/select&gt;
+  &lt;label for=&quot;ver&quot;&gt;不會比大小？直接輸入版本號&lt;/label&gt;
+  &lt;input id=&quot;ver&quot; type=&quot;text&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot; placeholder=&quot;輸入你看到的數字和點&quot; maxlength=&quot;14&quot;&gt;
+  &lt;p class=&quot;sub&quot; id=&quot;verMsg&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card result wait&quot; id=&quot;result&quot;&gt;
+  &lt;div aria-live=&quot;polite&quot;&gt;
+    &lt;p class=&quot;sub&quot; id=&quot;who&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;verdict&quot; id=&quot;verdict&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;p id=&quot;detail&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;h2 style=&quot;margin-top:18px&quot;&gt;第 3 步：依結果處理&lt;/h2&gt;
+  &lt;p id=&quot;action&quot;&gt;&lt;/p&gt;
+  &lt;textarea id=&quot;out&quot; readonly aria-label=&quot;查詢結果清單&quot;&gt;&lt;/textarea&gt;
+  &lt;button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;copy1&quot;&gt;複製查詢結果清單&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;done3&quot; id=&quot;finish&quot; aria-pressed=&quot;false&quot;&gt;我照結果處理好了&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;各系統的修補版本&lt;/h2&gt;
+  &lt;p class=&quot;sub&quot;&gt;蘋果在 &lt;span class=&quot;n&quot;&gt;2026-10-26&lt;/span&gt; 修好這個漏洞。到下列版本或更新就是修好了。&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;系統&lt;/th&gt;&lt;th&gt;修補版本&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;iOS&lt;/span&gt;／&lt;span class=&quot;n&quot;&gt;iPadOS&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;27.2&lt;/span&gt;、&lt;span class=&quot;n&quot;&gt;26.7.2&lt;/span&gt;、&lt;span class=&quot;n&quot;&gt;18.7.11&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;macOS&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;27.2&lt;/span&gt;、&lt;span class=&quot;n&quot;&gt;26.7.2&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;visionOS&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;n&quot;&gt;27.2&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;按了「不允許」，為什麼還不夠&lt;/h2&gt;
+  &lt;ul class=&quot;facts&quot;&gt;
+    &lt;li&gt;研究者 &lt;span class=&quot;n&quot;&gt;ordinal0&lt;/span&gt; 在 &lt;span class=&quot;n&quot;&gt;2026-12-15&lt;/span&gt; 發表漏洞 &lt;span class=&quot;n&quot;&gt;CVE-2026-86990&lt;/span&gt;。漏洞就是系統把關時留下的破口。&lt;/li&gt;
+    &lt;li&gt;示範 App 在受限制的沙盒裡執行，沒有特殊權限。&lt;/li&gt;
+    &lt;li&gt;它被拒絕後，打開蘋果內建的測距儀 &lt;span class=&quot;n&quot;&gt;Measure&lt;/span&gt;。相機系統服務改用測距儀的許可送出畫面。&lt;/li&gt;
+    &lt;li&gt;示範 App 讀到的自身權限，一直是「已拒絕」的狀態。&lt;/li&gt;
+    &lt;li&gt;回到示範 App 後，綠色相機指示燈熄了，畫面卻還在進來。錄影中的控制中心也沒有相機指示。&lt;/li&gt;
+    &lt;li&gt;所以相機有沒有在拍，不能只靠綠燈判斷。&lt;/li&gt;
+    &lt;li&gt;實測裝置是 &lt;span class=&quot;n&quot;&gt;iPad&lt;/span&gt;，系統是 &lt;span class=&quot;n&quot;&gt;iPadOS 27.0 beta 5&lt;/span&gt;，不是 &lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt;。修補清單裡有 &lt;span class=&quot;n&quot;&gt;iOS&lt;/span&gt;。&lt;/li&gt;
+    &lt;li&gt;原文沒有寫到真實世界的攻擊案例，只有研究者的示範 App。&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card cta&quot;&gt;
+  &lt;strong&gt;底下留言「巴斯」就傳給你&lt;/strong&gt;
+  &lt;p class=&quot;sub&quot;&gt;朋友也想查修好沒？請他到影片底下留言。&lt;/p&gt;
+  &lt;textarea id=&quot;share&quot; readonly aria-label=&quot;給朋友的提醒&quot;&gt;按完「不允許」，記得版本也要跟上。
+相機漏洞 CVE-2026-86990 的修補版本：
+iOS／iPadOS：27.2、26.7.2、18.7.11
+macOS：27.2、26.7.2
+visionOS：27.2
+想要查詢工具，到影片底下留言「巴斯」就傳給你。&lt;/textarea&gt;
+  &lt;button type=&quot;button&quot; class=&quot;outline&quot; id=&quot;copy2&quot;&gt;複製給朋友的提醒&lt;/button&gt;
+  &lt;a href=&quot;#step2&quot;&gt;回到版本查詢&lt;/a&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+function $(id){return document.getElementById(id);}
+var device=$(&quot;device&quot;),major=$(&quot;major&quot;),cmp=$(&quot;cmp&quot;),ver=$(&quot;ver&quot;),out=$(&quot;out&quot;),share=$(&quot;share&quot;);
+var FIX={
+  &quot;iPhone&quot;:{os:&quot;iOS&quot;,v:{&quot;27&quot;:&quot;27.2&quot;,&quot;26&quot;:&quot;26.7.2&quot;,&quot;18&quot;:&quot;18.7.11&quot;}},
+  &quot;iPad&quot;:{os:&quot;iPadOS&quot;,v:{&quot;27&quot;:&quot;27.2&quot;,&quot;26&quot;:&quot;26.7.2&quot;,&quot;18&quot;:&quot;18.7.11&quot;}},
+  &quot;Mac&quot;:{os:&quot;macOS&quot;,v:{&quot;27&quot;:&quot;27.2&quot;,&quot;26&quot;:&quot;26.7.2&quot;}},
+  &quot;Vision Pro&quot;:{os:&quot;visionOS&quot;,v:{&quot;27&quot;:&quot;27.2&quot;}}
+};
+var QUICK=[
+  [&quot;iPhone 比 27.2 舊&quot;,&quot;iPhone&quot;,&quot;27&quot;,&quot;old&quot;],
+  [&quot;iPhone 27.2 以上&quot;,&quot;iPhone&quot;,&quot;27&quot;,&quot;new&quot;],
+  [&quot;iPhone 比 26.7.2 舊&quot;,&quot;iPhone&quot;,&quot;26&quot;,&quot;old&quot;],
+  [&quot;舊機 18.7.11 以上&quot;,&quot;iPhone&quot;,&quot;18&quot;,&quot;new&quot;],
+  [&quot;示範用的 iPad&quot;,&quot;iPad&quot;,&quot;27&quot;,&quot;old&quot;],
+  [&quot;Mac 比 27.2 舊&quot;,&quot;Mac&quot;,&quot;27&quot;,&quot;old&quot;]
+];
+var seen=false,finished=false,token=0,quickBtns=[];
+
+function setOptions(sel,list,value){
+  sel.textContent=&quot;&quot;;
+  list.forEach(function(item){
+    var o=document.createElement(&quot;option&quot;);
+    o.value=item[0];o.textContent=item[1];sel.appendChild(o);
+  });
+  sel.value=value;
+  if(sel.selectedIndex&lt;0)sel.selectedIndex=0;
+}
+function fillMajor(value){
+  var list=Object.keys(FIX[device.value].v).sort(function(a,b){return b-a;}).map(function(k){return [k,k+&quot; 開頭&quot;];});
+  list.push([&quot;other&quot;,&quot;其他開頭&quot;]);
+  setOptions(major,list,value);
+}
+function fillCmp(value){
+  var f=FIX[device.value].v[major.value],list=[[&quot;&quot;,&quot;請選擇&quot;]];
+  if(f){list.push([&quot;old&quot;,&quot;比 &quot;+f+&quot; 舊&quot;],[&quot;new&quot;,f+&quot; 或更新&quot;]);}
+  else{list.push([&quot;higher&quot;,&quot;比 27 開頭更大&quot;],[&quot;none&quot;,&quot;清單沒列的開頭&quot;]);}
+  setOptions(cmp,list,value);
+}
+function atLeast(a,b){
+  for(var i=0;i&lt;3;i++){
+    var x=a[i]||0,y=b[i]||0;
+    if(x!==y)return x&gt;y;
+  }
+  return true;
+}
+function applyInput(){
+  var raw=ver.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/[．。，,]/g,&quot;.&quot;).trim().replace(/\.$/,&quot;&quot;);
+  var msg=$(&quot;verMsg&quot;);
+  msg.textContent=&quot;&quot;;
+  if(!/^\d{1,3}(\.\d{1,3}){0,2}$/.test(raw)){
+    if(raw)msg.textContent=&quot;看不懂這個格式。請只輸入數字和點。&quot;;
+    fillCmp(&quot;&quot;);return;
+  }
+  var parts=raw.split(&quot;.&quot;).map(Number),key=String(parts[0]),f=FIX[device.value].v[key];
+  if(f){
+    fillMajor(key);
+    fillCmp(atLeast(parts,f.split(&quot;.&quot;).map(Number))?&quot;new&quot;:&quot;old&quot;);
+  }else{
+    fillMajor(&quot;other&quot;);
+    fillCmp(parts[0]&gt;27?&quot;higher&quot;:&quot;none&quot;);
+  }
+  msg.textContent=&quot;已依你輸入的版本自動判斷。&quot;;
+}
+
+function resetCopy(){
+  token++;
+  [[&quot;copy1&quot;,&quot;複製查詢結果清單&quot;],[&quot;copy2&quot;,&quot;複製給朋友的提醒&quot;]].forEach(function(p){
+    var b=$(p[0]);b.classList.remove(&quot;copied&quot;,&quot;failed&quot;);b.textContent=p[1];
+  });
+}
+function fit(t){t.style.height=&quot;auto&quot;;t.style.height=(t.scrollHeight+4)+&quot;px&quot;;}
+function ticks(){
+  var chosen=cmp.value!==&quot;&quot;;
+  $(&quot;c1&quot;).className=(seen||chosen)?&quot;done&quot;:&quot;&quot;;
+  $(&quot;c2&quot;).className=chosen?&quot;done&quot;:&quot;&quot;;
+  $(&quot;c3&quot;).className=(chosen&amp;&amp;finished)?&quot;done&quot;:&quot;&quot;;
+  $(&quot;finish&quot;).setAttribute(&quot;aria-pressed&quot;,String(finished));
+  $(&quot;finish&quot;).textContent=finished?&quot;✓ 第 3 步完成&quot;:&quot;我照結果處理好了&quot;;
+  $(&quot;finish&quot;).disabled=!chosen;
+}
+function render(){
+  var d=device.value,info=FIX[d],f=info.v[major.value],c=cmp.value;
+  var update=d===&quot;Mac&quot;?&quot;打開蘋果選單，按系統設定，再按一般、軟體更新。&quot;:&quot;打開設定，按一般，再按軟體更新。&quot;;
+  var state,verdict,detail,action,pick;
+  if(c===&quot;old&quot;){
+    state=&quot;bad&quot;;verdict=&quot;還沒修好&quot;;pick=&quot;比 &quot;+f+&quot; 舊&quot;;
+    detail=&quot;你的版本比修補版 &quot;+f+&quot; 舊。&quot;;
+    action=update+&quot;更新到 &quot;+f+&quot; 或更新版本，再回來查一次。&quot;;
+  }else if(c===&quot;new&quot;){
+    state=&quot;ok&quot;;verdict=&quot;修好了&quot;;pick=f+&quot; 或更新&quot;;
+    detail=&quot;你的版本已到修補版 &quot;+f+&quot; 或更新。這個結果只針對這個漏洞。&quot;;
+    action=&quot;不用為這個漏洞多做什麼。之後有系統更新也記得裝。&quot;;
+  }else if(c===&quot;higher&quot;){
+    state=&quot;ok&quot;;verdict=&quot;修好了&quot;;pick=&quot;比 27 開頭更大&quot;;
+    detail=&quot;你的版本高於 27.2，已超過修補版。這個結果只針對這個漏洞。&quot;;
+    action=&quot;不用為這個漏洞多做什麼。之後有系統更新也記得裝。&quot;;
+  }else if(c===&quot;none&quot;){
+    state=&quot;unk&quot;;verdict=&quot;清單沒寫到&quot;;pick=&quot;清單沒列的開頭&quot;;
+    detail=&quot;修補清單沒有列出你這個版本，這頁無法判定修好沒。&quot;;
+    action=update+&quot;有更新就安裝，再回來查一次。&quot;;
+  }else{
+    state=&quot;wait&quot;;verdict=&quot;還沒選版本&quot;;pick=&quot;尚未選擇&quot;;
+    detail=&quot;到上面第 2 步選版本，結果會顯示在這裡。&quot;;
+    action=&quot;看到結果後再做這一步。&quot;;
+  }
+  $(&quot;result&quot;).className=&quot;card result &quot;+state;
+  $(&quot;who&quot;).textContent=d+&quot;，系統是 &quot;+info.os;
+  $(&quot;verdict&quot;).textContent=verdict;
+  $(&quot;detail&quot;).textContent=detail;
+  $(&quot;action&quot;).textContent=action;
+  out.value=&quot;相機漏洞版本查詢\n漏洞：CVE-2026-86990\n裝置：&quot;+d+&quot;\n系統：&quot;+info.os+&quot;\n版本：&quot;+pick+&quot;\n結果：&quot;+verdict+&quot;\n下一步：&quot;+action;
+  quickBtns.forEach(function(b,i){
+    var q=QUICK[i];
+    b.setAttribute(&quot;aria-pressed&quot;,String(q[1]===d&amp;&amp;q[2]===major.value&amp;&amp;q[3]===c));
+  });
+  fit(out);ticks();
+}
+function changed(){finished=false;resetCopy();render();}
+
+QUICK.forEach(function(q){
+  var b=document.createElement(&quot;button&quot;);
+  b.type=&quot;button&quot;;b.textContent=q[0];
+  b.addEventListener(&quot;click&quot;,function(){
+    device.value=q[1];fillMajor(q[2]);fillCmp(q[3]);
+    ver.value=&quot;&quot;;$(&quot;verMsg&quot;).textContent=&quot;&quot;;changed();
+  });
+  $(&quot;quick&quot;).appendChild(b);quickBtns.push(b);
+});
+device.addEventListener(&quot;change&quot;,function(){
+  fillMajor(major.value);
+  if(ver.value)applyInput();else fillCmp(&quot;&quot;);
+  changed();
+});
+major.addEventListener(&quot;change&quot;,function(){ver.value=&quot;&quot;;$(&quot;verMsg&quot;).textContent=&quot;&quot;;fillCmp(&quot;&quot;);changed();});
+cmp.addEventListener(&quot;change&quot;,function(){ver.value=&quot;&quot;;$(&quot;verMsg&quot;).textContent=&quot;&quot;;changed();});
+ver.addEventListener(&quot;input&quot;,function(){applyInput();changed();});
+$(&quot;seen&quot;).addEventListener(&quot;click&quot;,function(){
+  seen=true;resetCopy();ticks();
+  $(&quot;step2&quot;).scrollIntoView({behavior:&quot;smooth&quot;});
+});
+$(&quot;deny&quot;).addEventListener(&quot;click&quot;,function(){
+  resetCopy();
+  $(&quot;denyHint&quot;).textContent=&quot;按了「不允許」還不夠，接著從第 1 步查版本。&quot;;
+  $(&quot;step1&quot;).scrollIntoView({behavior:&quot;smooth&quot;});
+});
+$(&quot;finish&quot;).addEventListener(&quot;click&quot;,function(){finished=!finished;resetCopy();ticks();});
+
+function copyFrom(btn,box){
+  resetCopy();
+  var mine=token;
+  function ok(){
+    if(mine!==token)return;
+    btn.classList.add(&quot;copied&quot;);btn.textContent=&quot;已複製&quot;;
+  }
+  function select(){
+    box.focus({preventScroll:true});box.select();box.setSelectionRange(0,box.value.length);
+  }
+  function fallback(){
+    if(mine!==token)return;
+    var done=false;
+    select();
+    try{done=document.execCommand(&quot;copy&quot;);}catch(e){}
+    if(done){ok();return;}
+    btn.classList.add(&quot;failed&quot;);btn.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;
+    select();
+  }
+  try{
+    if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+      navigator.clipboard.writeText(box.value).then(ok,fallback);
+    }else fallback();
+  }catch(e){fallback();}
+}
+$(&quot;copy1&quot;).addEventListener(&quot;click&quot;,function(){copyFrom(this,out);});
+$(&quot;copy2&quot;).addEventListener(&quot;click&quot;,function(){copyFrom(this,share);});
+window.addEventListener(&quot;resize&quot;,function(){fit(out);fit(share);});
+
+fillMajor(&quot;27&quot;);fillCmp(&quot;&quot;);render();fit(share);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
