@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>更新檢查清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="更新檢查清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;更新檢查清單&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;overflow-x:hidden}
+main{max-width:600px;margin:0 auto;padding:22px 14px 32px;overflow-wrap:anywhere}
+h1{font-size:30px;line-height:1.3;color:#ffe14a;margin-bottom:8px}
+h2{font-size:18px;line-height:1.4;margin-bottom:10px}
+.sub{color:#b8c0d0;font-size:15px}
+.card{background:#131824;border:1px solid #252c3d;border-radius:16px;padding:16px;margin-top:14px}
+.num{color:#ffe14a;margin-right:6px}
+.hint{font-size:15px;color:#a9b2c4;margin-bottom:10px}
+.nw{white-space:nowrap}
+button,select,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid #333c52;background:#1a2030;padding:8px 10px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+
+.scale{position:relative;height:196px;margin-top:8px}
+.pole{position:absolute;left:50%;top:34px;width:6px;margin-left:-3px;height:148px;background:#3a445c;border-radius:3px}
+.foot{position:absolute;left:50%;bottom:6px;width:110px;margin-left:-55px;height:10px;background:#3a445c;border-radius:6px}
+.beam{position:absolute;left:22%;width:56%;top:34px;height:6px;margin-top:-3px;background:#ffe14a;border-radius:3px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.knob{position:absolute;left:50%;top:34px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffe14a}
+.pan{position:absolute;width:44%;top:34px;text-align:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.pan.l{left:0}.pan.r{right:0}
+.string{width:2px;height:40px;background:#56617c;margin:0 auto}
+.dish{border:2px solid #38bdf8;border-top-width:6px;border-radius:8px 8px 40px 40px;background:#10202c;padding:8px 4px 14px;font-size:15px;font-weight:700;line-height:1.35}
+.pan.l .dish{border-color:#ffe14a;background:#2a2611}
+.dish b{display:block;font-size:24px}
+.pan.l b{color:#ffe14a}.pan.r b{color:#38bdf8}
+.note{display:inline-block;margin-bottom:-2px;background:#f4f1e4;color:#1b1e26;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px;transform:rotate(-4deg)}
+.verdict{text-align:center;font-weight:700;font-size:16px;margin-top:4px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2611;color:#ffe14a}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid #333c52;background:#0b0d12;padding:8px 12px;font-size:16px}
+
+.item{border:1px solid #2b3348;border-radius:12px;padding:12px;margin-top:10px;background:#0f1420}
+.item h3{font-size:16px;margin-bottom:6px}
+.item label{display:block;font-size:14px;color:#a9b2c4;margin-bottom:2px}
+.item select{width:100%;min-height:46px;font-size:16px}
+.days{margin-top:10px}
+.days input{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#8e98ad}
+
+.bar{height:10px;background:#232a3b;border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .3s}
+.ptext{font-size:15px;color:#b8c0d0}
+.grp{font-size:15px;font-weight:700;margin:14px 0 2px}
+.row{display:flex;gap:10px;align-items:center;border:1px solid #2b3348;border-left:5px solid #38bdf8;border-radius:12px;padding:10px;margin-top:8px}
+.row.now{border-left-color:#ffe14a}
+.row.done{border-left-color:#22c55e}
+.row.done .info{opacity:.65}
+.row.done strong{text-decoration:line-through}
+.info{flex:1;min-width:0}
+.info strong{display:block;font-size:16px}
+.info small{display:block;font-size:14px;color:#b8c0d0}
+.row button{flex:none;width:76px}
+.row.done button{border-color:#22c55e;color:#22c55e}
+.empty{font-size:15px;color:#a9b2c4;margin-top:10px}
+
+textarea{width:100%;display:block;resize:none;overflow:hidden;background:#0b0d12;border:1px solid #333c52;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;margin-top:14px}
+.copy{width:100%;margin-top:10px;font-size:16px;min-height:50px}
+.primary{background:#ffe14a;border-color:#ffe14a;color:#14130a}
+.ghost{background:transparent;border-color:#4a5572}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#06150b}
+.copy.bad{background:#2a1710;border-color:#fb923c;color:#fb923c}
+
+ul{padding-left:20px;font-size:15px;color:#c9d0de}
+li{margin-bottom:8px}
+.say{border:2px dashed #ffe14a;text-align:center}
+.say b{color:#ffe14a;font-size:20px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;更新檢查清單&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;三步排好更新順序：第 1 步點選要更新的東西，第 2 步填公告怎麼寫，第 3 步照順序更新、打勾、複製清單。手機就能做完。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot; aria-label=&quot;更新天平&quot;&gt;
+  &lt;div class=&quot;scale&quot; id=&quot;scale&quot;&gt;
+    &lt;div class=&quot;pole&quot;&gt;&lt;/div&gt;&lt;div class=&quot;foot&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;beam&quot; id=&quot;beam&quot;&gt;&lt;/div&gt;&lt;div class=&quot;knob&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pan l&quot; id=&quot;panL&quot;&gt;&lt;div class=&quot;string&quot;&gt;&lt;/div&gt;&lt;span class=&quot;note&quot;&gt;更新公告&lt;/span&gt;&lt;div class=&quot;dish&quot;&gt;立刻更新&lt;b id=&quot;cntL&quot;&gt;0&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;pan r&quot; id=&quot;panR&quot;&gt;&lt;div class=&quot;string&quot;&gt;&lt;/div&gt;&lt;div class=&quot;dish&quot; style=&quot;margin-top:19px&quot;&gt;可排後面&lt;b id=&quot;cntR&quot;&gt;0&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;verdict&quot; id=&quot;verdict&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;1&lt;/span&gt;點選你要更新的東西&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;再點一次就移除。清單裡沒有的，自己打字加入。&lt;/p&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;add&quot;&gt;
+    &lt;input id=&quot;custom&quot; type=&quot;text&quot; maxlength=&quot;14&quot; placeholder=&quot;例如：平板系統&quot; aria-label=&quot;自己新增項目&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;addBtn&quot;&gt;加入&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;每一項的公告怎麼寫&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;看不出輕重就維持預設值。天級是政府指引的分級，公告寫明屬於哪一級才選。&lt;/p&gt;
+  &lt;div id=&quot;settings&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;照這個順序更新&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;由上往下做，裝好一項就按打勾。重新整理頁面，紀錄會清掉。&lt;/p&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;p class=&quot;ptext&quot; id=&quot;ptext&quot;&gt;&lt;/p&gt;
+  &lt;div id=&quot;results&quot;&gt;&lt;/div&gt;
+  &lt;textarea id=&quot;listBox&quot; readonly aria-label=&quot;清單全文&quot;&gt;&lt;/textarea&gt;
+  &lt;button type=&quot;button&quot; class=&quot;copy primary&quot; id=&quot;copyList&quot;&gt;複製清單&lt;/button&gt;
+  &lt;textarea id=&quot;msgBox&quot; readonly aria-label=&quot;提醒訊息全文&quot;&gt;&lt;/textarea&gt;
+  &lt;button type=&quot;button&quot; class=&quot;copy ghost&quot; id=&quot;copyMsg&quot;&gt;複製提醒訊息給家人&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;為什麼別拖&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;數發部長林宜敬說，微軟 12 月 8 日公布 &lt;span class=&quot;nw&quot;&gt;ASP.NET&lt;/span&gt; 重大漏洞並推出修補。48 小時內，台灣至少 60 個政府網站遭駭客用 &lt;span class=&quot;nw&quot;&gt;ARTEX&lt;/span&gt; 等 AI 工具攻擊。&lt;/li&gt;
+    &lt;li&gt;林宜敬指出，漏洞一公布駭客也看得到，會用 AI 找還沒更新的網站。&lt;/li&gt;
+    &lt;li&gt;資安院截至 12 月 6 日做了 64 次實測，找出 2,174 個漏洞，其中 290 個嚴重、1,884 個高風險，並已著手修補。&lt;/li&gt;
+    &lt;li&gt;資安署新指引依風險分級：最急 3 天內處置，其他依序是 14 天、60 天，或下次系統更新時處理。&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;使用前先知道&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;上面的案例是政府網站。手機會不會很快被盯上，還不確定。&lt;/li&gt;
+    &lt;li&gt;分級指引是政府的做法，這裡借來幫你排順序。本工具從公告日起算天數，實際起算方式以指引原文為準。&lt;/li&gt;
+    &lt;li&gt;看不懂就盡快裝，寫明低風險才延後，這是巴斯的建議。&lt;/li&gt;
+    &lt;li&gt;各裝置要按哪裡更新，來源沒有寫。&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card say&quot;&gt;
+  &lt;p&gt;朋友也需要這張清單？&lt;/p&gt;
+  &lt;p&gt;請他到影片底下留言 &lt;b&gt;巴斯&lt;/b&gt;&lt;/p&gt;
+  &lt;p class=&quot;sub&quot;&gt;免費工具直接傳給他&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+var PRESETS=[&quot;手機系統&quot;,&quot;電腦系統&quot;,&quot;瀏覽器&quot;,&quot;手機 App&quot;,&quot;路由器&quot;,&quot;自己的網站&quot;];
+var LEVELS=[[&quot;unknown&quot;,&quot;沒寫／看不懂&quot;],[&quot;d3&quot;,&quot;最急：3 天級&quot;],[&quot;d14&quot;,&quot;14 天級&quot;],[&quot;d60&quot;,&quot;60 天級&quot;],[&quot;low&quot;,&quot;寫明低風險&quot;]];
+var LIMIT={d3:3,d14:14,d60:60};
+var items=[],uid=0;
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function find(name){for(var i=0;i&lt;items.length;i++)if(items[i].name===name)return i;return -1}
+function add(name){items.push({id:++uid,name:name,level:&quot;unknown&quot;,days:0,done:false})}
+
+function judge(it){
+  if(it.level===&quot;unknown&quot;)return{now:true,rank:2,left:0,why:&quot;公告沒寫清楚，盡快裝&quot;};
+  if(it.level===&quot;low&quot;)return{now:false,rank:4,left:999,why:&quot;寫明低風險，下次系統更新時處理&quot;};
+  var lim=LIMIT[it.level],left=lim-it.days;
+  if(left&lt;=0)return{now:true,rank:0,left:left,why:lim+&quot; 天級，&quot;+(left&lt;0?&quot;已超過期限 &quot;+(-left)+&quot; 天&quot;:&quot;今天到期&quot;)};
+  if(it.level===&quot;d3&quot;)return{now:true,rank:1,left:left,why:&quot;3 天級，剩 &quot;+left+&quot; 天&quot;};
+  return{now:false,rank:3,left:left,why:lim+&quot; 天級，剩 &quot;+left+&quot; 天&quot;};
+}
+function sorted(){
+  return items.map(function(it){return{it:it,j:judge(it)}}).sort(function(a,b){
+    return a.j.rank-b.j.rank||a.j.left-b.j.left||a.it.id-b.it.id;
+  });
+}
+
+function drawChips(){
+  var box=$(&quot;chips&quot;);box.textContent=&quot;&quot;;
+  var names=PRESETS.slice();
+  items.forEach(function(it){if(names.indexOf(it.name)&lt;0)names.push(it.name)});
+  names.forEach(function(n){
+    var on=find(n)&gt;=0;
+    var b=el(&quot;button&quot;,&quot;chip&quot;,(on?&quot;✓ &quot;:&quot;＋ &quot;)+n);
+    b.type=&quot;button&quot;;b.setAttribute(&quot;aria-pressed&quot;,on?&quot;true&quot;:&quot;false&quot;);
+    b.addEventListener(&quot;click&quot;,function(){
+      var i=find(n);
+      if(i&gt;=0)items.splice(i,1);else add(n);
+      rebuild();
+    });
+    box.appendChild(b);
+  });
+}
+
+function drawSettings(){
+  var box=$(&quot;settings&quot;);box.textContent=&quot;&quot;;
+  if(!items.length){box.appendChild(el(&quot;p&quot;,&quot;empty&quot;,&quot;還沒有項目，先在第 1 步點選。&quot;));return}
+  items.forEach(function(it){
+    var card=el(&quot;div&quot;,&quot;item&quot;);
+    card.appendChild(el(&quot;h3&quot;,&quot;&quot;,it.name));
+    var sel=el(&quot;select&quot;);sel.id=&quot;sel&quot;+it.id;
+    var lab=el(&quot;label&quot;,&quot;&quot;,&quot;公告怎麼寫&quot;);lab.htmlFor=sel.id;
+    LEVELS.forEach(function(l){var o=el(&quot;option&quot;,&quot;&quot;,l[1]);o.value=l[0];sel.appendChild(o)});
+    sel.value=it.level;
+    var wrap=el(&quot;div&quot;,&quot;days&quot;);
+    var rng=el(&quot;input&quot;);rng.type=&quot;range&quot;;rng.min=0;rng.max=60;rng.step=1;rng.value=it.days;rng.id=&quot;rng&quot;+it.id;
+    var dl=el(&quot;label&quot;);dl.htmlFor=rng.id;
+    function label(){dl.textContent=&quot;公告出了多久：&quot;+(it.days===0?&quot;今天剛出&quot;:it.days+&quot; 天&quot;)}
+    function toggle(){wrap.style.display=LIMIT[it.level]?&quot;&quot;:&quot;none&quot;}
+    var ends=el(&quot;div&quot;,&quot;ends&quot;);ends.appendChild(el(&quot;span&quot;,&quot;&quot;,&quot;剛出&quot;));ends.appendChild(el(&quot;span&quot;,&quot;&quot;,&quot;60 天&quot;));
+    wrap.appendChild(dl);wrap.appendChild(rng);wrap.appendChild(ends);
+    sel.addEventListener(&quot;change&quot;,function(){it.level=sel.value;it.done=false;toggle();update()});
+    rng.addEventListener(&quot;input&quot;,function(){it.days=Number(rng.value);label();update()});
+    label();toggle();
+    card.appendChild(lab);card.appendChild(sel);card.appendChild(wrap);
+    box.appendChild(card);
+  });
+}
+
+function drawResults(list){
+  var box=$(&quot;results&quot;);box.textContent=&quot;&quot;;
+  if(!list.length){box.appendChild(el(&quot;p&quot;,&quot;empty&quot;,&quot;清單是空的。&quot;));return}
+  var n=0,last=&quot;&quot;;
+  var open=list.filter(function(x){return!x.it.done}),done=list.filter(function(x){return x.it.done});
+  open.concat(done).forEach(function(x){
+    var g=x.it.done?&quot;已完成&quot;:x.j.now?&quot;立刻更新&quot;:&quot;可排後面&quot;;
+    if(g!==last){box.appendChild(el(&quot;p&quot;,&quot;grp&quot;,g));last=g}
+    var row=el(&quot;div&quot;,&quot;row&quot;+(x.it.done?&quot; done&quot;:x.j.now?&quot; now&quot;:&quot;&quot;));
+    var info=el(&quot;div&quot;,&quot;info&quot;);
+    info.appendChild(el(&quot;strong&quot;,&quot;&quot;,(x.it.done?&quot;&quot;:(++n)+&quot;. &quot;)+x.it.name));
+    info.appendChild(el(&quot;small&quot;,&quot;&quot;,x.j.why));
+    var b=el(&quot;button&quot;,&quot;&quot;,x.it.done?&quot;取消&quot;:&quot;打勾&quot;);b.type=&quot;button&quot;;
+    b.setAttribute(&quot;aria-label&quot;,(x.it.done?&quot;取消完成：&quot;:&quot;標記完成：&quot;)+x.it.name);
+    b.addEventListener(&quot;click&quot;,function(){x.it.done=!x.it.done;update()});
+    row.appendChild(info);row.appendChild(b);box.appendChild(row);
+  });
+}
+
+function listText(list){
+  var out=[&quot;更新檢查清單&quot;],n=0;
+  [[&quot;立刻更新&quot;,function(x){return!x.it.done&amp;&amp;x.j.now}],[&quot;可排後面&quot;,function(x){return!x.it.done&amp;&amp;!x.j.now}],[&quot;已完成&quot;,function(x){return x.it.done}]].forEach(function(g){
+    var part=list.filter(g[1]);
+    if(!part.length)return;
+    out.push(&quot;&quot;,&quot;【&quot;+g[0]+&quot;】&quot;);
+    part.forEach(function(x){
+      out.push(x.it.done?&quot;✓ &quot;+x.it.name:&quot;□ &quot;+(++n)+&quot;. &quot;+x.it.name+&quot;｜&quot;+x.j.why);
+    });
+  });
+  if(!list.length)out.push(&quot;&quot;,&quot;目前沒有項目&quot;);
+  return out.join(&quot;\n&quot;);
+}
+function msgText(list){
+  var now=list.filter(function(x){return!x.it.done&amp;&amp;x.j.now}).map(function(x){return x.it.name});
+  return &quot;提醒一下：安全更新盡快裝，公告寫明低風險才延後。\n&quot;+(now.length?&quot;我要先更新：&quot;+now.join(&quot;、&quot;):&quot;我的清單目前沒有要立刻更新的項目。&quot;);
+}
+
+function tilt(l,r){
+  var deg=l&gt;0?-10:r&gt;0?10:0;
+  var half=$(&quot;scale&quot;).clientWidth*0.28;
+  var dy=Math.sin(deg*Math.PI/180)*half;
+  $(&quot;beam&quot;).style.transform=&quot;rotate(&quot;+deg+&quot;deg)&quot;;
+  $(&quot;panL&quot;).style.transform=&quot;translateY(&quot;+(-dy)+&quot;px)&quot;;
+  $(&quot;panR&quot;).style.transform=&quot;translateY(&quot;+dy+&quot;px)&quot;;
+}
+function fit(t){t.style.height=&quot;auto&quot;;t.style.height=(t.scrollHeight+2)+&quot;px&quot;}
+
+function resetCopy(){
+  [[&quot;copyList&quot;,&quot;複製清單&quot;],[&quot;copyMsg&quot;,&quot;複製提醒訊息給家人&quot;]].forEach(function(p){
+    var b=$(p[0]);b.textContent=p[1];b.classList.remove(&quot;ok&quot;,&quot;bad&quot;);
+  });
+}
+var counts=[0,0];
+function update(){
+  var list=sorted();
+  var l=0,r=0,d=0;
+  list.forEach(function(x){if(x.it.done)d++;else if(x.j.now)l++;else r++});
+  counts=[l,r];
+  $(&quot;cntL&quot;).textContent=l;$(&quot;cntR&quot;).textContent=r;
+  tilt(l,r);
+  var first=list.filter(function(x){return!x.it.done})[0];
+  $(&quot;verdict&quot;).textContent=!list.length?&quot;先點選要更新的東西&quot;:!first?&quot;全部更新完成&quot;:l?&quot;先更新：&quot;+first.it.name:&quot;沒有急件，下一個是&quot;+first.it.name;
+  $(&quot;fill&quot;).style.width=(list.length?d/list.length*100:0)+&quot;%&quot;;
+  $(&quot;ptext&quot;).textContent=&quot;完成 &quot;+d+&quot; 項，共 &quot;+list.length+&quot; 項&quot;;
+  drawResults(list);
+  $(&quot;listBox&quot;).value=listText(list);$(&quot;msgBox&quot;).value=msgText(list);
+  fit($(&quot;listBox&quot;));fit($(&quot;msgBox&quot;));
+  resetCopy();
+}
+function rebuild(){drawChips();drawSettings();update()}
+
+var ticket=0;
+function copy(btn,box){
+  resetCopy();
+  var mine=++ticket,text=box.value;
+  function ok(){if(mine!==ticket||box.value!==text)return;btn.textContent=&quot;已複製&quot;;btn.classList.add(&quot;ok&quot;)}
+  function fallback(){
+    if(mine!==ticket||box.value!==text)return;
+    box.focus();box.select();box.setSelectionRange(0,text.length);
+    var done=false;
+    try{done=document.execCommand(&quot;copy&quot;)}catch(e){}
+    if(done){ok();return}
+    btn.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;btn.classList.add(&quot;bad&quot;);
+  }
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,fallback);
+  }else fallback();
+}
+$(&quot;copyList&quot;).addEventListener(&quot;click&quot;,function(){copy(this,$(&quot;listBox&quot;))});
+$(&quot;copyMsg&quot;).addEventListener(&quot;click&quot;,function(){copy(this,$(&quot;msgBox&quot;))});
+
+function addCustom(){
+  var v=$(&quot;custom&quot;).value.trim();
+  if(!v)return;
+  if(find(v)&lt;0)add(v);
+  $(&quot;custom&quot;).value=&quot;&quot;;
+  rebuild();
+}
+$(&quot;addBtn&quot;).addEventListener(&quot;click&quot;,addCustom);
+$(&quot;custom&quot;).addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;Enter&quot;&amp;&amp;!e.isComposing)addCustom()});
+window.addEventListener(&quot;resize&quot;,function(){tilt(counts[0],counts[1]);fit($(&quot;listBox&quot;));fit($(&quot;msgBox&quot;))});
+
+add(&quot;手機系統&quot;);add(&quot;電腦系統&quot;);
+rebuild();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://www.ithome.com.tw/news/181476" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
