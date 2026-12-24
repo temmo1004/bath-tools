@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>被擋備案清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="被擋備案清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;被擋備案清單&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 14px 48px}
+h1{font-size:32px;line-height:1.25;color:#ffe14a;letter-spacing:.02em}
+.lead{margin-top:10px;color:#c3cad8}
+section{background:#131824;border:1px solid #252d40;border-radius:16px;padding:16px;margin-top:16px}
+h2{font-size:18px;margin-bottom:12px}
+h2 b{color:#38bdf8;margin-right:8px}
+.nw{white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid #303a52;background:#0f1420;color:#e8ebf2;padding:8px 10px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.chips button[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2712;color:#ffe14a;font-weight:700}
+label{display:block;font-size:15px;color:#aeb7c9;margin-top:10px}
+label:first-of-type{margin-top:0}
+select{display:block;width:100%;min-height:48px;margin-top:4px;border-radius:12px;border:1px solid #303a52;background-color:#0f1420;color:#e8ebf2;font:inherit;padding-left:12px}
+.plate{display:flex;gap:14px;align-items:center;background:#0f1420;border:1px solid #303a52;border-radius:14px;padding:14px}
+.num{flex:0 0 92px;height:92px;border-radius:14px;background:#ffe14a;color:#0b0d12;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;line-height:1}
+.num.ok{background:#22c55e}
+.num.flip{animation:flip .5s ease}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.num.flip{animation:none}}
+.plate strong{display:block;font-size:17px}
+.plate p{font-size:15px;color:#aeb7c9}
+.meter{margin:14px 0}
+.track{height:10px;border-radius:9px;background:#252d40;overflow:hidden}
+.fill{height:100%;width:0;background:#22c55e;transition:width .25s}
+.meter p{font-size:15px;margin-top:6px}
+.item{border:1px solid #303a52;border-radius:14px;padding:12px;margin-top:10px;background:#0f1420}
+.item.done{border-color:#22c55e}
+.item h3{font-size:17px;margin-bottom:8px}
+.k{font-size:13px;color:#38bdf8;font-weight:700;margin-top:8px}
+.item p{font-size:15px}
+.item button{width:100%;margin-top:10px}
+.item button[aria-pressed=&quot;true&quot;]{border-color:#22c55e;color:#22c55e;font-weight:700}
+.box{position:relative;margin:10px 0 4px}
+textarea{display:block;width:100%;height:210px;resize:none;background:#0b0d12;color:#dce1ec;border:1px solid #303a52;border-radius:12px;padding:12px 12px 36px;font:16px/1.6 inherit;font-family:inherit}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:38px;border-radius:0 0 12px 12px;background:linear-gradient(rgba(11,13,18,0),#0b0d12 75%);display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:#aeb7c9;pointer-events:none;padding-bottom:3px}
+.copy{width:100%;margin-top:8px;font-weight:700}
+.primary{background:#ffe14a;border-color:#ffe14a;color:#0b0d12}
+.secondary{background:transparent;border-color:#38bdf8;color:#38bdf8}
+.copy.good{background:#22c55e;border-color:#22c55e;color:#04140a}
+.copy.bad{background:#2b1610;border-color:#fb7038;color:#ff9a6b}
+.extra{margin-top:20px;border-top:1px solid #252d40;padding-top:14px}
+.note{font-size:15px;color:#aeb7c9;margin-top:8px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+summary::before{content:&quot;＋&quot;;color:#ffe14a;margin-right:8px}
+details[open] summary::before{content:&quot;－&quot;}
+ul{padding-left:20px}
+li{margin-top:8px;font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid #38bdf8;color:#38bdf8;border-radius:20px;padding:0 8px;margin-right:6px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;被擋備案清單&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;照著做：點工作情境，選你的狀況，勾備案清單，再複製清單貼到筆記。手機就能做完。&lt;/p&gt;
+
+&lt;section&gt;
+&lt;h2&gt;&lt;b&gt;1&lt;/b&gt;&lt;span&gt;點工作情境&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+&lt;h2&gt;&lt;b&gt;2&lt;/b&gt;&lt;span&gt;選你的狀況&lt;/span&gt;&lt;/h2&gt;
+&lt;label for=&quot;who&quot;&gt;你的身分&lt;/label&gt;
+&lt;select id=&quot;who&quot;&gt;
+&lt;option value=&quot;org&quot;&gt;研究機構或公司&lt;/option&gt;
+&lt;option value=&quot;solo&quot;&gt;個人使用&lt;/option&gt;
+&lt;option value=&quot;unsure&quot;&gt;不確定&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;state&quot;&gt;現在遇到什麼&lt;/label&gt;
+&lt;select id=&quot;state&quot;&gt;
+&lt;option value=&quot;none&quot;&gt;還沒被擋&lt;/option&gt;
+&lt;option value=&quot;swap&quot;&gt;被換成舊版&lt;/option&gt;
+&lt;option value=&quot;refuse&quot;&gt;直接被拒絕&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;due&quot;&gt;工作多急&lt;/label&gt;
+&lt;select id=&quot;due&quot;&gt;
+&lt;option value=&quot;today&quot;&gt;今天就要交&lt;/option&gt;
+&lt;option value=&quot;week&quot;&gt;這週要交&lt;/option&gt;
+&lt;option value=&quot;later&quot;&gt;不趕&lt;/option&gt;
+&lt;/select&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+&lt;h2&gt;&lt;b&gt;3&lt;/b&gt;&lt;span&gt;勾備案清單&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;plate&quot;&gt;
+&lt;div class=&quot;num&quot; id=&quot;num&quot; aria-label=&quot;版本號牌&quot;&gt;5&lt;/div&gt;
+&lt;div&gt;&lt;strong id=&quot;plateTitle&quot;&gt;&lt;/strong&gt;&lt;p id=&quot;plateText&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;meter&quot;&gt;
+&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p id=&quot;meterText&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&quot;items&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+&lt;h2&gt;&lt;b&gt;4&lt;/b&gt;&lt;span&gt;複製清單貼到筆記&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;note&quot;&gt;按黃色按鈕。打開手機的筆記 App，新增一則，再貼上。&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;textarea id=&quot;listText&quot; readonly aria-label=&quot;備案清單全文&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy primary&quot; id=&quot;copyList&quot;&gt;&lt;/button&gt;
+
+&lt;div class=&quot;extra&quot;&gt;
+&lt;strong&gt;加做：請 AI 幫你整理成表格&lt;/strong&gt;
+&lt;p class=&quot;note&quot;&gt;打開 &lt;span class=&quot;nw&quot;&gt;ChatGPT&lt;/span&gt; 或 &lt;span class=&quot;nw&quot;&gt;Gemini&lt;/span&gt; 的網頁聊天視窗，把下面整段貼上再送出。內容有機密時，先刪掉再貼。&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;textarea id=&quot;aiText&quot; readonly aria-label=&quot;給 AI 的指令全文&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy secondary&quot; id=&quot;copyAi&quot;&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+&lt;details&gt;
+&lt;summary&gt;這份清單的根據&lt;/summary&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;官方說明&lt;/span&gt;&lt;span class=&quot;nw&quot;&gt;Opus 5.5&lt;/span&gt; 遇到病毒學、毒理學、分子設計等雙重用途請求，會改用 &lt;span class=&quot;nw&quot;&gt;Opus 5&lt;/span&gt; 回答。雙重用途是指能做研究，也可能被拿去害人。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;官方文件&lt;/span&gt;日常健康和教育問題不受影響。組織的生命科學工作被擋下，可以申請 &lt;span class=&quot;nw&quot;&gt;Life Sciences&lt;/span&gt; &lt;span class=&quot;nw&quot;&gt;Verification Program&lt;/span&gt;，這是生命科學用途的審核方案。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;個人說法&lt;/span&gt;一位自稱生醫博士後研究員的人說，分析健康捐血者的血球資料被擋。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;個人說法&lt;/span&gt;發文者說團隊透過 &lt;span class=&quot;nw&quot;&gt;Claude for Science&lt;/span&gt; 用折扣價取得 100 美元的 &lt;span class=&quot;nw&quot;&gt;Pro&lt;/span&gt; 方案。幾天前開始被擋，&lt;span class=&quot;nw&quot;&gt;Fable 5.2&lt;/span&gt; 目前還能用。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;使用者回報&lt;/span&gt;有人在 &lt;span class=&quot;nw&quot;&gt;GitHub&lt;/span&gt; 說，同一個運算研究任務，&lt;span class=&quot;nw&quot;&gt;Opus 5.5&lt;/span&gt; 拒絕，&lt;span class=&quot;nw&quot;&gt;Sonnet 5.5&lt;/span&gt; 接受。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag&quot;&gt;推測&lt;/span&gt;我猜系統看的是題材，不是你付多少錢。正經工作沾到生物，也可能被誤判。&lt;/li&gt;
+&lt;li&gt;申請審核的實際步驟，這份清單的來源沒有寫。請點頁面最下方的「資料來源」往下查。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+var $=function(id){return document.getElementById(id)};
+var CHECK=[&#x27;核對分析結果&#x27;,&#x27;拿已知答案的舊資料重跑一次，請熟悉題目的人覆核。&#x27;];
+var SCENES=[
+{id:&#x27;blood&#x27;,name:&#x27;血球資料分析&#x27;,tag:&#x27;有人回報被擋&#x27;,works:[[&#x27;分析血球資料&#x27;,&#x27;用團隊驗證過的分析流程先跑，保留原始資料。&#x27;],[&#x27;修改分析程式&#x27;,&#x27;每次改版都存檔，重要段落自己看得懂、改得動。&#x27;],CHECK]},
+{id:&#x27;code&#x27;,name:&#x27;生資程式除錯&#x27;,tag:&#x27;有人回報被擋&#x27;,works:[[&#x27;修好分析程式&#x27;,&#x27;保留錯誤訊息，查套件官方文件，或請同事一起看。&#x27;],[&#x27;維持每天的流程&#x27;,&#x27;留一版確定能跑的程式，不靠 AI 也能執行。&#x27;],CHECK]},
+{id:&#x27;virus&#x27;,name:&#x27;病毒學研究&#x27;,tag:&#x27;官方點名類型&#x27;,works:[[&#x27;整理研究文獻&#x27;,&#x27;自己查學術資料庫，重點結論回到原文核對。&#x27;],[&#x27;撰寫研究計畫&#x27;,&#x27;先用單位既有範本，專業段落請指導者覆核。&#x27;],[&#x27;確認實驗安全&#x27;,&#x27;問單位的生物安全窗口，不拿 AI 回答當依據。&#x27;]]},
+{id:&#x27;tox&#x27;,name:&#x27;毒理學工作&#x27;,tag:&#x27;官方點名類型&#x27;,works:[[&#x27;判讀毒性資料&#x27;,&#x27;以正式資料庫和原始文獻為準，請專人覆核。&#x27;],[&#x27;撰寫安全評估&#x27;,&#x27;沿用單位審過的格式，缺的欄位先標記待確認。&#x27;],CHECK]},
+{id:&#x27;mol&#x27;,name:&#x27;分子設計&#x27;,tag:&#x27;官方點名類型&#x27;,works:[[&#x27;推進設計工作&#x27;,&#x27;改用團隊原本的專業軟體和內部審查流程。&#x27;],[&#x27;記錄設計決定&#x27;,&#x27;把理由和版本寫進實驗紀錄，換誰接手都看得懂。&#x27;],CHECK]},
+{id:&#x27;micro&#x27;,name:&#x27;微生物實驗室&#x27;,tag:&#x27;有人回報被擋&#x27;,works:[[&#x27;整理實驗紀錄&#x27;,&#x27;先用自己的表格記下原始數據和日期。&#x27;],[&#x27;查實驗方法&#x27;,&#x27;以實驗室核准的操作手冊為準，問資深成員。&#x27;],CHECK]},
+{id:&#x27;health&#x27;,name:&#x27;健康或課業問題&#x27;,tag:&#x27;官方寫不受影響&#x27;,safe:true,works:[[&#x27;弄懂健康知識&#x27;,&#x27;對照衛教資料，身體不舒服直接找醫師。&#x27;],[&#x27;完成生物作業&#x27;,&#x27;回課本和講義核對，不懂的問老師。&#x27;],[&#x27;保存問答紀錄&#x27;,&#x27;萬一被擋，留下原本的問題和畫面訊息。&#x27;]]},
+{id:&#x27;other&#x27;,name:&#x27;其他生物工作&#x27;,tag:&#x27;可能被誤判&#x27;,works:[[&#x27;完成手上的交付&#x27;,&#x27;把工作拆成清單，先做不靠 AI 也能做的部分。&#x27;],[&#x27;保住工作進度&#x27;,&#x27;對話裡的重要內容另外存一份。&#x27;],CHECK]}
+];
+var scene=SCENES[0],done={},seq=0;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+function review(){
+ var who=$(&#x27;who&#x27;).value;
+ if(scene.safe)return &#x27;多半用不到。官方文件寫日常健康和教育問題不受影響。&#x27;;
+ if(who===&#x27;org&#x27;)return &#x27;可以申請。組織的生命科學工作被擋下，能申請 Life Sciences Verification Program。是否通過不保證。&#x27;;
+ if(who===&#x27;solo&#x27;)return &#x27;不確定。文件寫的是組織的生命科學工作，來源沒寫個人能否申請。&#x27;;
+ return &#x27;先問單位。如果是組織的生命科學工作，被擋下可申請 Life Sciences Verification Program。&#x27;;
+}
+function firstStep(){
+ var s=$(&#x27;state&#x27;).value,d=$(&#x27;due&#x27;).value,a,b;
+ a=s===&#x27;none&#x27;?&#x27;先把備案準備好。&#x27;:s===&#x27;swap&#x27;?&#x27;記下換版提示，舊版的回答要覆核。&#x27;:&#x27;存下原問題和拒絕訊息，方便回報或申請。&#x27;;
+ b=d===&#x27;today&#x27;?&#x27;今天要交：先告知收件人可能延後。&#x27;:d===&#x27;week&#x27;?&#x27;這週要交：今天先試跑備用做法。&#x27;:&#x27;不趕：有空時演練一次備用做法。&#x27;;
+ return a+b;
+}
+function key(i){return scene.id+i}
+
+function plate(){
+ var s=$(&#x27;state&#x27;).value,n=&#x27;5&#x27;,t,p;
+ if(scene.safe&amp;&amp;s===&#x27;none&#x27;){n=&#x27;5.5&#x27;;t=&#x27;官方寫不受影響&#x27;;p=&#x27;日常健康和教育問題，照常由 Opus 5.5 回答。&#x27;}
+ else if(s===&#x27;refuse&#x27;){t=&#x27;你遇到的是拒絕&#x27;;p=&#x27;官方說明寫的是改用 Opus 5。也有人回報 Opus 5.5 直接拒絕。&#x27;}
+ else if(s===&#x27;swap&#x27;){t=&#x27;舊的 5 版接手&#x27;;p=&#x27;被判定為生物類的請求，由 Opus 5 代替 Opus 5.5 回答。&#x27;}
+ else{t=&#x27;碰到開關可能換 5&#x27;;p=&#x27;付費也可能遇到。Opus 5.5 會改用 Opus 5 回答。&#x27;}
+ var num=$(&#x27;num&#x27;);
+ if(num.textContent!==n){num.textContent=n;num.classList.remove(&#x27;flip&#x27;);void num.offsetWidth;num.classList.add(&#x27;flip&#x27;)}
+ num.classList.toggle(&#x27;ok&#x27;,n===&#x27;5.5&#x27;);
+ $(&#x27;plateTitle&#x27;).textContent=t;$(&#x27;plateText&#x27;).textContent=p;
+}
+
+function meter(){
+ var c=0,n=scene.works.length;
+ scene.works.forEach(function(w,i){if(done[key(i)])c++});
+ $(&#x27;fill&#x27;).style.width=(c/n*100)+&#x27;%&#x27;;
+ $(&#x27;meterText&#x27;).textContent=&#x27;備案進度：&#x27;+(c===0?&#x27;還沒勾，備好一項勾一項&#x27;:c&lt;n?&#x27;準備中，還有格子沒勾&#x27;:&#x27;全部備好了&#x27;);
+}
+
+function texts(){
+ var sel=function(id){var s=$(id);return s.options[s.selectedIndex].text};
+ var out=&#x27;【被擋備案清單】\n情境：&#x27;+scene.name+&#x27;\n身分：&#x27;+sel(&#x27;who&#x27;)+&#x27;\n狀況：&#x27;+sel(&#x27;state&#x27;)+&#x27;\n急迫：&#x27;+sel(&#x27;due&#x27;)+&#x27;\n\n先做：&#x27;+firstStep()+&#x27;\n&#x27;;
+ scene.works.forEach(function(w,i){
+  out+=&#x27;\n&#x27;+(done[key(i)]?&#x27;[已備好] &#x27;:&#x27;[未備好] &#x27;)+&#x27;重要工作：&#x27;+w[0]+&#x27;\n備用做法：&#x27;+w[1]+&#x27;\n能否申請審核：&#x27;+review()+&#x27;\n&#x27;;
+ });
+ $(&#x27;listText&#x27;).value=out;
+ $(&#x27;aiText&#x27;).value=&#x27;請把下面的備案清單整理成一張表格，用台灣繁體中文，直接顯示在聊天視窗。欄位是：重要工作、備用做法、能否申請審核、下一步。不要編造申請網址或步驟，不確定的寫「待查」。不要教我繞過安全機制。\n\n&#x27;+out;
+}
+
+function resetCopy(){
+ seq++;
+ [[&#x27;copyList&#x27;,&#x27;複製備案清單&#x27;],[&#x27;copyAi&#x27;,&#x27;複製給 AI 的指令&#x27;]].forEach(function(x){
+  var b=$(x[0]);b.textContent=x[1];b.classList.remove(&#x27;good&#x27;,&#x27;bad&#x27;);
+ });
+}
+
+function render(){
+ resetCopy();plate();
+ var box=$(&#x27;items&#x27;);box.textContent=&#x27;&#x27;;
+ scene.works.forEach(function(w,i){
+  var card=el(&#x27;div&#x27;,&#x27;item&#x27;+(done[key(i)]?&#x27; done&#x27;:&#x27;&#x27;));
+  card.appendChild(el(&#x27;span&#x27;,&#x27;tag&#x27;,scene.tag));
+  card.appendChild(el(&#x27;div&#x27;,&#x27;k&#x27;,&#x27;重要工作&#x27;));
+  card.appendChild(el(&#x27;h3&#x27;,&#x27;&#x27;,w[0]));
+  card.appendChild(el(&#x27;div&#x27;,&#x27;k&#x27;,&#x27;備用做法&#x27;));
+  card.appendChild(el(&#x27;p&#x27;,&#x27;&#x27;,w[1]));
+  card.appendChild(el(&#x27;div&#x27;,&#x27;k&#x27;,&#x27;能否申請審核&#x27;));
+  card.appendChild(el(&#x27;p&#x27;,&#x27;&#x27;,review()));
+  var b=el(&#x27;button&#x27;,&#x27;&#x27;,done[key(i)]?&#x27;✓ 已備好&#x27;:&#x27;這格備好了&#x27;);
+  b.type=&#x27;button&#x27;;b.setAttribute(&#x27;aria-pressed&#x27;,done[key(i)]?&#x27;true&#x27;:&#x27;false&#x27;);
+  b.addEventListener(&#x27;click&#x27;,function(){
+   done[key(i)]=!done[key(i)];
+   card.classList.toggle(&#x27;done&#x27;,done[key(i)]);
+   b.textContent=done[key(i)]?&#x27;✓ 已備好&#x27;:&#x27;這格備好了&#x27;;
+   b.setAttribute(&#x27;aria-pressed&#x27;,done[key(i)]?&#x27;true&#x27;:&#x27;false&#x27;);
+   resetCopy();meter();texts();
+  });
+  card.appendChild(b);box.appendChild(card);
+ });
+ meter();texts();
+}
+
+function select(ta){ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length)}
+function copy(btnId,taId){
+ resetCopy();
+ var mine=seq,b=$(btnId),ta=$(taId);
+ function ok(){if(mine!==seq)return;b.textContent=&#x27;已複製&#x27;;b.classList.add(&#x27;good&#x27;)}
+ function fallback(){
+  if(mine!==seq)return;
+  select(ta);
+  var r=false;
+  try{r=document.execCommand(&#x27;copy&#x27;)}catch(e){}
+  if(r)ok();else{b.textContent=&#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;b.classList.add(&#x27;bad&#x27;);select(ta)}
+ }
+ if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+  try{navigator.clipboard.writeText(ta.value).then(ok,fallback)}catch(e){fallback()}
+ }else fallback();
+}
+
+SCENES.forEach(function(s){
+ var b=el(&#x27;button&#x27;,&#x27;&#x27;,s.name);
+ b.type=&#x27;button&#x27;;b.setAttribute(&#x27;aria-pressed&#x27;,s===scene?&#x27;true&#x27;:&#x27;false&#x27;);
+ b.addEventListener(&#x27;click&#x27;,function(){
+  scene=s;
+  Array.prototype.forEach.call($(&#x27;chips&#x27;).children,function(c){c.setAttribute(&#x27;aria-pressed&#x27;,c===b?&#x27;true&#x27;:&#x27;false&#x27;)});
+  render();
+ });
+ $(&#x27;chips&#x27;).appendChild(b);
+});
+[&#x27;who&#x27;,&#x27;state&#x27;,&#x27;due&#x27;].forEach(function(id){$(id).addEventListener(&#x27;change&#x27;,render)});
+$(&#x27;copyList&#x27;).addEventListener(&#x27;click&#x27;,function(){copy(&#x27;copyList&#x27;,&#x27;listText&#x27;)});
+$(&#x27;copyAi&#x27;).addEventListener(&#x27;click&#x27;,function(){copy(&#x27;copyAi&#x27;,&#x27;aiText&#x27;)});
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
