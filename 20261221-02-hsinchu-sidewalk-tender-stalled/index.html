@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>採購網工程查詢清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="採購網工程查詢清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;預算早編好卻發不出去：公告判讀小工具&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px;width:100%}
+h1{font-size:24px;line-height:1.3;color:#fff;margin-bottom:6px}
+h1 span{color:#ffe14a}
+.sub{color:#9aa4b8;font-size:15px;margin-bottom:12px}
+.lead{background:#131824;border:1px solid #232b3d;border-radius:14px;padding:14px;font-size:15px;margin-bottom:14px}
+.lead b{color:#ffe14a}
+.card{background:#131824;border:1px solid #232b3d;border-radius:14px;padding:14px;margin-bottom:14px;overflow-wrap:anywhere}
+.step{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe14a;color:#0b0d12;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step h2{font-size:18px;color:#fff;line-height:1.3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{min-height:52px;padding:8px 10px;border-radius:12px;border:1px solid #2b3550;background:#0f1320;color:#e8ecf4;font-size:15px;font-weight:600;text-align:center;cursor:pointer;line-height:1.35;font-family:inherit}
+.sc.on{border-color:#ffe14a;background:#2a2610;color:#ffe14a}
+.note{margin-top:10px;padding:10px 12px;border-left:3px solid #38bdf8;background:#0f1a26;border-radius:6px;font-size:15px;color:#cfe9f8}
+label.f{display:block;font-size:15px;color:#c9d1e0;margin:12px 0 6px}
+select{width:100%;min-height:46px;padding:0 12px;background:#0f1320;color:#fff;border:1px solid #2b3550;border-radius:10px;font-size:16px;font-family:inherit}
+input[type=range]{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#8d97ac}
+.val{font-size:15px;color:#ffe14a;font-weight:700;margin-top:2px}
+.verdict{font-size:19px;font-weight:800;color:#fff;line-height:1.4;margin-bottom:6px}
+.vd{font-size:15px;color:#cdd5e4;margin-bottom:12px}
+.bar{margin:10px 0}
+.bl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bl em{font-style:normal;font-weight:700}
+.tr{height:12px;background:#0b0d12;border-radius:8px;overflow:hidden;border:1px solid #232b3d}
+.fl{height:100%;border-radius:8px;transition:width .3s}
+.g{background:#22c55e}.y{background:#ffe14a}.c{background:#38bdf8}
+.tip{font-size:13px;color:#8d97ac;margin-top:8px}
+.sb{position:relative}
+.sb textarea{display:block;width:100%;height:190px;background:#0f1320;color:#e8ecf4;border:1px solid #2b3550;border-radius:10px;padding:10px 10px 36px;font-size:15px;line-height:1.6;font-family:inherit;resize:none}
+.sb.s textarea{height:110px}
+.sb::after{content:&quot;&quot;;position:absolute;left:1px;right:1px;bottom:1px;height:40px;background:linear-gradient(to bottom,rgba(15,19,32,0),#0f1320 85%);border-radius:0 0 10px 10px;pointer-events:none}
+.hint{font-size:13px;color:#8d97ac;margin:4px 0 8px}
+.btn{width:100%;min-height:50px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;border:2px solid #ffe14a}
+.btn.p{background:#ffe14a;color:#0b0d12}
+.btn.s2{background:transparent;color:#ffe14a}
+.btn.ok{background:#22c55e;border-color:#22c55e;color:#04210f}
+.btn.bad{background:#2a1608;border-color:#fb923c;color:#fdba74}
+.st{min-height:22px;font-size:15px;margin:6px 0 10px;font-weight:700}
+.st.ok{color:#22c55e}.st.bad{color:#fb923c}
+dl dt{color:#ffe14a;font-weight:700;margin-top:8px;font-size:15px}
+dl dd{font-size:15px;color:#cdd5e4}
+ul.l{list-style:none}
+ul.l li{padding:8px 0;border-top:1px solid #232b3d;font-size:15px}
+ul.l li:first-child{border-top:0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;margin-right:6px;font-weight:700}
+.t1{background:#10301c;color:#22c55e}.t2{background:#2a2610;color:#ffe14a}.t3{background:#2a1608;color:#fb923c}
+.url{font-size:12px;color:#8d97ac;word-break:break-all}
+.nw{white-space:nowrap}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;&lt;span&gt;預算早編好卻發不出去&lt;/span&gt;&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;人行道沒動工，先用公告判讀，不要先猜沒錢&lt;/p&gt;
+
+&lt;div class=&quot;lead&quot;&gt;全程手機就能做，不用電腦，一共 &lt;b&gt;5 步&lt;/b&gt;：&lt;b&gt;1&lt;/b&gt; 選情境、&lt;b&gt;2&lt;/b&gt; 微調公告資料、&lt;b&gt;3&lt;/b&gt; 看判讀結果、&lt;b&gt;4&lt;/b&gt; 複製清單、&lt;b&gt;5&lt;/b&gt; 上政府採購網自己查。&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;&lt;h2&gt;選你遇到的情境&lt;/h2&gt;&lt;/div&gt;
+&lt;div class=&quot;grid&quot; id=&quot;scs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;note&quot; id=&quot;scnote&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;n&quot;&gt;2&lt;/span&gt;&lt;h2&gt;微調你查到的公告&lt;/h2&gt;&lt;/div&gt;
+&lt;label class=&quot;f&quot; for=&quot;type&quot;&gt;公告類型&lt;/label&gt;
+&lt;select id=&quot;type&quot;&gt;
+&lt;option value=&quot;bid&quot;&gt;公開招標公告&lt;/option&gt;
+&lt;option value=&quot;fail&quot;&gt;無法決標公告&lt;/option&gt;
+&lt;option value=&quot;fix&quot;&gt;更正公告&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class=&quot;f&quot; for=&quot;bud&quot;&gt;公告有沒有寫預算&lt;/label&gt;
+&lt;select id=&quot;bud&quot;&gt;
+&lt;option value=&quot;yes&quot;&gt;有寫預算金額&lt;/option&gt;
+&lt;option value=&quot;no&quot;&gt;沒看到預算&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class=&quot;f&quot; for=&quot;cnt&quot;&gt;你查到的無法決標公告張數&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;cnt&quot; min=&quot;0&quot; max=&quot;6&quot; step=&quot;1&quot; value=&quot;5&quot;&gt;
+&lt;div class=&quot;ends&quot;&gt;&lt;span&gt;少&lt;/span&gt;&lt;span&gt;多&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;val&quot; id=&quot;cntv&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;n&quot;&gt;3&lt;/span&gt;&lt;h2&gt;看判讀結果&lt;/h2&gt;&lt;/div&gt;
+&lt;div class=&quot;verdict&quot; id=&quot;vt&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;vd&quot; id=&quot;vd&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;bl&quot;&gt;&lt;span&gt;預算有著落&lt;/span&gt;&lt;em id=&quot;l1&quot;&gt;&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;tr&quot;&gt;&lt;div class=&quot;fl g&quot; id=&quot;b1&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;bl&quot;&gt;&lt;span&gt;卡在發包&lt;/span&gt;&lt;em id=&quot;l2&quot;&gt;&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;tr&quot;&gt;&lt;div class=&quot;fl y&quot; id=&quot;b2&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;bl&quot;&gt;&lt;span&gt;原因講清楚&lt;/span&gt;&lt;em id=&quot;l3&quot;&gt;&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;tr&quot;&gt;&lt;div class=&quot;fl c&quot; id=&quot;b3&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class=&quot;tip&quot;&gt;條狀圖是本工具依你選的項目粗估，不是官方數字。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;n&quot;&gt;4&lt;/span&gt;&lt;h2&gt;複製清單&lt;/h2&gt;&lt;/div&gt;
+&lt;div class=&quot;sb&quot;&gt;&lt;textarea id=&quot;ta1&quot; readonly&gt;&lt;/textarea&gt;&lt;/div&gt;
+&lt;p class=&quot;hint&quot;&gt;往下捲看全文&lt;/p&gt;
+&lt;button class=&quot;btn p&quot; id=&quot;cp1&quot; type=&quot;button&quot;&gt;複製判讀清單&lt;/button&gt;
+&lt;div class=&quot;st&quot; id=&quot;st1&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;hint&quot;&gt;做完想留言或分享，再複製這一句。&lt;/p&gt;
+&lt;div class=&quot;sb s&quot;&gt;&lt;textarea id=&quot;ta2&quot; readonly&gt;&lt;/textarea&gt;&lt;/div&gt;
+&lt;p class=&quot;hint&quot;&gt;往下捲看全文&lt;/p&gt;
+&lt;button class=&quot;btn s2&quot; id=&quot;cp2&quot; type=&quot;button&quot;&gt;複製留言用一句話&lt;/button&gt;
+&lt;div class=&quot;st&quot; id=&quot;st2&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;n&quot;&gt;5&lt;/span&gt;&lt;h2&gt;上政府採購網自己查&lt;/h2&gt;&lt;/div&gt;
+&lt;p style=&quot;font-size:15px&quot;&gt;打開政府採購網，搜縣市加關鍵字，就能查到公告。原始頁面沒有寫詳細點法，請點頁面最下方的資料來源自己看。&lt;/p&gt;
+&lt;p class=&quot;tip&quot;&gt;本案公告網址，純文字：&lt;/p&gt;
+&lt;p class=&quot;url&quot;&gt;https://web.pcc.gov.tw/&lt;wbr&gt;prkms/&lt;wbr&gt;tender/&lt;wbr&gt;common/&lt;wbr&gt;noticeDate/&lt;wbr&gt;redirectPublic?ds=20261218&amp;amp;&lt;wbr&gt;fn=NAI-1-71371607.xml&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2 style=&quot;font-size:18px;color:#fff;margin-bottom:6px&quot;&gt;先看懂兩個詞&lt;/h2&gt;
+&lt;dl&gt;
+&lt;dt&gt;無法決標&lt;/dt&gt;&lt;dd&gt;這筆工程一直發不出去，沒有選出廠商。&lt;/dd&gt;
+&lt;dt&gt;流標&lt;/dt&gt;&lt;dd&gt;可能沒廠商投標，或是來投的家數不夠。&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2 style=&quot;font-size:18px;color:#fff;margin-bottom:6px&quot;&gt;這一案公告查到什麼&lt;/h2&gt;
+&lt;ul class=&quot;l&quot;&gt;
+&lt;li&gt;&lt;span class=&quot;tag t1&quot;&gt;確定&lt;/span&gt;案名是永續提升人行安全計畫第一期第三標，招標機關是新竹市政府。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t1&quot;&gt;確定&lt;/span&gt;預算 7,004,783 元，是公告資料欄位。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t1&quot;&gt;確定&lt;/span&gt;2026-05-22 到 12-18，同一案號有公開招標公告 6 張、更正公告 2 張、無法決標公告 5 張。這是公告張數，不等於招標次數。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t1&quot;&gt;確定&lt;/span&gt;12-18 最新一張是流標，不能直接說一家都沒來投。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t2&quot;&gt;別搞混&lt;/span&gt;公路局說今年投入 17.68 億元，各項工作進度平均超前目標 40% 以上。那是公路局負責的部分，不是新竹市這一標。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t2&quot;&gt;別搞混&lt;/span&gt;新竹市府說已完成新建實體人行道超過 18,000 公尺、28 所學校的通學步道。這不代表你家附近已經動工。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t2&quot;&gt;背景&lt;/span&gt;這個計畫是行政院核定的 4 年 400 億元計畫。新竹市府交通處曾說，國土管理署核定 10 項，經費 3.8 億元。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t2&quot;&gt;前例&lt;/span&gt;2024 年中時報導，新竹市慈雲路空中行人步道橋工程曾 6 度流標。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t3&quot;&gt;不確定&lt;/span&gt;公告沒寫工程在哪條路，也沒寫做哪些項目。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;tag t3&quot;&gt;不確定&lt;/span&gt;公告沒寫為什麼流標。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var SC=[
+{n:&quot;人行道沒動工&quot;,t:&quot;fail&quot;,b:&quot;yes&quot;,c:5,note:&quot;你以為沒編錢？先看公告。這案預算早就編好，卡在發不出去。&quot;},
+{n:&quot;剛看到流標&quot;,t:&quot;fail&quot;,b:&quot;yes&quot;,c:1,note:&quot;流標只是這一次沒發出去。要看後面有沒有重貼，或有沒有決標。&quot;},
+{n:&quot;公告一直重貼&quot;,t:&quot;bid&quot;,b:&quot;yes&quot;,c:3,note:&quot;重貼公告就是再找一次廠商。要把同案號的公告照日期排開來看。&quot;},
+{n:&quot;新聞說進度超前&quot;,t:&quot;bid&quot;,b:&quot;yes&quot;,c:0,note:&quot;新聞的超前進度是公路局負責的部分，不代表你家附近那段已經動工。&quot;},
+{n:&quot;公告沒寫預算&quot;,t:&quot;fail&quot;,b:&quot;no&quot;,c:2,note:&quot;沒看到預算，就不能說有編或沒編。先找有預算欄位的那張公告。&quot;},
+{n:&quot;看到更正公告&quot;,t:&quot;fix&quot;,b:&quot;yes&quot;,c:2,note:&quot;更正公告是改內容，還沒結案。點開比對，公告沒寫的就說不確定。&quot;}
+];
+var $=function(i){return document.getElementById(i)};
+var TN={bid:&quot;公開招標公告&quot;,fail:&quot;無法決標公告&quot;,fix:&quot;更正公告&quot;};
+var cur=0;
+var box=$(&quot;scs&quot;);
+SC.forEach(function(s,i){
+ var b=document.createElement(&quot;button&quot;);
+ b.type=&quot;button&quot;;b.className=&quot;sc&quot;;b.textContent=s.n;
+ b.addEventListener(&quot;click&quot;,function(){
+  cur=i;$(&quot;type&quot;).value=s.t;$(&quot;bud&quot;).value=s.b;$(&quot;cnt&quot;).value=s.c;render();
+ });
+ box.appendChild(b);
+});
+function lv(v){return v&gt;=66?&quot;高&quot;:(v&gt;=33?&quot;中&quot;:&quot;低&quot;)}
+function calc(){
+ var t=$(&quot;type&quot;).value,b=$(&quot;bud&quot;).value,n=parseInt($(&quot;cnt&quot;).value,10);
+ var title,det;
+ if(t===&quot;fail&quot;){
+  if(n===0){title=&quot;你選了無法決標，但張數是 0&quot;;det=&quot;請把張數調成你實際查到的數字。&quot;}
+  else if(n&lt;3){title=&quot;這次沒發出去，還要再看後面&quot;;det=&quot;無法決標就是這筆工程一直發不出去。看看後面有沒有重貼或決標。&quot;}
+  else{title=&quot;同一案重貼多次，卡在發包&quot;;det=&quot;已經有 &quot;+n+&quot; 張無法決標公告。問題在發包，不能直接說成沒錢。&quot;}
+ }else if(t===&quot;bid&quot;){
+  title=&quot;還在找廠商，結果還沒出來&quot;;det=&quot;公開招標公告只代表開始找廠商。要看後面是決標，還是無法決標。&quot;;
+ }else{
+  title=&quot;公告有更正，還沒到結果&quot;;det=&quot;更正公告是改內容，不是結案。要點開比對改了什麼。&quot;;
+ }
+ var shortTail;
+ if(b===&quot;no&quot;){
+  title=&quot;預算欄位沒看到，先別說有沒有編錢&quot;;
+  det+=&quot; 先找有預算欄位的那張公告。&quot;;
+  shortTail=&quot;預算欄位我還沒看到，先不下結論&quot;;
+ }else{
+  shortTail=(t===&quot;fail&quot;&amp;&amp;n&gt;=3)?&quot;預算有寫，問題卡在發包，不是先猜沒錢&quot;:(t===&quot;fail&quot;?&quot;預算有寫，這次沒發出去&quot;:&quot;預算有寫，還在發包流程&quot;);
+ }
+ var s1=b===&quot;yes&quot;?85:15;
+ var s2=t===&quot;fail&quot;?(n===0?20:Math.min(95,30+n*13)):(t===&quot;fix&quot;?25:15);
+ var s3=t===&quot;fail&quot;?20:12;
+ return {t:t,b:b,n:n,title:title,det:det,s1:s1,s2:s2,s3:s3,tail:shortTail};
+}
+function resetCopy(){
+ $(&quot;cp1&quot;).className=&quot;btn p&quot;;$(&quot;cp1&quot;).textContent=&quot;複製判讀清單&quot;;
+ $(&quot;cp2&quot;).className=&quot;btn s2&quot;;$(&quot;cp2&quot;).textContent=&quot;複製留言用一句話&quot;;
+ $(&quot;st1&quot;).className=&quot;st&quot;;$(&quot;st1&quot;).textContent=&quot;&quot;;
+ $(&quot;st2&quot;).className=&quot;st&quot;;$(&quot;st2&quot;).textContent=&quot;&quot;;
+}
+function render(){
+ var r=calc();
+ var btns=box.children;
+ for(var i=0;i&lt;btns.length;i++){btns[i].className=&quot;sc&quot;+(i===cur?&quot; on&quot;:&quot;&quot;)}
+ $(&quot;scnote&quot;).textContent=SC[cur].note;
+ $(&quot;cntv&quot;).textContent=&quot;目前選 &quot;+r.n+&quot; 張&quot;;
+ $(&quot;vt&quot;).textContent=r.title;$(&quot;vd&quot;).textContent=r.det;
+ var ids=[[&quot;b1&quot;,&quot;l1&quot;,r.s1],[&quot;b2&quot;,&quot;l2&quot;,r.s2],[&quot;b3&quot;,&quot;l3&quot;,r.s3]];
+ ids.forEach(function(x){$(x[0]).style.width=x[2]+&quot;%&quot;;$(x[1]).textContent=lv(x[2])});
+ var bt=r.b===&quot;yes&quot;?&quot;有寫&quot;:&quot;沒看到&quot;;
+ var t1=&quot;【公告判讀清單】\n&quot;
+ +&quot;我看到的：「&quot;+TN[r.t]+&quot;」，無法決標公告 &quot;+r.n+&quot; 張，預算欄位&quot;+bt+&quot;。\n&quot;
+ +&quot;目前能說：「&quot;+r.title+&quot;」\n&quot;
+ +&quot;還不能說：工程在哪條路、為什麼流標。\n\n&quot;
+ +&quot;下一步：\n&quot;
+ +&quot;1. 上政府採購網，搜縣市加關鍵字。\n&quot;
+ +&quot;2. 把同一案號的公告全部點開，照日期排。\n&quot;
+ +&quot;3. 看預算欄位和公告類型。\n&quot;
+ +&quot;4. 公告沒寫的，就寫不確定，不要猜。\n\n&quot;
+ +&quot;參考案例：新竹市永續提升人行安全計畫第一期第三標，預算 7,004,783 元，2026-05-22 到 12-18 有 5 張無法決標公告，最新一張是流標。&quot;;
+ var t2=&quot;我查了公告：「&quot;+TN[r.t]+&quot;」，無法決標 &quot;+r.n+&quot; 張，預算欄位&quot;+bt+&quot;。&quot;+r.tail+&quot;。路名和流標原因公告沒寫，我先標不確定。&quot;;
+ $(&quot;ta1&quot;).value=t1;$(&quot;ta2&quot;).value=t2;
+}
+function fallback(ta){
+ var ok=false;
+ try{ta.removeAttribute(&quot;readonly&quot;);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand(&quot;copy&quot;)}catch(e){ok=false}
+ ta.setAttribute(&quot;readonly&quot;,&quot;&quot;);
+ try{ta.select();ta.setSelectionRange(0,ta.value.length)}catch(e2){}
+ return ok;
+}
+function done(which,ok,ta){
+ var b=$(&quot;cp&quot;+which),s=$(&quot;st&quot;+which);
+ if(ok){b.className=&quot;btn ok&quot;;b.textContent=&quot;已複製&quot;;s.className=&quot;st ok&quot;;s.textContent=&quot;已複製&quot;}
+ else{b.className=&quot;btn bad&quot;;b.textContent=&quot;複製失敗&quot;;s.className=&quot;st bad&quot;;s.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length)}catch(e){}}
+}
+function copy(which){
+ resetCopy();
+ var ta=$(&quot;ta&quot;+which),txt=ta.value;
+ if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(function(){done(which,true,ta)},function(){done(which,fallback(ta),ta)});
+ }else{done(which,fallback(ta),ta)}
+}
+$(&quot;cp1&quot;).addEventListener(&quot;click&quot;,function(){copy(1)});
+$(&quot;cp2&quot;).addEventListener(&quot;click&quot;,function(){copy(2)});
+[&quot;type&quot;,&quot;bud&quot;,&quot;cnt&quot;].forEach(function(id){
+ $(id).addEventListener(&quot;input&quot;,function(){resetCopy();render()});
+ $(id).addEventListener(&quot;change&quot;,function(){resetCopy();render()});
+});
+box.addEventListener(&quot;click&quot;,resetCopy);
+$(&quot;type&quot;).value=SC[0].t;$(&quot;bud&quot;).value=SC[0].b;$(&quot;cnt&quot;).value=SC[0].c;
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261218&amp;fn=NAI-1-71371607.xml" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/21</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
