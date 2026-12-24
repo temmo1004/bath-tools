@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>退運新聞檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="退運新聞檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;退運新聞檢查表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:30px;line-height:1.3;color:#ffe14a;letter-spacing:.5px}
+.lead{margin-top:10px;color:#c5ccda}
+.nw{white-space:nowrap}
+h2{font-size:19px;margin:28px 0 10px;line-height:1.4}
+.card{background:#131824;border:1px solid #252d40;border-radius:16px;padding:16px;margin-bottom:12px;min-width:0}
+.sub{font-size:15px;color:#9aa4b8}
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl::before{content:&quot;&quot;;position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:#2c354a}
+.tl li{position:relative;margin-bottom:8px}
+.tl li::before{content:&quot;&quot;;position:absolute;left:-21px;top:22px;width:12px;height:12px;border-radius:50%;background:#0b0d12;border:2px solid #556079}
+.tl li.on::before{background:#ffe14a;border-color:#ffe14a}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.node{display:flex;width:100%;min-height:56px;text-align:left;align-items:center;background:#131824;border:1px solid #252d40;border-radius:14px;padding:9px 14px}
+.node span{display:block;min-width:0}
+.node b{display:block;font-size:16px}
+.node small{display:block;font-size:14px;color:#9aa4b8;line-height:1.5}
+.node[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#1d2030}
+.node[aria-pressed=&quot;true&quot;] b{color:#ffe14a}
+.badge{font-size:15px;border-left:3px solid #38bdf8;padding:4px 0 4px 10px;margin-bottom:12px;color:#bfe8fd}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.head h3{font-size:18px}
+.count{font-size:14px;color:#38bdf8;white-space:nowrap}
+label{display:block;font-size:15px;color:#aeb7c9;margin:10px 0 4px}
+input,select{width:100%;min-width:0;min-height:48px;font:inherit;font-size:16px;background:#0d111b;color:#e8ebf2;border:1px solid #30394f;border-radius:10px;padding:0 12px}
+input::placeholder{color:#697389}
+.hint{font-size:14px;color:#fdba74;margin-top:6px}
+.tick{width:100%;min-height:48px;margin-top:14px;border-radius:12px;border:1px solid #3a455e;background:transparent;font-weight:600}
+.tick[aria-pressed=&quot;true&quot;]{background:#22c55e;border-color:#22c55e;color:#04200f}
+.tick:disabled{color:#7d879c;border-style:dashed;cursor:default}
+.card.done{border-color:#22c55e}
+.meter{height:10px;background:#252d40;border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.verdict{font-size:21px;font-weight:700;line-height:1.45;margin:4px 0 10px}
+.bar{margin:8px 0}
+.bar div{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bar .meter{margin:4px 0 0;height:14px}
+#barD{background:#ffe14a}
+#barL{background:#38bdf8}
+ul.notes{padding-left:20px;margin-top:10px}
+ul.notes li{margin-bottom:4px;font-size:15px;color:#c5ccda}
+textarea{display:block;width:100%;font:15px/1.7 inherit;font-family:inherit;background:#0d111b;color:#dbe1ec;border:1px solid #30394f;border-radius:10px;padding:12px;resize:none;overflow:hidden}
+.copy{width:100%;min-height:52px;border-radius:12px;font-weight:700;margin-top:10px;padding:8px 12px}
+.main{background:#ffe14a;color:#17140a;border:1px solid #ffe14a}
+.alt{background:transparent;border:1px solid #3a455e;color:#dbe1ec;font-weight:600}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#04200f}
+.copy.bad{background:#f97316;border-color:#f97316;color:#1f0c00}
+#blankBox{margin-top:10px}
+[hidden]{display:none!important}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;退運新聞檢查表&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;三步就好：第 1 步挑一則公告或填你看到的新聞，第 2 步逐項打勾，第 3 步複製結果。手機就能做完。&lt;/p&gt;
+
+&lt;h2&gt;第 1 步：挑一則公告&lt;/h2&gt;
+&lt;p class=&quot;sub&quot; style=&quot;margin-bottom:10px&quot;&gt;時間軸由舊到新。自己看到的新聞，請按最後的「今天」。&lt;/p&gt;
+&lt;ol class=&quot;tl&quot; id=&quot;tl&quot;&gt;
+&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;node&quot; data-k=&quot;a&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;&lt;b&gt;2024年7月&lt;/b&gt;&lt;small&gt;日本蜜柑，兩種農藥，原頁待核對&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;node&quot; data-k=&quot;b&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;&lt;b&gt;2024年11月&lt;/b&gt;&lt;small&gt;日本蜜柑 0.03，原頁待核對&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;node&quot; data-k=&quot;c&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;&lt;b&gt;2025年12月&lt;/b&gt;&lt;small&gt;日本鮮蜜柑 0.02，原頁待核對&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;node&quot; data-k=&quot;d&quot; aria-pressed=&quot;true&quot;&gt;&lt;span&gt;&lt;b&gt;2026年12月15日&lt;/b&gt;&lt;small&gt;影片講的這批：日本蜜柑 0.03&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;node&quot; data-k=&quot;mine&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;&lt;b&gt;今天：我看到的新聞&lt;/b&gt;&lt;small&gt;空白檢查表，自己填&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;第 2 步：逐項打勾&lt;/h2&gt;
+&lt;p class=&quot;badge&quot; id=&quot;badge&quot;&gt;&lt;/p&gt;
+
+&lt;section class=&quot;card&quot; id=&quot;c1&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h3&gt;① 驗出多少&lt;/h3&gt;&lt;span class=&quot;count&quot;&gt;數字照公告抄&lt;/span&gt;&lt;/div&gt;
+&lt;label for=&quot;pest&quot;&gt;農藥名稱&lt;/label&gt;
+&lt;input id=&quot;pest&quot; autocomplete=&quot;off&quot; placeholder=&quot;公告寫的農藥&quot;&gt;
+&lt;label for=&quot;det&quot;&gt;驗出量，單位 &lt;span class=&quot;nw&quot;&gt;ppm&lt;/span&gt;&lt;/label&gt;
+&lt;input id=&quot;det&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot; placeholder=&quot;只填數字&quot;&gt;
+&lt;p class=&quot;sub&quot; style=&quot;margin-top:6px&quot;&gt;&lt;span class=&quot;nw&quot;&gt;ppm&lt;/span&gt; 是農藥殘留常用的濃度單位。&lt;/p&gt;
+&lt;p class=&quot;hint&quot; id=&quot;h1&quot; hidden&gt;&lt;/p&gt;
+&lt;button type=&quot;button&quot; class=&quot;tick&quot; id=&quot;t1&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot; id=&quot;c2&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h3&gt;② 比哪個上限&lt;/h3&gt;&lt;span class=&quot;count&quot;&gt;上限替誰訂的&lt;/span&gt;&lt;/div&gt;
+&lt;label for=&quot;lim&quot;&gt;公告拿來比的數字，單位 &lt;span class=&quot;nw&quot;&gt;ppm&lt;/span&gt;&lt;/label&gt;
+&lt;input id=&quot;lim&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot; placeholder=&quot;只填數字&quot;&gt;
+&lt;label for=&quot;kind&quot;&gt;這個數字叫什麼&lt;/label&gt;
+&lt;select id=&quot;kind&quot;&gt;
+&lt;option value=&quot;&quot;&gt;還不知道&lt;/option&gt;
+&lt;option value=&quot;max&quot;&gt;容許量上限&lt;/option&gt;
+&lt;option value=&quot;loq&quot;&gt;定量極限&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;scope&quot;&gt;上限是替誰訂的&lt;/label&gt;
+&lt;select id=&quot;scope&quot;&gt;
+&lt;option value=&quot;&quot;&gt;還不知道&lt;/option&gt;
+&lt;option value=&quot;other&quot;&gt;「其他」類共用&lt;/option&gt;
+&lt;option value=&quot;own&quot;&gt;這作物專用&lt;/option&gt;
+&lt;/select&gt;
+&lt;p class=&quot;sub&quot; style=&quot;margin-top:8px&quot;&gt;上限就是最多可以驗出的量。定量極限是檢驗方法能可靠量出的最小量。&lt;/p&gt;
+&lt;p class=&quot;hint&quot; id=&quot;h2&quot; hidden&gt;&lt;/p&gt;
+&lt;button type=&quot;button&quot; class=&quot;tick&quot; id=&quot;t2&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot; id=&quot;c3&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h3&gt;③ 是哪一批&lt;/h3&gt;&lt;span class=&quot;count&quot;&gt;一批不代表全部&lt;/span&gt;&lt;/div&gt;
+&lt;label for=&quot;item&quot;&gt;品名與產地&lt;/label&gt;
+&lt;input id=&quot;item&quot; autocomplete=&quot;off&quot; placeholder=&quot;公告寫的品名&quot;&gt;
+&lt;label for=&quot;date&quot;&gt;發布時間&lt;/label&gt;
+&lt;input id=&quot;date&quot; autocomplete=&quot;off&quot; placeholder=&quot;公告的發布日期&quot;&gt;
+&lt;label for=&quot;qty&quot;&gt;這批的數量，沒寫可留空&lt;/label&gt;
+&lt;input id=&quot;qty&quot; autocomplete=&quot;off&quot; placeholder=&quot;連單位一起填&quot;&gt;
+&lt;p class=&quot;hint&quot; id=&quot;h3&quot; hidden&gt;&lt;/p&gt;
+&lt;button type=&quot;button&quot; class=&quot;tick&quot; id=&quot;t3&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot; aria-live=&quot;polite&quot;&gt;
+&lt;p class=&quot;sub&quot;&gt;核對進度 &lt;b id=&quot;prog&quot;&gt;0 / 3&lt;/b&gt;&lt;/p&gt;
+&lt;div class=&quot;meter&quot;&gt;&lt;i id=&quot;progBar&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;p class=&quot;verdict&quot; id=&quot;verdict&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div&gt;&lt;span&gt;驗出量&lt;/span&gt;&lt;span class=&quot;nw&quot; id=&quot;vD&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;meter&quot;&gt;&lt;i id=&quot;barD&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;div&gt;&lt;span id=&quot;nameL&quot;&gt;拿來比的數字&lt;/span&gt;&lt;span class=&quot;nw&quot; id=&quot;vL&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;meter&quot;&gt;&lt;i id=&quot;barL&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;ul class=&quot;notes&quot; id=&quot;notes&quot;&gt;&lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;h2&gt;第 3 步：複製結果&lt;/h2&gt;
+&lt;section class=&quot;card&quot;&gt;
+&lt;textarea id=&quot;out&quot; readonly aria-label=&quot;核對結果&quot;&gt;&lt;/textarea&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy main&quot; id=&quot;copyMain&quot;&gt;複製核對結果&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy alt&quot; id=&quot;copyBlank&quot;&gt;複製空白檢查表&lt;/button&gt;
+&lt;textarea id=&quot;blankBox&quot; readonly hidden aria-label=&quot;空白檢查表&quot;&gt;&lt;/textarea&gt;
+&lt;/section&gt;
+
+&lt;h2&gt;背景數字&lt;/h2&gt;
+&lt;section class=&quot;card&quot;&gt;
+&lt;p&gt;自由時報報導寫：近半年日本進口鮮蜜柑邊境報驗 557 批，有 10 批因農藥不合格。&lt;/p&gt;
+&lt;p style=&quot;margin-top:8px&quot;&gt;同一篇寫，2024年6月起抽驗比例提高到 20% 至 50%。&lt;/p&gt;
+&lt;p class=&quot;sub&quot; style=&quot;margin-top:8px&quot;&gt;想看官方公告，請按頁面最下方的「資料來源」。&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+function $(id){return document.getElementById(id)}
+var F=[&quot;pest&quot;,&quot;det&quot;,&quot;lim&quot;,&quot;kind&quot;,&quot;scope&quot;,&quot;item&quot;,&quot;date&quot;,&quot;qty&quot;];
+var unchecked=&quot;這筆來自搜尋摘要，原頁還沒逐筆點開核對。&quot;;
+var CASES={
+a:{pest:&quot;美氟綜&quot;,det:&quot;0.04&quot;,lim:&quot;&quot;,kind:&quot;&quot;,scope:&quot;&quot;,item:&quot;日本蜜柑&quot;,date:&quot;2024年7月&quot;,qty:&quot;&quot;,extra:&quot;同一批另驗出賽安勃 0.01 ppm。&quot;,badge:unchecked+&quot;摘要沒寫上限。&quot;},
+b:{pest:&quot;美氟綜&quot;,det:&quot;0.03&quot;,lim:&quot;0.01&quot;,kind:&quot;loq&quot;,scope:&quot;&quot;,item:&quot;日本蜜柑&quot;,date:&quot;2024年11月&quot;,qty:&quot;60 公斤&quot;,extra:&quot;&quot;,badge:unchecked+&quot;摘要寫的 0.01 是定量極限。&quot;},
+c:{pest:&quot;美氟綜&quot;,det:&quot;0.02&quot;,lim:&quot;&quot;,kind:&quot;&quot;,scope:&quot;&quot;,item:&quot;日本鮮蜜柑&quot;,date:&quot;2025年12月&quot;,qty:&quot;&quot;,extra:&quot;&quot;,badge:unchecked+&quot;摘要沒寫上限。&quot;},
+d:{pest:&quot;美氟綜&quot;,det:&quot;0.03&quot;,lim:&quot;0.01&quot;,kind:&quot;max&quot;,scope:&quot;other&quot;,item:&quot;日本蜜柑&quot;,date:&quot;2026年12月15日&quot;,qty:&quot;490.00 公斤&quot;,extra:&quot;&quot;,badge:&quot;食藥署開放資料的公告內容。處置是退運或銷毀。&quot;}
+};
+var mineBadge=&quot;自己填的內容，請對著公告原文抄。&quot;;
+function empty(){var o={extra:&quot;&quot;,badge:mineBadge};F.forEach(function(k){o[k]=&quot;&quot;});return o}
+var mine=empty(),cur=&quot;d&quot;,data,ticks=[false,false,false];
+
+function num(s){
+  s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).trim();
+  return /^(\d+(\.\d*)?|\.\d+)$/.test(s)?parseFloat(s):null;
+}
+function has(k){return data[k].trim()!==&quot;&quot;}
+function ready(i){
+  if(i===0)return has(&quot;pest&quot;)&amp;&amp;num(data.det)!==null;
+  if(i===1)return num(data.lim)!==null&amp;&amp;data.kind!==&quot;&quot;&amp;&amp;data.scope!==&quot;&quot;;
+  return has(&quot;item&quot;)&amp;&amp;has(&quot;date&quot;);
+}
+var need=[&quot;先填農藥名稱和驗出量&quot;,&quot;先填數字、名稱和替誰訂的&quot;,&quot;先填品名和發布時間&quot;];
+var doneText=[&quot;驗出多少&quot;,&quot;比哪個上限&quot;,&quot;是哪一批&quot;];
+
+function fit(el){el.style.height=&quot;auto&quot;;el.style.height=(el.scrollHeight+2)+&quot;px&quot;}
+
+function resetCopy(){
+  [[&quot;copyMain&quot;,&quot;複製核對結果&quot;,&quot;main&quot;],[&quot;copyBlank&quot;,&quot;複製空白檢查表&quot;,&quot;alt&quot;]].forEach(function(c){
+    var b=$(c[0]);b.textContent=c[1];b.className=&quot;copy &quot;+c[2];
+  });
+  $(&quot;blankBox&quot;).hidden=true;
+}
+
+function verdictInfo(){
+  var d=num(data.det),l=num(data.lim);
+  if(d===null||l===null)return{t:&quot;缺數字，先別下結論&quot;,c:&quot;#fdba74&quot;};
+  if(data.kind===&quot;loq&quot;)return{t:&quot;這是定量極限，容許量上限要另外查&quot;,c:&quot;#38bdf8&quot;};
+  if(data.kind!==&quot;max&quot;)return{t:&quot;先弄清楚拿來比的是什麼數字&quot;,c:&quot;#fdba74&quot;};
+  if(d&gt;l)return{t:&quot;驗出量超過上限&quot;,c:&quot;#ffe14a&quot;};
+  return{t:&quot;驗出量沒有超過上限&quot;,c:&quot;#22c55e&quot;};
+}
+function notesList(){
+  var n=[];
+  if(data.scope===&quot;other&quot;)n.push(&quot;「其他」類是共用上限。作物沒被點名，就套這一條。&quot;);
+  if(data.scope===&quot;own&quot;)n.push(&quot;你選了專用上限，請確認公告真的點名這個作物。&quot;);
+  if(data.scope===&quot;&quot;)n.push(&quot;回公告找上限那一欄，看有沒有寫「其他」。&quot;);
+  if(cur===&quot;d&quot;)n.push(&quot;查核時沒找到美氟綜的蜜柑專用上限，這點還沒確認。&quot;);
+  if(data.extra)n.push(data.extra);
+  n.push(&quot;超過上限，不等於農民噴太多。&quot;);
+  n.push(&quot;公告講的是這一批，不是所有同產地的貨。&quot;);
+  return n;
+}
+function val(k){return has(k)?data[k].trim():&quot;還沒填&quot;}
+function ppm(k){return num(data[k])===null?&quot;還沒填&quot;:data[k].trim()+&quot; ppm&quot;}
+function mark(i){return ticks[i]?&quot;☑&quot;:&quot;☐&quot;}
+function report(){
+  var kind={max:&quot;容許量上限&quot;,loq:&quot;定量極限&quot;,&quot;&quot;:&quot;還不知道&quot;}[data.kind];
+  var scope={other:&quot;「其他」類共用&quot;,own:&quot;這作物專用&quot;,&quot;&quot;:&quot;還不知道&quot;}[data.scope];
+  var t=[&quot;【退運新聞檢查表】&quot;,
+    mark(0)+&quot; 驗出多少：&quot;+val(&quot;pest&quot;)+&quot;，&quot;+ppm(&quot;det&quot;),
+    mark(1)+&quot; 比哪個上限：&quot;+ppm(&quot;lim&quot;),
+    &quot;　數字名稱：&quot;+kind,
+    &quot;　替誰訂的：&quot;+scope,
+    mark(2)+&quot; 是哪一批：&quot;+val(&quot;item&quot;)+&quot;，&quot;+val(&quot;date&quot;)+(has(&quot;qty&quot;)?&quot;，&quot;+data.qty.trim():&quot;&quot;),
+    &quot;&quot;,
+    &quot;判讀：&quot;+verdictInfo().t];
+  notesList().forEach(function(x){t.push(&quot;・&quot;+x)});
+  if(cur!==&quot;mine&quot;)t.push(&quot;・&quot;+data.badge);
+  return t.join(&quot;\n&quot;);
+}
+var blank=[&quot;【退運新聞檢查表】&quot;,&quot;☐ 驗出多少：哪種農藥、幾 ppm&quot;,&quot;☐ 比哪個上限：幾 ppm、叫什麼名稱&quot;,&quot;　替誰訂的：這作物專用，還是「其他」類&quot;,&quot;☐ 是哪一批：品名、發布時間、數量&quot;,&quot;&quot;,&quot;提醒：超過上限，不等於農民噴太多。&quot;].join(&quot;\n&quot;);
+
+function render(){
+  var hints=[&quot;&quot;,&quot;&quot;,&quot;&quot;];
+  if(has(&quot;det&quot;)&amp;&amp;num(data.det)===null)hints[0]=&quot;驗出量只填數字，不用打單位。&quot;;
+  if(has(&quot;lim&quot;)&amp;&amp;num(data.lim)===null)hints[1]=&quot;上限只填數字，不用打單位。&quot;;
+  else if(cur!==&quot;mine&quot;&amp;&amp;!has(&quot;lim&quot;))hints[1]=&quot;這筆摘要沒寫上限，要查原公告才能打勾。&quot;;
+  var count=0;
+  for(var i=0;i&lt;3;i++){
+    if(!ready(i))ticks[i]=false;
+    var b=$(&quot;t&quot;+(i+1));
+    b.disabled=!ready(i);
+    b.setAttribute(&quot;aria-pressed&quot;,ticks[i]?&quot;true&quot;:&quot;false&quot;);
+    b.textContent=!ready(i)?need[i]:(ticks[i]?&quot;✓ 已核對：&quot;+doneText[i]:&quot;打勾：&quot;+doneText[i]);
+    $(&quot;c&quot;+(i+1)).classList.toggle(&quot;done&quot;,ticks[i]);
+    $(&quot;h&quot;+(i+1)).textContent=hints[i];
+    $(&quot;h&quot;+(i+1)).hidden=!hints[i];
+    if(ticks[i])count++;
+  }
+  $(&quot;prog&quot;).textContent=count+&quot; / 3&quot;;
+  $(&quot;progBar&quot;).style.width=(count/3*100)+&quot;%&quot;;
+  var v=verdictInfo();
+  $(&quot;verdict&quot;).textContent=v.t;$(&quot;verdict&quot;).style.color=v.c;
+  var d=num(data.det),l=num(data.lim),m=Math.max(d||0,l||0)||1;
+  $(&quot;barD&quot;).style.width=((d||0)/m*100)+&quot;%&quot;;
+  $(&quot;barL&quot;).style.width=((l||0)/m*100)+&quot;%&quot;;
+  $(&quot;vD&quot;).textContent=ppm(&quot;det&quot;);$(&quot;vL&quot;).textContent=ppm(&quot;lim&quot;);
+  $(&quot;nameL&quot;).textContent={max:&quot;容許量上限&quot;,loq:&quot;定量極限&quot;,&quot;&quot;:&quot;拿來比的數字&quot;}[data.kind];
+  $(&quot;notes&quot;).textContent=&quot;&quot;;
+  notesList().forEach(function(x){var li=document.createElement(&quot;li&quot;);li.textContent=x;$(&quot;notes&quot;).appendChild(li)});
+  $(&quot;badge&quot;).textContent=data.badge;
+  Array.prototype.forEach.call(document.querySelectorAll(&quot;.node&quot;),function(n){
+    var on=n.getAttribute(&quot;data-k&quot;)===cur;
+    n.setAttribute(&quot;aria-pressed&quot;,on?&quot;true&quot;:&quot;false&quot;);
+    n.parentNode.className=on?&quot;on&quot;:&quot;&quot;;
+  });
+  $(&quot;out&quot;).value=report();fit($(&quot;out&quot;));
+}
+
+function load(k){
+  cur=k;
+  var src=k===&quot;mine&quot;?mine:CASES[k];
+  data={};for(var p in src)data[p]=src[p];
+  if(k===&quot;mine&quot;)mine=data;
+  F.forEach(function(f){$(f).value=data[f]});
+  ticks=[false,false,false];
+  resetCopy();render();
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(&quot;.node&quot;),function(n){
+  n.addEventListener(&quot;click&quot;,function(){load(n.getAttribute(&quot;data-k&quot;))});
+});
+
+F.forEach(function(f){
+  function change(){
+    if(data[f]===$(f).value)return;
+    if(cur!==&quot;mine&quot;){cur=&quot;mine&quot;;data.badge=mineBadge;data.extra=&quot;&quot;;mine=data}
+    data[f]=$(f).value;
+    var g=(f===&quot;pest&quot;||f===&quot;det&quot;)?0:(f===&quot;lim&quot;||f===&quot;kind&quot;||f===&quot;scope&quot;)?1:2;
+    ticks[g]=false;
+    resetCopy();render();
+  }
+  $(f).addEventListener(&quot;input&quot;,change);
+  $(f).addEventListener(&quot;change&quot;,change);
+});
+
+[0,1,2].forEach(function(i){
+  $(&quot;t&quot;+(i+1)).addEventListener(&quot;click&quot;,function(){
+    ticks[i]=!ticks[i];resetCopy();render();
+  });
+});
+
+function copy(btn,box,text){
+  resetCopy();
+  if(box.id===&quot;blankBox&quot;){box.value=text}
+  function ok(){btn.textContent=&quot;已複製&quot;;btn.className+=&quot; ok&quot;;box.blur()}
+  function fail(){
+    btn.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;btn.className+=&quot; bad&quot;;
+    box.hidden=false;fit(box);box.focus();box.select();box.setSelectionRange(0,box.value.length);
+  }
+  function old(){
+    box.hidden=false;fit(box);box.focus();box.select();box.setSelectionRange(0,box.value.length);
+    var done=false;
+    try{done=document.execCommand(&quot;copy&quot;)}catch(e){}
+    if(done){if(box.id===&quot;blankBox&quot;)box.hidden=true;ok()}else fail();
+  }
+  try{
+    if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,old)}
+    else old();
+  }catch(e){old()}
+}
+$(&quot;copyMain&quot;).addEventListener(&quot;click&quot;,function(){copy(this,$(&quot;out&quot;),$(&quot;out&quot;).value)});
+$(&quot;copyBlank&quot;).addEventListener(&quot;click&quot;,function(){copy(this,$(&quot;blankBox&quot;),blank)});
+window.addEventListener(&quot;resize&quot;,function(){fit($(&quot;out&quot;))});
+
+load(&quot;d&quot;);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&amp;InfoId=52&amp;logType=2#795359792a" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
