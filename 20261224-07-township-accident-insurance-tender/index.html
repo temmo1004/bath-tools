@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>公所保險詢問清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="公所保險詢問清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;公所保險詢問清單&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ecf4;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:24px 14px 36px}
+h1{font-size:30px;line-height:1.3;color:#ffe14a;letter-spacing:.5px}
+h2{font-size:19px;line-height:1.4;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+h3{font-size:16px;line-height:1.5}
+.lead{margin-top:10px;color:#c5ccda}
+.card{background:#131824;border:1px solid #232b3d;border-radius:16px;padding:16px;margin-top:16px;min-width:0}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe14a;color:#0b0d12;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font-family:inherit;cursor:pointer}
+.chip{min-height:48px;border-radius:12px;border:1px solid #2c364d;background:#0f1420;color:#e8ecf4;font-size:15px;padding:8px}
+.chip[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2712;color:#ffe14a;font-weight:700}
+label{display:block;font-size:14px;color:#9aa5ba;margin:12px 0 4px}
+select,input[type=&quot;text&quot;]{width:100%;min-width:0;min-height:46px;border-radius:10px;border:1px solid #2c364d;background-color:#0f1420;color:#e8ecf4;font-family:inherit;font-size:16px;padding-left:12px;padding-right:12px}
+.tip{margin-top:16px;border:1px solid #38bdf8;background:#0e2130;border-radius:14px;padding:14px}
+.tip b{display:block;color:#38bdf8;font-size:14px}
+.notice{border:1px dashed #3a455f;border-radius:12px;padding:12px;font-size:15px}
+.notice strong{display:block;color:#ffe14a}
+.stem{width:2px;height:20px;background:#22c55e;margin:0 auto}
+.bar{height:10px;border-radius:6px;background:#0f1420;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.count{font-size:14px;color:#9aa5ba}
+.item{border:1px solid #2c364d;border-radius:14px;padding:10px 12px 12px;margin-top:10px;background:#0f1420;animation:pop .4s ease both}
+.item:nth-child(2){animation-delay:.25s}
+.item:nth-child(3){animation-delay:.5s}
+.item:nth-child(4){animation-delay:.75s}
+.item.done{border-color:#22c55e;background:#0f2018}
+.check{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;color:#e8ecf4;font-size:18px;font-weight:700;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;accent-color:#22c55e}
+.q{margin:2px 0 8px}
+.ref{font-size:14px;color:#9aa5ba;margin-bottom:8px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+textarea{display:block;width:100%;border:1px solid #2c364d;border-radius:12px;background:#0b0f18;color:#e8ecf4;font-family:inherit;font-size:15px;line-height:1.7;padding:12px;resize:none;overflow:hidden}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;font-size:17px;font-weight:800;margin-top:12px;padding:10px}
+.primary{background:#ffe14a;border:2px solid #ffe14a;color:#0b0d12}
+.ghost{background:transparent;border:2px solid #3a455f;color:#e8ecf4;font-weight:600;font-size:16px}
+.btn.ok{background:#22c55e;border-color:#22c55e;color:#06210f}
+.btn.bad{background:#3a1512;border-color:#f97316;color:#fdba74}
+.msg{color:#fb923c;font-size:15px;margin-top:8px}
+.msg:empty{display:none}
+.end{margin-top:14px;text-align:center;border:1px solid #ffe14a;border-radius:14px;padding:14px;animation:pop .4s ease 1s both}
+.end b{display:block;font-size:22px;color:#ffe14a}
+.case{border-top:1px solid #232b3d;padding:12px 0}
+.case:last-of-type{padding-bottom:0}
+.case h3{color:#38bdf8}
+.case p{font-size:15px;color:#c5ccda}
+.small{font-size:14px;color:#9aa5ba}
+[hidden]{display:none!important}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;公所保險詢問清單&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;有些公所會幫居民保意外險。照三步做：選你的情況、複製詢問清單、拿去問鄉鎮公所並逐項打勾。手機就能完成。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;num&quot;&gt;1&lt;/span&gt;&lt;span&gt;選你的情況&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+&lt;label for=&quot;who&quot;&gt;幫誰問&lt;/label&gt;
+&lt;select id=&quot;who&quot;&gt;
+&lt;option value=&quot;me&quot;&gt;我自己&lt;/option&gt;
+&lt;option value=&quot;parents&quot;&gt;我爸媽&lt;/option&gt;
+&lt;option value=&quot;elder&quot;&gt;家中長輩&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;stay&quot;&gt;在當地設籍多久&lt;/label&gt;
+&lt;select id=&quot;stay&quot;&gt;
+&lt;option value=&quot;unknown&quot;&gt;不確定&lt;/option&gt;
+&lt;option value=&quot;short&quot;&gt;未滿半年&lt;/option&gt;
+&lt;option value=&quot;long&quot;&gt;滿半年以上&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;way&quot;&gt;打算怎麼問&lt;/label&gt;
+&lt;select id=&quot;way&quot;&gt;
+&lt;option value=&quot;phone&quot;&gt;打電話問&lt;/option&gt;
+&lt;option value=&quot;desk&quot;&gt;去公所櫃台問&lt;/option&gt;
+&lt;option value=&quot;text&quot;&gt;傳文字訊息問&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;town&quot;&gt;你的鄉鎮名稱，可不填&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;town&quot; maxlength=&quot;12&quot; placeholder=&quot;填上鄉鎮名稱&quot; autocomplete=&quot;off&quot;&gt;
+&lt;div class=&quot;tip&quot; aria-live=&quot;polite&quot;&gt;&lt;b&gt;依你的情況，先留意這點&lt;/b&gt;&lt;span id=&quot;tip&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;&lt;span&gt;複製詢問清單&lt;/span&gt;&lt;/h2&gt;
+&lt;textarea id=&quot;out&quot; readonly aria-label=&quot;詢問清單全文&quot;&gt;&lt;/textarea&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn primary&quot; id=&quot;copyList&quot;&gt;複製詢問清單&lt;/button&gt;
+&lt;p class=&quot;msg&quot; id=&quot;msgList&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;&lt;span&gt;問公所，問到就打勾&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;notice&quot;&gt;&lt;strong&gt;苗栗縣三灣鄉：無法決標公告&lt;/strong&gt;鄉民團體意外險標案流標。公告上的 300 萬元是預算，不是成交價。&lt;/div&gt;
+&lt;div class=&quot;stem&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;count&quot; id=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div id=&quot;items&quot;&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn ghost&quot; id=&quot;copyNotes&quot;&gt;複製我記下的答案&lt;/button&gt;
+&lt;p class=&quot;msg&quot; id=&quot;msgNotes&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;textarea id=&quot;notes&quot; readonly hidden aria-label=&quot;我記下的答案&quot;&gt;&lt;/textarea&gt;
+&lt;p class=&quot;small&quot;&gt;公所的電話和櫃台位置，這次查到的資料沒有寫。重新整理頁面後，打勾和筆記會清空。&lt;/p&gt;
+&lt;div class=&quot;end&quot;&gt;&lt;span&gt;保險不一定只能自己買&lt;/span&gt;&lt;b&gt;留言「巴斯」&lt;/b&gt;&lt;span&gt;在影片底下留言，就把《公所保險詢問清單》傳給你&lt;/span&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span&gt;各地規定不一樣&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;small&quot;&gt;以下是別人鄉鎮的例子，不能直接套用到你家。&lt;/p&gt;
+&lt;div class=&quot;case&quot;&gt;&lt;h3&gt;苗栗縣三灣鄉&lt;/h3&gt;&lt;p&gt;「116年苗栗縣三灣鄉鄉民團體意外險」預算 300 萬元，因無廠商投標或未達法定開標家數而流標。流標原因、保險對象、保額和保障範圍都沒查到。&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;case&quot;&gt;&lt;h3&gt;苗栗縣公館鄉&lt;/h3&gt;&lt;p&gt;公所每年替符合資格的人投保團體意外保險。事故發生時要設籍滿六個月。經費由公所視財政狀況編列。&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;case&quot;&gt;&lt;h3&gt;屏東縣三地門鄉&lt;/h3&gt;&lt;p&gt;自治條例寫，對象是設籍該鄉，且沒有軍公教保、勞保、農保或漁保的鄉民。意外身故給付 30 萬元，失能照等級給付。&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;case&quot;&gt;&lt;h3&gt;彰化縣福興鄉&lt;/h3&gt;&lt;p&gt;這份公所提案講的是鄰長團體意外險，不是全體鄉民的保險。提案寫，參考其他鄉鎮作法，多數機關碰到招標不易、流標。該鄉鄰長多為高齡者，超過承保年齡上限，保險公司承保意願低。&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;p class=&quot;small&quot; style=&quot;margin-top:14px&quot;&gt;公所編了預算，不等於你就有保障。有沒有辦、資格是什麼，以你的鄉鎮公所回答為準。&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+function $(id){return document.getElementById(id);}
+
+var presets=[
+ {name:&quot;第一次問&quot;,who:&quot;me&quot;,stay:&quot;unknown&quot;,extra:&quot;如果有辦，我需要先登記嗎？&quot;,tip:&quot;先問清楚今年有沒有辦，再問資格。&quot;},
+ {name:&quot;幫爸媽問&quot;,who:&quot;parents&quot;,stay:&quot;unknown&quot;,extra:&quot;家人可以代為詢問或代辦嗎？要帶什麼證明？&quot;,tip:&quot;先確認爸媽的戶籍在哪個鄉鎮，就問那裡的公所。&quot;},
+ {name:&quot;剛遷戶籍&quot;,who:&quot;me&quot;,stay:&quot;short&quot;,extra:&quot;設籍要滿多久才算？從哪一天開始算？&quot;,tip:&quot;公館鄉的例子要求事故發生時設籍滿半年。你那裡的規定要問公所。&quot;},
+ {name:&quot;已經出意外&quot;,who:&quot;me&quot;,stay:&quot;unknown&quot;,extra:&quot;事故發生那天有沒有保單生效？還能申請嗎？&quot;,tip:&quot;先問事故當天有沒有保障，再問文件和期限。&quot;},
+ {name:&quot;有勞保農保&quot;,who:&quot;me&quot;,stay:&quot;unknown&quot;,extra:&quot;已經有勞保、農保或其他社會保險，還能被保嗎？&quot;,tip:&quot;屏東三地門鄉的例子，有軍公教保、勞保、農保或漁保就不在對象內。&quot;},
+ {name:&quot;長輩年紀大&quot;,who:&quot;elder&quot;,stay:&quot;unknown&quot;,extra:&quot;承保年齡有沒有上限？超過的人怎麼處理？&quot;,tip:&quot;彰化福興鄉的提案提到，有鄰長超過承保年齡上限。一定要問年齡限制。&quot;},
+ {name:&quot;聽說流標了&quot;,who:&quot;me&quot;,stay:&quot;unknown&quot;,extra:&quot;保險招標有沒有決標？如果流標，目前有沒有保障？&quot;,tip:&quot;公所編了預算，不等於保單已經生效。&quot;}
+];
+
+var items=[
+ {title:&quot;有沒有辦&quot;,ref:&quot;公館鄉的例子：公所每年替符合資格的人投保。&quot;},
+ {title:&quot;誰符合資格&quot;,ref:&quot;公館鄉的例子：事故發生時設籍滿半年。&quot;},
+ {title:&quot;保什麼&quot;,ref:&quot;三地門鄉的例子：保意外身故和失能，身故給付 30 萬元。&quot;},
+ {title:&quot;怎麼申請&quot;,ref:&quot;這次查到的資料沒有寫申請方式，請直接問公所。&quot;}
+];
+
+var subjects={me:&quot;我&quot;,parents:&quot;我爸媽&quot;,elder:&quot;家中長輩&quot;};
+var active=0;
+var token=0;
+
+function town(){
+  var t=$(&quot;town&quot;).value.trim().replace(/公所$/,&quot;&quot;);
+  return t||&quot;我們鄉鎮&quot;;
+}
+function questions(){
+  var s=subjects[$(&quot;who&quot;).value];
+  return [
+    town()+&quot;公所今年有沒有幫居民投保團體意外險？現在有保單生效嗎？&quot;,
+    s+&quot;符不符合資格？要設籍多久？有沒有年齡上限或排除條件？&quot;,
+    &quot;保障哪些情況？保額多少？只保意外身故嗎？&quot;,
+    &quot;出事後怎麼申請？要準備什麼文件、找誰辦、有沒有期限？&quot;
+  ];
+}
+function intro(){
+  var s=subjects[$(&quot;who&quot;).value];
+  var way=$(&quot;way&quot;).value;
+  var hello=way===&quot;phone&quot;?&quot;您好，我打電話來詢問意外險的事。&quot;:way===&quot;desk&quot;?&quot;您好，我想在櫃台詢問意外險的事。&quot;:&quot;您好，想用訊息詢問意外險的事，麻煩回覆下列問題，謝謝。&quot;;
+  var st=$(&quot;stay&quot;).value;
+  var stay=st===&quot;short&quot;?s+&quot;在這裡設籍未滿半年。&quot;:st===&quot;long&quot;?s+&quot;在這裡設籍滿半年以上。&quot;:&quot;我不確定&quot;+s+&quot;設籍多久。&quot;;
+  return hello+&quot;\n&quot;+(s===&quot;我&quot;?&quot;我想幫自己問。&quot;:&quot;我想幫&quot;+s+&quot;問。&quot;)+stay;
+}
+function tipText(){
+  if(active&gt;=0)return presets[active].tip;
+  var st=$(&quot;stay&quot;).value;
+  if(st===&quot;short&quot;)return &quot;公館鄉的例子要求事故發生時設籍滿半年。你那裡的規定要問公所。&quot;;
+  if(st===&quot;long&quot;)return &quot;設籍時間只是條件之一，有沒有辦和其他資格仍要問公所。&quot;;
+  return &quot;先問公所有沒有辦，再確認設籍時間和其他資格。&quot;;
+}
+function fit(el){
+  el.style.height=&quot;auto&quot;;
+  el.style.height=(el.scrollHeight+4)+&quot;px&quot;;
+}
+function resetCopy(){
+  token++;
+  [[&quot;copyList&quot;,&quot;msgList&quot;,&quot;複製詢問清單&quot;],[&quot;copyNotes&quot;,&quot;msgNotes&quot;,&quot;複製我記下的答案&quot;]].forEach(function(c){
+    var b=$(c[0]);
+    b.classList.remove(&quot;ok&quot;,&quot;bad&quot;);
+    b.textContent=c[2];
+    $(c[1]).textContent=&quot;&quot;;
+  });
+}
+function notesText(){
+  var qs=questions();
+  return &quot;公所保險詢問清單：我記下的答案\n&quot;+items.map(function(it,i){
+    var done=$(&quot;c&quot;+i).checked;
+    var a=$(&quot;a&quot;+i).value.trim();
+    return &quot;\n&quot;+(done?&quot;☑ &quot;:&quot;☐ &quot;)+it.title+&quot;\n問題：&quot;+qs[i]+&quot;\n回答：&quot;+(a||&quot;還沒記&quot;);
+  }).join(&quot;\n&quot;);
+}
+function render(){
+  var qs=questions();
+  var text=&quot;公所保險詢問清單\n\n&quot;+intro()+&quot;\n&quot;;
+  items.forEach(function(it,i){
+    text+=&quot;\n☐ &quot;+it.title+&quot;\n&quot;+qs[i]+&quot;\n&quot;;
+    $(&quot;q&quot;+i).textContent=qs[i];
+  });
+  if(active&gt;=0)text+=&quot;\n另外想問\n&quot;+presets[active].extra;
+  $(&quot;out&quot;).value=text;
+  $(&quot;tip&quot;).textContent=tipText();
+  Array.prototype.forEach.call($(&quot;chips&quot;).children,function(b,i){
+    b.setAttribute(&quot;aria-pressed&quot;,i===active?&quot;true&quot;:&quot;false&quot;);
+  });
+  fit($(&quot;out&quot;));
+  if(!$(&quot;notes&quot;).hidden){$(&quot;notes&quot;).value=notesText();fit($(&quot;notes&quot;));}
+}
+function progress(){
+  var n=0;
+  items.forEach(function(it,i){
+    var on=$(&quot;c&quot;+i).checked;
+    if(on)n++;
+    $(&quot;box&quot;+i).classList.toggle(&quot;done&quot;,on);
+  });
+  $(&quot;count&quot;).textContent=n===items.length?&quot;四項都問到了&quot;:&quot;已問到 &quot;+n+&quot; 項，還有 &quot;+(items.length-n)+&quot; 項&quot;;
+  $(&quot;fill&quot;).style.width=(n/items.length*100)+&quot;%&quot;;
+}
+function change(){resetCopy();render();}
+
+presets.forEach(function(p,i){
+  var b=document.createElement(&quot;button&quot;);
+  b.type=&quot;button&quot;;
+  b.className=&quot;chip&quot;;
+  b.textContent=p.name;
+  b.addEventListener(&quot;click&quot;,function(){
+    active=i;
+    $(&quot;who&quot;).value=p.who;
+    $(&quot;stay&quot;).value=p.stay;
+    change();
+  });
+  $(&quot;chips&quot;).appendChild(b);
+});
+
+items.forEach(function(it,i){
+  var box=document.createElement(&quot;div&quot;);
+  box.className=&quot;item&quot;;
+  box.id=&quot;box&quot;+i;
+  box.innerHTML=&#x27;&lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;c&#x27;+i+&#x27;&quot; autocomplete=&quot;off&quot;&gt;&lt;span&gt;&#x27;+it.title+&#x27;&lt;/span&gt;&lt;/label&gt;&lt;p class=&quot;q&quot; id=&quot;q&#x27;+i+&#x27;&quot;&gt;&lt;/p&gt;&lt;p class=&quot;ref&quot;&gt;&#x27;+it.ref+&#x27;&lt;/p&gt;&lt;input type=&quot;text&quot; id=&quot;a&#x27;+i+&#x27;&quot; aria-label=&quot;&#x27;+it.title+&#x27;的回答&quot; placeholder=&quot;記下公所怎麼說&quot; autocomplete=&quot;off&quot;&gt;&#x27;;
+  $(&quot;items&quot;).appendChild(box);
+  $(&quot;c&quot;+i).addEventListener(&quot;change&quot;,function(){progress();change();});
+  $(&quot;a&quot;+i).addEventListener(&quot;input&quot;,change);
+});
+
+[&quot;who&quot;,&quot;stay&quot;].forEach(function(id){
+  $(id).addEventListener(&quot;change&quot;,function(){
+    if(active&gt;=0&amp;&amp;(presets[active].who!==$(&quot;who&quot;).value||presets[active].stay!==$(&quot;stay&quot;).value))active=-1;
+    change();
+  });
+});
+$(&quot;way&quot;).addEventListener(&quot;change&quot;,change);
+$(&quot;town&quot;).addEventListener(&quot;input&quot;,change);
+
+function copy(area,btn,msg){
+  resetCopy();
+  var mine=token;
+  function done(ok){
+    if(mine!==token)return;
+    btn.classList.add(ok?&quot;ok&quot;:&quot;bad&quot;);
+    btn.textContent=ok?&quot;已複製&quot;:&quot;複製失敗&quot;;
+    if(!ok){
+      msg.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;
+      area.focus();
+      area.select();
+      area.setSelectionRange(0,area.value.length);
+    }
+  }
+  function fallback(){
+    if(mine!==token)return;
+    var ok=false;
+    area.focus();
+    area.select();
+    area.setSelectionRange(0,area.value.length);
+    try{ok=document.execCommand(&quot;copy&quot;);}catch(e){ok=false;}
+    if(ok){area.blur();window.getSelection().removeAllRanges();}
+    done(ok);
+  }
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+    try{navigator.clipboard.writeText(area.value).then(function(){done(true);},fallback);}
+    catch(e){fallback();}
+  }else fallback();
+}
+$(&quot;copyList&quot;).addEventListener(&quot;click&quot;,function(){copy($(&quot;out&quot;),this,$(&quot;msgList&quot;));});
+$(&quot;copyNotes&quot;).addEventListener(&quot;click&quot;,function(){
+  var n=$(&quot;notes&quot;);
+  n.hidden=false;
+  n.value=notesText();
+  fit(n);
+  copy(n,this,$(&quot;msgNotes&quot;));
+});
+window.addEventListener(&quot;resize&quot;,function(){fit($(&quot;out&quot;));if(!$(&quot;notes&quot;).hidden)fit($(&quot;notes&quot;));});
+
+render();
+progress();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&amp;fn=NAI-1-71376093.xml" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
