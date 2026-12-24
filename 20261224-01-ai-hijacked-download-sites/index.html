@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>下載前安全檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="下載前安全檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;下載前安全檢查表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#eef1f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;padding:24px 14px 40px;overflow-wrap:break-word}
+main{max-width:640px;margin:0 auto}
+h1{font-size:30px;line-height:1.3;letter-spacing:.5px}
+h1 span{color:#ffe14a}
+h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+.lead{color:#c3cad8;margin-top:10px}
+.card{background:#131824;border:1px solid #252d40;border-radius:16px;padding:16px;margin-top:16px}
+.num{display:inline-block;background:#ffe14a;color:#111;border-radius:8px;padding:0 9px;margin-right:8px;font-size:15px;font-weight:700}
+.hint{color:#aab3c5;font-size:15px;margin-bottom:12px}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid #303a52;background:#1a2132;padding:8px 10px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.scen button[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2b2814;color:#ffe14a;font-weight:700}
+.field{margin-top:12px}
+.field label{display:block;font-size:15px;color:#aab3c5;margin-bottom:4px}
+select{width:100%;min-height:48px;font-size:16px;font-family:inherit;background-color:#0e121c;color:#eef1f7;border:1px solid #303a52;border-radius:12px;padding-left:12px}
+.verdict{border-width:2px}
+.verdict strong{display:block;font-size:21px;line-height:1.4}
+.verdict p{margin-top:4px;font-size:15px}
+.red{border-color:#fb6a5b}.red strong{color:#ff8a7d}
+.amber{border-color:#ffb020}.amber strong{color:#ffc04d}
+.green{border-color:#22c55e}.green strong{color:#4ade80}
+.bar{height:10px;background:#252d40;border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.count{font-size:15px;color:#aab3c5;margin-top:6px}
+.item{border:1px solid #2b344a;border-radius:14px;padding:12px;margin-top:10px;background:#0f1420}
+.item.ok{border-color:#22c55e}
+.item.bad{border-color:#fb6a5b;background:#221317}
+.item label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
+.item input{flex:0 0 26px;width:26px;height:26px;margin-top:2px;accent-color:#22c55e}
+.item label span{flex:1;min-width:0;font-weight:700}
+.item p{font-size:15px;color:#aab3c5;margin:4px 0 8px}
+.tag{display:inline-block;font-size:13px;color:#38bdf8;border:1px solid #27516a;border-radius:6px;padding:0 7px;margin-bottom:6px}
+.flag{min-height:44px;font-size:15px;background:transparent}
+.bad .flag{border-color:#fb6a5b;color:#ff8a7d;font-weight:700}
+.sticky{background:#ffe14a;color:#171400;border-radius:4px;padding:14px 16px;margin:18px 4px 2px;transform:rotate(-1.2deg);box-shadow:0 8px 20px rgba(0,0,0,.45);font-weight:700}
+.wide{width:100%;margin-top:10px}
+.primary{background:#ffe14a;border-color:#ffe14a;color:#111;font-weight:700}
+.ghost{background:transparent;border-color:#48536f}
+button.done{background:#22c55e;border-color:#22c55e;color:#06210f;font-weight:700}
+button.fail{background:#3a1d12;border-color:#ff8a3d;color:#ffab73;font-weight:700}
+.boxwrap{position:relative;margin-top:12px}
+textarea{display:block;width:100%;height:190px;resize:none;background:#090c13;color:#d7dded;border:1px solid #303a52;border-radius:12px;padding:12px 12px 36px;font:15px/1.6 inherit}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:46px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,#090c13 75%);display:flex;align-items:flex-end;justify-content:center;font-size:13px;color:#38bdf8;padding-bottom:4px;pointer-events:none}
+.fade[hidden]{display:none}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sites span{font-size:15px;border:1px dashed #fb6a5b;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.clue{border-left:3px solid #38bdf8;padding-left:12px;margin-top:12px;font-size:15px;color:#c3cad8}
+.nw{white-space:nowrap}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;下載前&lt;span&gt;安全檢查表&lt;/span&gt;&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;網站是真的，下載按鈕也可能被換掉。照 3 步做：① 選你的情境，② 逐項核對打勾，③ 複製核對結果。第 2 步起，要看檔案的項目得在下載檔案的那台電腦上做。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;1&lt;/span&gt;選你的情境&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;手機可以先看清單。第 2 步看檔案要用電腦，手機上打的勾不會帶到電腦。&lt;/p&gt;
+  &lt;div class=&quot;scen&quot; id=&quot;scen&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;source&quot;&gt;檔案從哪裡來&lt;/label&gt;
+    &lt;select id=&quot;source&quot;&gt;
+      &lt;option value=&quot;maker&quot;&gt;原廠網站&lt;/option&gt;
+      &lt;option value=&quot;site&quot;&gt;第三方下載站&lt;/option&gt;
+      &lt;option value=&quot;link&quot;&gt;別人傳的連結&lt;/option&gt;
+      &lt;option value=&quot;unsure&quot;&gt;我不確定&lt;/option&gt;
+    &lt;/select&gt;&lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;stage&quot;&gt;你做到哪裡了&lt;/label&gt;
+    &lt;select id=&quot;stage&quot;&gt;
+      &lt;option value=&quot;before&quot;&gt;還沒下載&lt;/option&gt;
+      &lt;option value=&quot;got&quot;&gt;下載了還沒開&lt;/option&gt;
+      &lt;option value=&quot;ran&quot;&gt;已經打開了&lt;/option&gt;
+    &lt;/select&gt;&lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;warn&quot;&gt;有沒有跳出警告&lt;/label&gt;
+    &lt;select id=&quot;warn&quot;&gt;
+      &lt;option value=&quot;none&quot;&gt;沒看到警告&lt;/option&gt;
+      &lt;option value=&quot;win&quot;&gt;Windows 警告&lt;/option&gt;
+      &lt;option value=&quot;av&quot;&gt;防毒警告&lt;/option&gt;
+    &lt;/select&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card verdict&quot; id=&quot;verdict&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;strong id=&quot;vTitle&quot;&gt;&lt;/strong&gt;
+  &lt;p id=&quot;vText&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;barFill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;div class=&quot;count&quot; id=&quot;count&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;逐項核對打勾&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;做到了就打勾。發現怪怪的，按「這項不對勁」。&lt;/p&gt;
+  &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wide ghost&quot; id=&quot;clear&quot;&gt;清除全部勾選&lt;/button&gt;
+  &lt;div class=&quot;sticky&quot;&gt;影片底下留言「巴斯」，就傳這份檢查表給你&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;複製核對結果&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;可以貼到記事本留底，或傳給懂電腦的朋友幫你看。&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wide primary&quot; id=&quot;copyAll&quot;&gt;複製核對結果&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;wide ghost&quot; id=&quot;copyTodo&quot;&gt;只複製還沒過的項目&lt;/button&gt;
+  &lt;div class=&quot;boxwrap&quot;&gt;
+    &lt;textarea id=&quot;out&quot; readonly aria-label=&quot;要複製的文字&quot;&gt;&lt;/textarea&gt;
+    &lt;div class=&quot;fade&quot; id=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;線索板：這次發生什麼事&lt;/h2&gt;
+  &lt;p class=&quot;hint&quot;&gt;整理自 2026-12-23 的 &lt;span class=&quot;nw&quot;&gt;The Hacker News&lt;/span&gt; 等報導，原始研究是資安公司 &lt;span class=&quot;nw&quot;&gt;Censys&lt;/span&gt;。&lt;/p&gt;
+  &lt;p&gt;這 5 個下載站的下載連結，被換成攻擊者的 &lt;span class=&quot;nw&quot;&gt;Windows&lt;/span&gt; 執行檔：&lt;/p&gt;
+  &lt;div class=&quot;sites&quot;&gt;&lt;span&gt;Vimm&#x27;s Lair&lt;/span&gt;&lt;span&gt;MyRealGames&lt;/span&gt;&lt;span&gt;Ziperto&lt;/span&gt;&lt;span&gt;Windows10Download&lt;/span&gt;&lt;span&gt;ETS2World&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;clue&quot;&gt;惡意程式被描述為遠端控制程式。&lt;/div&gt;
+  &lt;div class=&quot;clue&quot;&gt;攻擊者用俄文短指令指揮 AI 代理。AI 代理就是聽人下令做事的程式。&lt;/div&gt;
+  &lt;div class=&quot;clue&quot;&gt;攻擊者的伺服器沒鎖好，外流 3 千多個檔案，裡面有 AI 代理的工作紀錄。伺服器就是放檔案的電腦。&lt;/div&gt;
+  &lt;div class=&quot;clue&quot;&gt;有來源寫活動期間是 12/20 到 12/22，但只有單一來源。別只靠日期判斷自己有沒有中。&lt;/div&gt;
+  &lt;div class=&quot;clue&quot;&gt;網站是怎麼被攻進去的，這份整理沒有查到。名單以外的網站也不代表一定安全。&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+function $(id){return document.getElementById(id);}
+var SCEN=[
+ {name:&quot;抓遊戲模組&quot;,kind:&quot;game&quot;,source:&quot;site&quot;,stage:&quot;before&quot;},
+ {name:&quot;抓 ROM 遊戲檔&quot;,kind:&quot;game&quot;,source:&quot;site&quot;,stage:&quot;before&quot;},
+ {name:&quot;裝免費軟體&quot;,kind:&quot;soft&quot;,source:&quot;unsure&quot;,stage:&quot;before&quot;},
+ {name:&quot;收到別人傳的檔&quot;,kind:&quot;soft&quot;,source:&quot;link&quot;,stage:&quot;got&quot;},
+ {name:&quot;剛下載還沒開&quot;,kind:&quot;soft&quot;,source:&quot;unsure&quot;,stage:&quot;got&quot;},
+ {name:&quot;糟糕已經點開&quot;,kind:&quot;soft&quot;,source:&quot;unsure&quot;,stage:&quot;ran&quot;}
+];
+var state={scen:2,kind:&quot;soft&quot;};
+var marks={};
+var items=[];
+var seq=0;
+
+function buildItems(){
+  var src=$(&quot;source&quot;).value, stage=$(&quot;stage&quot;).value, warn=$(&quot;warn&quot;).value, list=[];
+  function add(id,title,desc,tag){list.push({id:id,title:title,desc:desc,tag:tag||&quot;&quot;});}
+  if(stage===&quot;ran&quot;){
+    add(&quot;net&quot;,&quot;先讓這台電腦斷網&quot;,&quot;拔掉網路線，或關掉 Wi-Fi。遠端控制程式要靠網路連線。&quot;,&quot;馬上做&quot;);
+    add(&quot;scan&quot;,&quot;用防毒做完整掃描&quot;,&quot;防毒保持開著。掃過沒事，也不等於保證安全。&quot;,&quot;這台電腦&quot;);
+    add(&quot;pw&quot;,&quot;換掉重要帳號的密碼&quot;,&quot;用另一台沒問題的裝置改。先改信箱、網銀和遊戲帳號。&quot;,&quot;另一台裝置&quot;);
+    add(&quot;2fa&quot;,&quot;打開兩步驟驗證&quot;,&quot;順便登出帳號裡其他不認得的裝置。&quot;,&quot;另一台裝置&quot;);
+    add(&quot;nolog&quot;,&quot;這台電腦暫停登入帳號&quot;,&quot;確認乾淨以前，不要在上面付款或輸入密碼。&quot;);
+    add(&quot;note&quot;,&quot;記下檔名、網站和時間&quot;,&quot;找人幫忙時會用到。&quot;);
+    add(&quot;help&quot;,&quot;請懂電腦的人檢查&quot;,&quot;無法確認乾淨時，討論是否重灌系統。&quot;);
+    return list;
+  }
+  var later=stage===&quot;before&quot;?&quot;下載後做&quot;:&quot;用電腦看&quot;;
+  if(src===&quot;maker&quot;) add(&quot;src-maker&quot;,&quot;確認這真的是原廠網站&quot;,&quot;原廠就是做這個軟體或遊戲的人。仔細看網址拼字，別點到廣告或仿冒頁。&quot;,&quot;核對來源&quot;);
+  if(src===&quot;site&quot;) add(&quot;src-site&quot;,&quot;先找過原廠網站&quot;,&quot;原廠就是做這個東西的人。原廠有提供，就改去原廠下載。&quot;,&quot;核對來源&quot;);
+  if(src===&quot;link&quot;) add(&quot;src-link&quot;,&quot;不靠傳來的連結，自己找原廠&quot;,&quot;問對方是不是本人傳的，再自己去原廠網站下載。&quot;,&quot;核對來源&quot;);
+  if(src===&quot;unsure&quot;) add(&quot;src-unsure&quot;,&quot;查清楚誰做的、原廠在哪&quot;,&quot;原廠就是做這個東西的人。查不到是誰做的，就先不要下載或開啟。&quot;,&quot;核對來源&quot;);
+  add(&quot;trust&quot;,&quot;沒有因為網站眼熟就放心&quot;,&quot;常去的真網站，下載連結也可能被換掉。&quot;,&quot;核對來源&quot;);
+  if(state.kind===&quot;game&quot;) add(&quot;ext-game&quot;,&quot;拿到的不是意外的執行檔&quot;,&quot;看檔名最後的字尾。想抓遊戲檔或模組，卻拿到 .exe 或 .msi，先別開。&quot;,later);
+  else add(&quot;ext-soft&quot;,&quot;檔名和類型跟預期一樣&quot;,&quot;看檔名最後的字尾。以為是文件或圖片，卻是 .exe 這類執行檔，先別開。&quot;,later);
+  add(&quot;sig&quot;,&quot;看過執行檔的數位簽章&quot;,&quot;數位簽章是發行者的身分章。在檔案上按右鍵，選「內容」，找「數位簽章」分頁。沒有分頁或名稱對不上，先別開。有簽章也不保證安全。&quot;,later);
+  if(warn===&quot;win&quot;) add(&quot;win-yes&quot;,&quot;沒有按下「仍要執行」&quot;,&quot;Windows 跳警告就停手。把畫面上的檔名和發行者記下來。&quot;,&quot;核對警告&quot;);
+  else add(&quot;win&quot;,&quot;Windows 警告保持開啟&quot;,&quot;看到警告就停下來，不要急著按過去。&quot;,&quot;核對警告&quot;);
+  if(warn===&quot;av&quot;) add(&quot;av-yes&quot;,&quot;沒有放行防毒擋下的檔案&quot;,&quot;不要加進例外清單。讓防毒隔離或刪除它。&quot;,&quot;核對警告&quot;);
+  else add(&quot;av&quot;,&quot;防毒軟體保持開啟&quot;,&quot;網頁或安裝說明要你關防毒，就停手。&quot;,&quot;核對警告&quot;);
+  if(stage===&quot;got&quot;) add(&quot;scan-file&quot;,&quot;開啟前先用防毒掃這個檔案&quot;,&quot;掃過沒事，也不等於保證安全。&quot;,&quot;用電腦做&quot;);
+  return list;
+}
+
+function mk(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined){
+    String(text).split(/(\.exe|\.msi|Windows|Wi-Fi)/).forEach(function(part,i){
+      if(!part)return;
+      if(i%2){var s=document.createElement(&quot;span&quot;);s.className=&quot;nw&quot;;s.textContent=part;e.appendChild(s);}
+      else e.appendChild(document.createTextNode(part));
+    });
+  }
+  return e;
+}
+function key(it){return it.id;}
+
+function renderList(){
+  items=buildItems();
+  var box=$(&quot;list&quot;);box.textContent=&quot;&quot;;
+  items.forEach(function(it){
+    var m=marks[key(it)];
+    var d=mk(&quot;div&quot;,&quot;item&quot;+(m===&quot;ok&quot;?&quot; ok&quot;:m===&quot;bad&quot;?&quot; bad&quot;:&quot;&quot;));
+    if(it.tag)d.appendChild(mk(&quot;div&quot;,&quot;tag&quot;,it.tag));
+    var lab=mk(&quot;label&quot;);
+    var cb=document.createElement(&quot;input&quot;);cb.type=&quot;checkbox&quot;;cb.checked=m===&quot;ok&quot;;
+    lab.appendChild(cb);lab.appendChild(mk(&quot;span&quot;,&quot;&quot;,it.title));
+    d.appendChild(lab);d.appendChild(mk(&quot;p&quot;,&quot;&quot;,it.desc));
+    var flag=mk(&quot;button&quot;,&quot;flag&quot;,m===&quot;bad&quot;?&quot;已標記不對勁，按此取消&quot;:&quot;這項不對勁&quot;);
+    flag.type=&quot;button&quot;;
+    if($(&quot;stage&quot;).value!==&quot;ran&quot;)d.appendChild(flag);
+    cb.addEventListener(&quot;change&quot;,function(){
+      marks[key(it)]=cb.checked?&quot;ok&quot;:&quot;&quot;;
+      d.className=&quot;item&quot;+(cb.checked?&quot; ok&quot;:&quot;&quot;);
+      if($(&quot;stage&quot;).value!==&quot;ran&quot;)flag.textContent=&quot;這項不對勁&quot;;
+      update();
+    });
+    flag.addEventListener(&quot;click&quot;,function(){
+      var bad=marks[key(it)]!==&quot;bad&quot;;
+      marks[key(it)]=bad?&quot;bad&quot;:&quot;&quot;;
+      cb.checked=false;
+      d.className=&quot;item&quot;+(bad?&quot; bad&quot;:&quot;&quot;);
+      flag.textContent=bad?&quot;已標記不對勁，按此取消&quot;:&quot;這項不對勁&quot;;
+      update();
+    });
+    box.appendChild(d);
+  });
+}
+
+function tally(){
+  var ok=0,bad=0;
+  items.forEach(function(it){if(marks[key(it)]===&quot;ok&quot;)ok++;if(marks[key(it)]===&quot;bad&quot;)bad++;});
+  return {ok:ok,bad:bad,all:items.length};
+}
+function verdict(){
+  var t=tally(), stage=$(&quot;stage&quot;).value, warn=$(&quot;warn&quot;).value;
+  if(stage===&quot;ran&quot;){
+    if(t.ok===t.all)return [&quot;amber&quot;,&quot;急救步驟做完了&quot;,&quot;這仍不代表電腦乾淨。請持續留意帳號的登入紀錄。&quot;];
+    return [&quot;red&quot;,&quot;先斷網，再照清單處理&quot;,&quot;檔案已經打開，不要等到出現怪事才動作。&quot;];
+  }
+  if(warn!==&quot;none&quot;)return [&quot;red&quot;,&quot;有警告，先不要開&quot;,&quot;警告不要按掉，防毒和 Windows 保護都保持開啟。&quot;];
+  if(t.bad)return [&quot;red&quot;,&quot;停，有 &quot;+t.bad+&quot; 項不對勁&quot;,stage===&quot;before&quot;?&quot;先不要下載，換到原廠網站確認。&quot;:&quot;先不要開這個檔案，找懂電腦的人確認。&quot;];
+  if(t.ok===t.all)return [&quot;green&quot;,&quot;清單都核對過了&quot;,&quot;風險有先檢查，但不代表保證安全。跳出警告就立刻停手。&quot;];
+  return [&quot;amber&quot;,&quot;還不能放心開&quot;,&quot;還有 &quot;+(t.all-t.ok)+&quot; 項沒核對，做完再決定。&quot;];
+}
+
+function pick(id){var s=$(id);return s.options[s.selectedIndex].text;}
+function compose(todoOnly){
+  var v=verdict();
+  var lines=[&quot;【下載前安全檢查表】&quot;];
+  if(state.scen&gt;=0)lines.push(&quot;情境：&quot;+SCEN[state.scen].name);
+  lines.push(&quot;來源：&quot;+pick(&quot;source&quot;),&quot;進度：&quot;+pick(&quot;stage&quot;),&quot;警告：&quot;+pick(&quot;warn&quot;),&quot;結果：&quot;+v[1],&quot;&quot;);
+  var n=0;
+  items.forEach(function(it){
+    var m=marks[key(it)];
+    if(todoOnly&amp;&amp;m===&quot;ok&quot;)return;
+    n++;
+    lines.push((m===&quot;ok&quot;?&quot;☑ &quot;:m===&quot;bad&quot;?&quot;✗ 不對勁：&quot;:&quot;☐ &quot;)+it.title);
+    lines.push(&quot;　&quot;+it.desc);
+  });
+  if(todoOnly&amp;&amp;!n)lines.push(&quot;清單上的項目都打勾了。&quot;);
+  lines.push(&quot;&quot;,&quot;提醒：打勾完成不代表保證安全。&quot;);
+  return lines.join(&quot;\n&quot;);
+}
+
+function fade(){
+  var o=$(&quot;out&quot;);
+  $(&quot;fade&quot;).hidden=!(o.scrollHeight-o.clientHeight-o.scrollTop&gt;4);
+}
+var LABELS={copyAll:&quot;複製核對結果&quot;,copyTodo:&quot;只複製還沒過的項目&quot;};
+var BASE={copyAll:&quot;wide primary&quot;,copyTodo:&quot;wide ghost&quot;};
+function resetCopy(){
+  seq++;
+  Object.keys(LABELS).forEach(function(id){$(id).textContent=LABELS[id];$(id).className=BASE[id];});
+}
+function update(){
+  var v=verdict(), t=tally();
+  $(&quot;verdict&quot;).className=&quot;card verdict &quot;+v[0];
+  $(&quot;vTitle&quot;).textContent=v[1];
+  $(&quot;vText&quot;).textContent=v[2];
+  $(&quot;barFill&quot;).style.width=(t.all?t.ok/t.all*100:0)+&quot;%&quot;;
+  $(&quot;count&quot;).textContent=&quot;這張清單已打勾 &quot;+t.ok+&quot; / &quot;+t.all+&quot; 項&quot;;
+  resetCopy();
+  $(&quot;out&quot;).value=compose(false);
+  $(&quot;out&quot;).scrollTop=0;
+  fade();
+}
+
+function select(){
+  var o=$(&quot;out&quot;);
+  o.focus({preventScroll:true});o.select();o.setSelectionRange(0,o.value.length);
+}
+function copy(id){
+  resetCopy();
+  var mine=seq, btn=$(id), text=compose(id===&quot;copyTodo&quot;);
+  $(&quot;out&quot;).value=text;$(&quot;out&quot;).scrollTop=0;fade();
+  function good(){if(mine!==seq)return;btn.textContent=&quot;已複製&quot;;btn.className=&quot;wide done&quot;;}
+  function fallback(){
+    if(mine!==seq)return;
+    var done=false;
+    select();
+    try{done=document.execCommand(&quot;copy&quot;);}catch(e){done=false;}
+    if(done){good();return;}
+    btn.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;btn.className=&quot;wide fail&quot;;
+    select();
+  }
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+    try{navigator.clipboard.writeText(text).then(good,fallback);}catch(e){fallback();}
+  }else fallback();
+}
+
+function paintScen(){
+  Array.prototype.forEach.call($(&quot;scen&quot;).children,function(b,i){b.setAttribute(&quot;aria-pressed&quot;,i===state.scen?&quot;true&quot;:&quot;false&quot;);});
+}
+function apply(i){
+  var s=SCEN[i];
+  state.scen=i;state.kind=s.kind;marks={};
+  $(&quot;source&quot;).value=s.source;$(&quot;stage&quot;).value=s.stage;$(&quot;warn&quot;).value=&quot;none&quot;;
+  paintScen();renderList();update();
+}
+SCEN.forEach(function(s,i){
+  var b=mk(&quot;button&quot;,&quot;&quot;,s.name);b.type=&quot;button&quot;;
+  b.addEventListener(&quot;click&quot;,function(){apply(i);});
+  $(&quot;scen&quot;).appendChild(b);
+});
+[&quot;source&quot;,&quot;stage&quot;,&quot;warn&quot;].forEach(function(id){
+  $(id).addEventListener(&quot;change&quot;,function(){
+    state.scen=-1;paintScen();renderList();update();
+  });
+});
+$(&quot;clear&quot;).addEventListener(&quot;click&quot;,function(){marks={};renderList();update();});
+$(&quot;copyAll&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;copyAll&quot;);});
+$(&quot;copyTodo&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;copyTodo&quot;);});
+$(&quot;out&quot;).addEventListener(&quot;scroll&quot;,fade);
+window.addEventListener(&quot;resize&quot;,fade);
+apply(2);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
