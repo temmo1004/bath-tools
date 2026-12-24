@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>爸媽感測檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="爸媽感測檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;爸媽感測檢查表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;overflow-wrap:break-word}
+main{max-width:640px;margin:0 auto;padding:22px 14px 40px}
+h1{font-size:30px;line-height:1.25;color:#ffe14a;letter-spacing:.5px}
+h2{font-size:18px;margin-bottom:10px;line-height:1.4}
+h3{font-size:16px;margin-bottom:4px}
+p{font-size:15px}
+.lead{margin-top:10px;color:#c5cbd8}
+.nw{white-space:nowrap}
+.card{background:#131824;border:1px solid #252d40;border-radius:16px;padding:16px;margin-top:14px;min-width:0}
+.step{display:inline-block;font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:2px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip{min-height:52px;padding:8px 6px;border-radius:12px;border:1px solid #303950;background:#0f131d;color:#e8ebf2;font-size:15px;font-weight:600}
+.chip[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2710;color:#ffe14a}
+label{display:block;font-size:15px;font-weight:700;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+select{width:100%;min-height:48px;font-size:16px;font-family:inherit}
+.hint{font-size:14px;color:#a7b0c2;margin-top:6px}
+.scale{position:relative;height:88px;margin:4px 0 8px;overflow:hidden}
+.beam{position:absolute;left:8%;right:8%;top:32px;height:4px;background:#38bdf8;border-radius:4px;transition:transform .5s}
+.pan{position:absolute;top:-28px;font-size:14px;font-weight:700;background:#0f131d;border:1px solid #303950;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.pan.l{left:0}.pan.r{right:0}
+.post{position:absolute;left:50%;top:36px;margin-left:-22px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:34px solid #303950}
+.verdict{border-radius:12px;padding:12px 14px;border:1px solid;margin-bottom:12px}
+.verdict strong{display:block;font-size:20px;line-height:1.4;margin-bottom:4px}
+.v-go{border-color:#22c55e;background:#0d2418}.v-go strong{color:#22c55e}
+.v-wait{border-color:#ffe14a;background:#242210}.v-wait strong{color:#ffe14a}
+.v-stop{border-color:#ff7a59;background:#2a1510}.v-stop strong{color:#ff9b80}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0}
+.bar i{display:block;height:10px;border-radius:6px;background:#2a3246}
+.bar i.on{background:#22c55e}
+.count{font-size:14px;color:#a7b0c2;margin-bottom:12px}
+ul{list-style:none}
+li{border-top:1px solid #252d40;padding:10px 0;font-size:15px}
+li b{display:block}
+.pass b{color:#22c55e}.fail b{color:#ffb020}
+.copy{display:block;width:100%;min-height:52px;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:800;line-height:1.5;margin-top:14px}
+.main{background:#ffe14a;border:2px solid #ffe14a;color:#12130a}
+.sub{background:transparent;border:2px solid #38bdf8;color:#38bdf8}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#06210f}
+.copy.bad{background:#ff8a3d;border-color:#ff8a3d;color:#1d0c02}
+.status{font-size:15px;font-weight:700;margin-top:6px;min-height:25px}
+.status.ok{color:#22c55e}.status.bad{color:#ff8a3d}
+textarea{display:block;width:100%;margin-top:4px;padding:12px;border-radius:12px;border:1px solid #303950;background:#0b0e16;color:#dfe4ee;font-family:inherit;font-size:16px;line-height:1.65;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text}
+textarea::selection{background:#38bdf8;color:#06121c}
+.facts li:first-child{border-top:0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;爸媽感測檢查表&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;三步就好：第 1 步選你擔心的情境，第 2 步回答三題檢查表，第 3 步看結果並複製說明給爸媽。手機就能做完。&lt;/p&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;span class=&quot;step&quot;&gt;第 1 步&lt;/span&gt;
+  &lt;h2&gt;你最擔心爸媽哪件事？&lt;/h2&gt;
+  &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;still&quot; aria-pressed=&quot;true&quot;&gt;太久沒動&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;fall&quot; aria-pressed=&quot;false&quot;&gt;怕跌倒&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;bed&quot; aria-pressed=&quot;false&quot;&gt;夜裡下床&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;bath&quot; aria-pressed=&quot;false&quot;&gt;浴室有沒有人&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;breath&quot; aria-pressed=&quot;false&quot;&gt;睡覺時的呼吸&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-k=&quot;here&quot; aria-pressed=&quot;false&quot;&gt;家裡有沒有人&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;hint&quot; id=&quot;needNote&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;span class=&quot;step&quot;&gt;第 2 步&lt;/span&gt;
+  &lt;h2&gt;回答三題檢查表&lt;/h2&gt;
+
+  &lt;label for=&quot;q1&quot;&gt;要不要加裝感測器？&lt;/label&gt;
+  &lt;select id=&quot;q1&quot;&gt;
+    &lt;option value=&quot;unknown&quot;&gt;還沒想好&lt;/option&gt;
+    &lt;option value=&quot;esp&quot;&gt;願意加裝感測器&lt;/option&gt;
+    &lt;option value=&quot;router&quot;&gt;只用家裡路由器&lt;/option&gt;
+    &lt;option value=&quot;laptop&quot;&gt;只用筆電 WiFi&lt;/option&gt;
+    &lt;option value=&quot;no&quot;&gt;不想加裝&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;p class=&quot;hint&quot;&gt;感測器是收訊號的裝置。這個專案用的是 &lt;span class=&quot;nw&quot;&gt;ESP32&lt;/span&gt;，一種低成本的小晶片板。&lt;/p&gt;
+
+  &lt;label for=&quot;q2&quot;&gt;爸媽同不同意？&lt;/label&gt;
+  &lt;select id=&quot;q2&quot;&gt;
+    &lt;option value=&quot;ask&quot;&gt;還沒問&lt;/option&gt;
+    &lt;option value=&quot;yes&quot;&gt;聽懂了，也同意&lt;/option&gt;
+    &lt;option value=&quot;maybe&quot;&gt;有點猶豫&lt;/option&gt;
+    &lt;option value=&quot;no&quot;&gt;不同意&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;p class=&quot;hint&quot;&gt;沒拍到畫面，不代表沒有隱私問題。&lt;/p&gt;
+
+  &lt;label for=&quot;q3&quot;&gt;準確度有沒有人驗證過？&lt;/label&gt;
+  &lt;select id=&quot;q3&quot;&gt;
+    &lt;option value=&quot;none&quot;&gt;還沒查過&lt;/option&gt;
+    &lt;option value=&quot;claim&quot;&gt;只看過專案自述&lt;/option&gt;
+    &lt;option value=&quot;star&quot;&gt;只看到收藏很多&lt;/option&gt;
+    &lt;option value=&quot;found&quot;&gt;找到獨立驗證&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;p class=&quot;hint&quot;&gt;獨立驗證是指作者以外的人實際測過，而且公開方法和結果。&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;span class=&quot;step&quot;&gt;第 3 步&lt;/span&gt;
+  &lt;h2&gt;看結果並複製給爸媽&lt;/h2&gt;
+  &lt;div class=&quot;scale&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;div class=&quot;post&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;beam&quot; id=&quot;beam&quot;&gt;&lt;span class=&quot;pan l&quot;&gt;想放心&lt;/span&gt;&lt;span class=&quot;pan r&quot;&gt;顧隱私&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;verdict&quot; id=&quot;verdict&quot; aria-live=&quot;polite&quot;&gt;&lt;strong id=&quot;vTitle&quot;&gt;&lt;/strong&gt;&lt;p id=&quot;vText&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;p class=&quot;count&quot; id=&quot;count&quot;&gt;&lt;/p&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;copy main&quot; id=&quot;btnParent&quot; data-label=&quot;複製給爸媽的白話說明&quot; data-src=&quot;txtParent&quot; data-status=&quot;stParent&quot;&gt;複製給爸媽的白話說明&lt;/button&gt;
+  &lt;div class=&quot;status&quot; id=&quot;stParent&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+  &lt;textarea id=&quot;txtParent&quot; readonly aria-label=&quot;給爸媽的白話說明&quot;&gt;&lt;/textarea&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;copy sub&quot; id=&quot;btnList&quot; data-label=&quot;複製完整檢查表&quot; data-src=&quot;txtList&quot; data-status=&quot;stList&quot;&gt;複製完整檢查表&lt;/button&gt;
+  &lt;div class=&quot;status&quot; id=&quot;stList&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+  &lt;textarea id=&quot;txtList&quot; readonly aria-label=&quot;完整檢查表&quot;&gt;&lt;/textarea&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+  &lt;h2&gt;決定前要知道的事&lt;/h2&gt;
+  &lt;ul class=&quot;facts&quot;&gt;
+    &lt;li&gt;&lt;b&gt;它是什麼&lt;/b&gt;&lt;span class=&quot;nw&quot;&gt;RuView&lt;/span&gt; 是放在 &lt;span class=&quot;nw&quot;&gt;GitHub&lt;/span&gt; 上的專案。&lt;span class=&quot;nw&quot;&gt;GitHub&lt;/span&gt; 是公開存放程式的網站。&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;它宣稱什麼&lt;/b&gt;讀 &lt;span class=&quot;nw&quot;&gt;WiFi&lt;/span&gt; 訊號被身體干擾的變化，不用影像就能偵測人、呼吸和心跳。&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;穿牆有限制&lt;/b&gt;專案說明列出的穿牆深度約 5 公尺，而且要看訊號狀況。&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;設備差很多&lt;/b&gt;一般筆電只拿得到訊號強弱數值 &lt;span class=&quot;nw&quot;&gt;RSSI&lt;/span&gt;，只能偵測有沒有人在。&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;有人質疑&lt;/b&gt;資安新聞網站 &lt;span class=&quot;nw&quot;&gt;CyberInsider&lt;/span&gt; 報導，有人質疑它宣稱的功能是假的。&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;不是醫療設備&lt;/b&gt;有中文分析認為它是研究型平台，還在測試階段，不適合取代醫療設備。&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+var NEEDS={
+  still:{name:&#x27;太久沒動&#x27;,note:&#x27;專案列出的推論狀態有「長輩異常不動」這一項，這是專案自己的說法。&#x27;,ask:&#x27;太久沒有活動時，我能早一點知道&#x27;},
+  fall:{name:&#x27;怕跌倒&#x27;,note:&#x27;專案列出「跌倒風險升高」的推論狀態。這不等於保證能發現跌倒。&#x27;,ask:&#x27;跌倒風險變高時，我能留意到&#x27;},
+  bed:{name:&#x27;夜裡下床&#x27;,note:&#x27;專案列出「離開床鋪」的推論狀態，這是專案自己的說法。&#x27;,ask:&#x27;夜裡起身下床時，我能知道&#x27;},
+  bath:{name:&#x27;浴室有沒有人&#x27;,note:&#x27;專案列出「浴室有人」的推論狀態。浴室很私密，更要先問過本人。&#x27;,ask:&#x27;浴室裡有人時，系統會知道&#x27;},
+  breath:{name:&#x27;睡覺時的呼吸&#x27;,note:&#x27;專案宣稱能量呼吸和心跳。多準不確定，不能拿來判斷健康。&#x27;,ask:&#x27;睡覺時的呼吸狀況，我能參考&#x27;},
+  here:{name:&#x27;家裡有沒有人&#x27;,note:&#x27;只看有沒有人，是筆電訊號強弱也宣稱做得到的項目。&#x27;,ask:&#x27;家裡有沒有人，我能知道&#x27;}
+};
+var need=&#x27;still&#x27;;
+var q1=document.getElementById(&#x27;q1&#x27;),q2=document.getElementById(&#x27;q2&#x27;),q3=document.getElementById(&#x27;q3&#x27;);
+var chips=document.querySelectorAll(&#x27;.chip&#x27;);
+var copies=document.querySelectorAll(&#x27;.copy&#x27;);
+var areas=document.querySelectorAll(&#x27;textarea&#x27;);
+var seq=0;
+
+function check1(){
+  var v=q1.value;
+  if(v===&#x27;esp&#x27;)return [true,&#x27;願意加裝。這代表家裡會多一個收訊號的裝置。&#x27;];
+  if(v===&#x27;laptop&#x27;){
+    if(need===&#x27;here&#x27;)return [true,&#x27;只看有沒有人，可用筆電訊號試試，但能力有限。&#x27;];
+    return [false,&#x27;筆電只能偵測有沒有人在，做不到你選的這件事。&#x27;];
+  }
+  if(v===&#x27;router&#x27;)return [false,&#x27;光靠路由器不夠，要另外放感測器。&#x27;];
+  if(v===&#x27;no&#x27;)return [false,&#x27;不想加裝感測器，就先不考慮這個做法。&#x27;];
+  return [false,&#x27;還沒決定。光靠路由器不夠，要另外放感測器。&#x27;];
+}
+function check2(){
+  var v=q2.value;
+  if(v===&#x27;yes&#x27;)return [true,&#x27;爸媽聽懂了也同意。之後想停，隨時可以停。&#x27;];
+  if(v===&#x27;maybe&#x27;)return [false,&#x27;爸媽還在猶豫。猶豫不算同意，先不要裝。&#x27;];
+  if(v===&#x27;no&#x27;)return [false,&#x27;爸媽不同意。尊重本人決定，不要偷偷裝。&#x27;];
+  return [false,&#x27;還沒問。沒經同意就監看，是這類技術的隱私風險。&#x27;];
+}
+function check3(){
+  var v=q3.value;
+  if(v===&#x27;found&#x27;)return [true,&#x27;你說找到了。再確認測的是同一種設備和同一個功能。&#x27;];
+  if(v===&#x27;claim&#x27;)return [false,&#x27;專案自述不算驗證。專案也寫部分準度還沒拿真實資料驗。&#x27;];
+  if(v===&#x27;star&#x27;)return [false,&#x27;收藏超過 11 萬是人氣，不代表驗證過。&#x27;];
+  return [false,&#x27;還沒查。目前多準不確定。&#x27;];
+}
+
+function resetCopy(){
+  seq++;
+  for(var i=0;i&lt;copies.length;i++){
+    var b=copies[i],s=document.getElementById(b.getAttribute(&#x27;data-status&#x27;));
+    b.textContent=b.getAttribute(&#x27;data-label&#x27;);
+    b.classList.remove(&#x27;ok&#x27;,&#x27;bad&#x27;);
+    s.textContent=&#x27;&#x27;;
+    s.classList.remove(&#x27;ok&#x27;,&#x27;bad&#x27;);
+  }
+}
+function fit(){
+  for(var i=0;i&lt;areas.length;i++){
+    areas[i].style.height=&#x27;auto&#x27;;
+    areas[i].style.height=(areas[i].scrollHeight+4)+&#x27;px&#x27;;
+  }
+}
+function render(){
+  var n=NEEDS[need],r=[check1(),check2(),check3()];
+  var titles=[&#x27;要不要加裝感測器&#x27;,&#x27;爸媽同不同意&#x27;,&#x27;準確度有沒有人驗證過&#x27;];
+  var pass=0,i;
+  for(i=0;i&lt;3;i++)if(r[i][0])pass++;
+  document.getElementById(&#x27;needNote&#x27;).textContent=n.note;
+
+  var cls,title,text;
+  if(q2.value===&#x27;no&#x27;){cls=&#x27;v-stop&#x27;;title=&#x27;先不要裝&#x27;;text=&#x27;爸媽不同意。改用打電話、約好報平安的方式關心。&#x27;;}
+  else if(q2.value!==&#x27;yes&#x27;){cls=&#x27;v-wait&#x27;;title=&#x27;先跟爸媽談&#x27;;text=&#x27;把下面的白話說明給爸媽看，聽聽他們怎麼想。&#x27;;}
+  else if(!r[0][0]){cls=&#x27;v-wait&#x27;;title=&#x27;設備這關還沒過&#x27;;text=r[0][1];}
+  else if(!r[2][0]){cls=&#x27;v-wait&#x27;;title=&#x27;只能試玩，別當依靠&#x27;;text=&#x27;準確度還沒確認。原本的關心和照顧方式要照常。&#x27;;}
+  else{cls=&#x27;v-go&#x27;;title=&#x27;可以小範圍試試&#x27;;text=&#x27;先說好放哪裡、誰能看、怎麼停。它不能取代醫療設備。&#x27;;}
+  document.getElementById(&#x27;verdict&#x27;).className=&#x27;verdict &#x27;+cls;
+  document.getElementById(&#x27;vTitle&#x27;).textContent=title;
+  document.getElementById(&#x27;vText&#x27;).textContent=text;
+
+  var bars=document.querySelectorAll(&#x27;.bar i&#x27;);
+  for(i=0;i&lt;3;i++)bars[i].className=i&lt;pass?&#x27;on&#x27;:&#x27;&#x27;;
+  document.getElementById(&#x27;count&#x27;).textContent=&#x27;三關目前過了 &#x27;+[&#x27;零&#x27;,&#x27;一&#x27;,&#x27;二&#x27;,&#x27;三&#x27;][pass]+&#x27; 關&#x27;;
+  document.getElementById(&#x27;beam&#x27;).style.transform=&#x27;rotate(&#x27;+((3-pass)*2)+&#x27;deg)&#x27;;
+
+  var list=document.getElementById(&#x27;list&#x27;);
+  list.textContent=&#x27;&#x27;;
+  for(i=0;i&lt;3;i++){
+    var li=document.createElement(&#x27;li&#x27;),b=document.createElement(&#x27;b&#x27;),sp=document.createElement(&#x27;span&#x27;);
+    li.className=r[i][0]?&#x27;pass&#x27;:&#x27;fail&#x27;;
+    b.textContent=(r[i][0]?&#x27;✓ 通過：&#x27;:&#x27;！ 未過：&#x27;)+titles[i];
+    sp.textContent=r[i][1];
+    li.appendChild(b);li.appendChild(sp);list.appendChild(li);
+  }
+
+  var device={
+    esp:&#x27;我們考慮在家裡加裝收訊號的感測器。&#x27;,
+    laptop:&#x27;我們考慮用筆電的 WiFi 訊號，它只能偵測有沒有人在。&#x27;,
+    router:&#x27;光靠家裡的路由器不夠，要另外放收訊號的感測器。&#x27;,
+    no:&#x27;目前不打算加裝感測器，所以先不裝。&#x27;,
+    unknown:&#x27;要不要加裝感測器，我們還沒決定。&#x27;
+  }[q1.value];
+  var verify=q3.value===&#x27;found&#x27;?&#x27;我找到了作者以外的測試，但還要確認是不是同一種設備和功能。&#x27;:&#x27;它準不準，目前還不確定。&#x27;;
+  var end=q2.value===&#x27;no&#x27;?&#x27;你之前說不同意，我尊重你，不會裝。我們可以改用打電話報平安。&#x27;:
+    q2.value===&#x27;yes&#x27;?&#x27;謝謝你同意。之後只要你想停，我們就停。&#x27;:
+    &#x27;你可以說好，也可以說不要。你沒同意，我不會裝。&#x27;;
+
+  document.getElementById(&#x27;txtParent&#x27;).value=
+    &#x27;爸、媽，想跟你們商量一件事。\n\n&#x27;+
+    &#x27;我看到一種用 WiFi 訊號感測的做法，希望做到：&#x27;+n.ask+&#x27;。這是專案的說法。\n\n&#x27;+
+    &#x27;它不用鏡頭、不拍畫面，但還是能知道你在家的一些狀況，所以跟隱私有關。\n\n&#x27;+
+    device+&#x27;\n&#x27;+verify+&#x27;它也不能取代醫療設備。\n\n&#x27;+end;
+
+  var out=&#x27;爸媽感測檢查表\n擔心的事：&#x27;+n.name+&#x27;\n結果：&#x27;+title+&#x27;\n&#x27;;
+  for(i=0;i&lt;3;i++)out+=&#x27;\n&#x27;+(r[i][0]?&#x27;[通過] &#x27;:&#x27;[未過] &#x27;)+titles[i]+&#x27;\n&#x27;+r[i][1]+&#x27;\n&#x27;;
+  out+=&#x27;\n提醒：能力多半是專案自己講的，也有人質疑是假的。&#x27;;
+  document.getElementById(&#x27;txtList&#x27;).value=out;
+  fit();
+}
+
+function selectAll(ta){
+  try{ta.focus({preventScroll:true});}catch(e){}
+  try{ta.select();ta.setSelectionRange(0,ta.value.length);}catch(e){}
+}
+function copy(btn){
+  resetCopy();
+  var my=seq,done=false,timer=null;
+  var ta=document.getElementById(btn.getAttribute(&#x27;data-src&#x27;));
+  var st=document.getElementById(btn.getAttribute(&#x27;data-status&#x27;));
+  function finish(ok){
+    if(done||my!==seq)return;
+    done=true;
+    clearTimeout(timer);
+    var msg=ok?&#x27;已複製&#x27;:&#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;
+    btn.textContent=msg;
+    st.textContent=msg;
+    btn.classList.add(ok?&#x27;ok&#x27;:&#x27;bad&#x27;);
+    st.classList.add(ok?&#x27;ok&#x27;:&#x27;bad&#x27;);
+    if(!ok)selectAll(ta);
+  }
+  function fallback(){
+    if(done||my!==seq)return;
+    var ok=false;
+    try{selectAll(ta);ok=document.execCommand(&#x27;copy&#x27;)===true;}catch(e){ok=false;}
+    finish(ok);
+  }
+  timer=setTimeout(fallback,900);
+  try{
+    if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){finish(true);},fallback);
+    }else{fallback();}
+  }catch(e){fallback();}
+}
+
+function update(){resetCopy();render();}
+Array.prototype.forEach.call(chips,function(c){
+  c.addEventListener(&#x27;click&#x27;,function(){
+    need=c.getAttribute(&#x27;data-k&#x27;);
+    Array.prototype.forEach.call(chips,function(x){x.setAttribute(&#x27;aria-pressed&#x27;,x===c?&#x27;true&#x27;:&#x27;false&#x27;);});
+    update();
+  });
+});
+[q1,q2,q3].forEach(function(s){s.addEventListener(&#x27;change&#x27;,update);});
+Array.prototype.forEach.call(copies,function(b){
+  b.addEventListener(&#x27;click&#x27;,function(){copy(b);});
+});
+window.addEventListener(&#x27;resize&#x27;,fit);
+window.addEventListener(&#x27;load&#x27;,fit);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://github.com/ruvnet/RuView" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
