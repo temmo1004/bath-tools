@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>改裝檢查清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="改裝檢查清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;改裝檢查清單&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#eef1f7;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:15px;line-height:1.65;padding:18px 14px 32px;line-break:strict}
+main{max-width:600px;margin:0 auto}
+h1,h2,h3,p,li,span,button,label{text-wrap:balance}
+h1{font-size:30px;color:#ffe14a;line-height:1.3;margin-bottom:8px}
+h2{font-size:18px;line-height:1.4;margin-bottom:10px}
+.l{display:block}
+.nw{white-space:nowrap}
+.sub{color:#b8c0d0}
+.card{background:#131824;border:1px solid #252d3f;border-radius:16px;padding:14px;margin-top:14px}
+.step{display:inline-block;font-size:13px;color:#0b0d12;background:#38bdf8;border-radius:99px;padding:1px 10px;font-weight:700;margin-bottom:6px;white-space:nowrap}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.q{min-height:48px;background:#0f131d;border:1px solid #2c354a;border-radius:12px;padding:8px 4px;font-weight:600}
+.q[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;color:#ffe14a;background:#242210}
+label{display:block;font-size:13px;color:#b8c0d0;margin:10px 0 4px}
+select{width:100%;min-height:46px;font-size:16px}
+.scale{height:112px;position:relative;margin:4px 0 8px;overflow:hidden}
+.beam{position:absolute;left:12%;right:12%;top:26px;height:4px;background:#ffe14a;border-radius:4px;transition:transform .4s}
+.pan{position:absolute;top:4px;width:88px;margin-left:-44px;text-align:center;border-top:3px solid;border-radius:4px;padding-top:4px;font-size:13px;line-height:1.4;background:#1b2232}
+.pan b{display:block;font-size:20px}
+.pl{left:0;border-color:#22c55e}
+.pr{left:100%;border-color:#38bdf8}
+.post{position:absolute;left:50%;top:30px;width:4px;margin-left:-2px;height:70px;background:#3a455e}
+.base{position:absolute;left:50%;bottom:8px;width:90px;height:6px;margin-left:-45px;background:#3a455e;border-radius:6px}
+.bar{height:10px;background:#0b0d12;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .3s}
+.status{text-align:center;margin-top:8px;font-weight:700}
+.cat{margin-top:16px}
+.cat h3{font-size:16px;color:#38bdf8;margin-bottom:6px}
+.tag{font-size:12px;background:#ffe14a;color:#0b0d12;border-radius:6px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.item{display:flex;gap:10px;width:100%;text-align:left;background:#0f131d;border:1px solid #2c354a;border-radius:12px;padding:10px;margin-top:8px;min-height:48px}
+.box{flex:none;width:26px;height:26px;border:2px solid #7c879e;border-radius:7px;text-align:center;line-height:22px;font-weight:800}
+.txt{flex:1;min-width:0}
+.txt strong{display:block;font-size:16px}
+.txt span{display:block;color:#b8c0d0}
+.item[aria-pressed=&quot;true&quot;]{border-color:#22c55e;background:#0f1f18}
+.item[aria-pressed=&quot;true&quot;] .box{background:#22c55e;border-color:#22c55e;color:#06210f}
+textarea{display:block;width:100%;background:#0b0d12;color:#dfe5f0;border:1px solid #2c354a;border-radius:10px;padding:10px;font:15px/1.6 inherit;font-family:inherit;resize:none;overflow:hidden}
+.copy{width:100%;min-height:50px;border-radius:12px;margin-top:10px;font-weight:800;border:2px solid #ffe14a}
+.main{background:#ffe14a;color:#141200}
+.second{background:transparent;color:#ffe14a;border-color:#6d6530;font-weight:600}
+.copy.ok{background:#22c55e;border-color:#22c55e;color:#06210f}
+.copy.bad{background:#fb923c;border-color:#fb923c;color:#2a1200}
+.msg{color:#fb923c;text-align:center;font-weight:700}
+ul{list-style:none}
+li{padding:8px 0;border-top:1px solid #252d3f}
+li:first-child{border-top:0}
+li b{display:block;color:#ffe14a}
+li span{display:block}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;改裝檢查清單&lt;/h1&gt;
+&lt;p&gt;&lt;span class=&quot;l&quot;&gt;裝開車輔助前後，先問清楚&lt;/span&gt;&lt;span class=&quot;l sub&quot;&gt;選情況、打勾、複製清單&lt;/span&gt;&lt;span class=&quot;l sub&quot;&gt;照這三步，手機就能做完&lt;/span&gt;&lt;/p&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;&lt;span class=&quot;l&quot;&gt;先記住一件事&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;span class=&quot;l&quot;&gt;&lt;span class=&quot;nw&quot;&gt;openpilot&lt;/span&gt; 是開車輔助軟體&lt;/span&gt;&lt;span class=&quot;l&quot;&gt;它的說明文件寫著&lt;/span&gt;&lt;span class=&quot;l&quot; style=&quot;color:#ffe14a;font-weight:700&quot;&gt;只供研究，不是產品&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;span class=&quot;step&quot;&gt;第 1 步&lt;/span&gt;
+&lt;h2&gt;選你的情況&lt;/h2&gt;
+&lt;div class=&quot;quick&quot; id=&quot;quick&quot;&gt;&lt;/div&gt;
+&lt;label for=&quot;method&quot;&gt;誰來安裝&lt;/label&gt;
+&lt;select id=&quot;method&quot;&gt;
+&lt;option value=&quot;shop&quot;&gt;找店家安裝&lt;/option&gt;
+&lt;option value=&quot;diy&quot;&gt;自己動手裝&lt;/option&gt;
+&lt;option value=&quot;none&quot;&gt;還沒決定&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;stage&quot;&gt;目前進度&lt;/label&gt;
+&lt;select id=&quot;stage&quot;&gt;
+&lt;option value=&quot;before&quot;&gt;還沒裝&lt;/option&gt;
+&lt;option value=&quot;after&quot;&gt;已經裝好&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for=&quot;driver&quot;&gt;誰會開這台車&lt;/label&gt;
+&lt;select id=&quot;driver&quot;&gt;
+&lt;option value=&quot;me&quot;&gt;只有我&lt;/option&gt;
+&lt;option value=&quot;family&quot;&gt;家人也會開&lt;/option&gt;
+&lt;/select&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;span class=&quot;step&quot;&gt;第 2 步&lt;/span&gt;
+&lt;h2&gt;問到答案就打勾&lt;/h2&gt;
+&lt;div class=&quot;scale&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;div class=&quot;post&quot;&gt;&lt;/div&gt;&lt;div class=&quot;base&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;beam&quot; id=&quot;beam&quot;&gt;
+&lt;div class=&quot;pan pl&quot; id=&quot;panL&quot;&gt;已確認&lt;b id=&quot;done&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&quot;pan pr&quot; id=&quot;panR&quot;&gt;待確認&lt;b id=&quot;left&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;p class=&quot;status&quot; id=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;span class=&quot;step&quot;&gt;第 3 步&lt;/span&gt;
+&lt;h2&gt;複製清單帶走&lt;/h2&gt;
+&lt;p class=&quot;sub&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;span class=&quot;l&quot;&gt;貼到記事本或聊天視窗&lt;/span&gt;&lt;span class=&quot;l&quot;&gt;拿去一項一項問&lt;/span&gt;&lt;/p&gt;
+&lt;textarea id=&quot;out&quot; readonly aria-label=&quot;清單內容&quot;&gt;&lt;/textarea&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy main&quot; id=&quot;copyAll&quot;&gt;複製完整清單&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;copy second&quot; id=&quot;copyTodo&quot;&gt;只複製還沒確認的&lt;/button&gt;
+&lt;p class=&quot;msg&quot; id=&quot;msg&quot; hidden&gt;&lt;span class=&quot;l&quot;&gt;複製失敗，文字已選好&lt;/span&gt;&lt;span class=&quot;l&quot;&gt;請自己按拷貝&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+&lt;h2&gt;原始頁面寫了什麼&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;支援車型&lt;/b&gt;&lt;span&gt;&lt;span class=&quot;nw&quot;&gt;README&lt;/span&gt; 是專案說明文件&lt;/span&gt;&lt;span&gt;裡面寫支援 325+ 款&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;車上要有四樣&lt;/b&gt;&lt;span&gt;裝置 &lt;span class=&quot;nw&quot;&gt;comma four&lt;/span&gt;&lt;/span&gt;&lt;span&gt;軟體、支援的車型&lt;/span&gt;&lt;span&gt;還有車用線組&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;有做測試&lt;/b&gt;&lt;span&gt;每次提交程式碼&lt;/span&gt;&lt;span&gt;都用電腦模擬測試&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;但是沒有保證&lt;/b&gt;&lt;span&gt;品質標示為 &lt;span class=&quot;nw&quot;&gt;alpha&lt;/span&gt;&lt;/span&gt;&lt;span&gt;意思是早期測試版&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;你的車能不能用&lt;/b&gt;&lt;span&gt;請點最下方資料來源&lt;/span&gt;&lt;span&gt;到原始頁面自己查&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+var $=function(id){return document.getElementById(id)};
+var scenes=[
+ [&quot;還在考慮&quot;,&quot;none&quot;,&quot;before&quot;,&quot;me&quot;,&quot;責任&quot;],
+ [&quot;要找店家裝&quot;,&quot;shop&quot;,&quot;before&quot;,&quot;me&quot;,&quot;保固&quot;],
+ [&quot;想自己裝&quot;,&quot;diy&quot;,&quot;before&quot;,&quot;me&quot;,&quot;法規&quot;],
+ [&quot;已經裝好了&quot;,&quot;shop&quot;,&quot;after&quot;,&quot;me&quot;,&quot;保險&quot;],
+ [&quot;很在意隱私&quot;,&quot;none&quot;,&quot;before&quot;,&quot;me&quot;,&quot;隱私&quot;],
+ [&quot;家人也會開&quot;,&quot;shop&quot;,&quot;before&quot;,&quot;family&quot;,&quot;責任&quot;]
+];
+var checked={},focus=&quot;責任&quot;,scene=0,items=[],order=[];
+
+function build(){
+ var m=$(&quot;method&quot;).value,s=$(&quot;stage&quot;).value,d=$(&quot;driver&quot;).value,a=[];
+ function add(c,id,t,n1,n2){a.push({c:c,id:id,t:t,n:[n1,n2]})}
+ add(&quot;責任&quot;,&quot;r1&quot;,&quot;開車的人要負責&quot;,&quot;手和眼隨時能接手&quot;,&quot;別把它當自動駕駛&quot;);
+ add(&quot;責任&quot;,&quot;r2&quot;,&quot;知道它不是產品&quot;,&quot;官方寫只供研究&quot;,&quot;沒有任何保證&quot;);
+ if(d===&quot;family&quot;)add(&quot;責任&quot;,&quot;r3&quot;,&quot;家人知道怎麼接手&quot;,&quot;上路前先講清楚&quot;,&quot;它只是輔助&quot;);
+ add(&quot;法規&quot;,&quot;l1&quot;,&quot;查過當地法規&quot;,&quot;官方要使用者&quot;,&quot;自己遵守法規&quot;);
+ if(s===&quot;before&quot;)add(&quot;法規&quot;,&quot;l2&quot;,&quot;能不能合法上路&quot;,&quot;向主管單位查詢&quot;,&quot;別只聽賣方說&quot;);
+ else add(&quot;法規&quot;,&quot;l3&quot;,&quot;驗車會不會有事&quot;,&quot;向驗車單位詢問&quot;,&quot;答案記下來&quot;);
+ add(&quot;保固&quot;,&quot;w1&quot;,&quot;原廠保固還算嗎&quot;,&quot;問原廠或車商&quot;,&quot;答覆要留文字&quot;);
+ if(m===&quot;shop&quot;)add(&quot;保固&quot;,&quot;w2&quot;,&quot;店家保固包什麼&quot;,&quot;故障誰修、誰賠&quot;,&quot;請店家寫下來&quot;);
+ else if(m===&quot;diy&quot;)add(&quot;保固&quot;,&quot;w3&quot;,&quot;裝置和線組對嗎&quot;,&quot;對照支援的車型&quot;,&quot;弄壞要自己承擔&quot;);
+ else add(&quot;保固&quot;,&quot;w4&quot;,&quot;出問題要找誰&quot;,&quot;先決定誰來安裝&quot;,&quot;再問清楚責任&quot;);
+ add(&quot;保險&quot;,&quot;i1&quot;,&quot;保險公司怎麼說&quot;,&quot;告知有加裝輔助&quot;,&quot;問出事賠不賠&quot;);
+ add(&quot;保險&quot;,&quot;i2&quot;,&quot;理賠答覆有留底&quot;,&quot;要文字或書面&quot;,&quot;續保時再問一次&quot;);
+ add(&quot;隱私&quot;,&quot;p1&quot;,&quot;行車資料會上傳&quot;,s===&quot;after&quot;?&quot;現在去檢查設定&quot;:&quot;裝好先決定開不開&quot;,&quot;官方寫可以關閉&quot;);
+ add(&quot;隱私&quot;,&quot;p2&quot;,&quot;知道會記錄什麼&quot;,&quot;道路鏡頭、定位等&quot;,&quot;車內收錄要你同意&quot;);
+ add(&quot;隱私&quot;,&quot;p3&quot;,&quot;看過資料授權&quot;,&quot;使用就代表同意&quot;,&quot;開發公司永久可用&quot;);
+ return a;
+}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+function text(todo){
+ var opt=function(id){var x=$(id);return x.options[x.selectedIndex].text};
+ var L=[&quot;【改裝檢查清單】&quot;,&quot;安裝：&quot;+opt(&quot;method&quot;),&quot;進度：&quot;+opt(&quot;stage&quot;),&quot;開車：&quot;+opt(&quot;driver&quot;)],any=false;
+ order.forEach(function(c){
+  var g=items.filter(function(i){return i.c===c&amp;&amp;!(todo&amp;&amp;checked[i.id])});
+  if(!g.length)return;
+  L.push(&quot;&quot;,&quot;■ &quot;+c);
+  g.forEach(function(i){any=true;L.push((checked[i.id]?&quot;☑ &quot;:&quot;□ &quot;)+i.t,&quot;　&quot;+i.n[0],&quot;　&quot;+i.n[1])});
+ });
+ if(todo&amp;&amp;!any)L.push(&quot;&quot;,&quot;全部都確認過了&quot;);
+ return L.join(&quot;\n&quot;);
+}
+function fit(){var o=$(&quot;out&quot;);o.style.height=&quot;auto&quot;;o.style.height=(o.scrollHeight+4)+&quot;px&quot;}
+function reset(){
+ [[&quot;copyAll&quot;,&quot;複製完整清單&quot;],[&quot;copyTodo&quot;,&quot;只複製還沒確認的&quot;]].forEach(function(p){
+  var b=$(p[0]);b.textContent=p[1];b.classList.remove(&quot;ok&quot;,&quot;bad&quot;);
+ });
+ $(&quot;msg&quot;).hidden=true;
+}
+function progress(){
+ var n=items.filter(function(i){return checked[i.id]}).length,t=items.length,r=t-n;
+ $(&quot;done&quot;).textContent=n;$(&quot;left&quot;).textContent=r;
+ $(&quot;fill&quot;).style.width=(n/t*100)+&quot;%&quot;;
+ var deg=(r-n)/t*7;
+ $(&quot;beam&quot;).style.transform=&quot;rotate(&quot;+deg+&quot;deg)&quot;;
+ $(&quot;panL&quot;).style.transform=$(&quot;panR&quot;).style.transform=&quot;rotate(&quot;+(-deg)+&quot;deg)&quot;;
+ $(&quot;status&quot;).textContent=r===0?&quot;都問過了，再自己決定&quot;:n===0?&quot;還沒開始確認&quot;:&quot;繼續問，還有沒確認的&quot;;
+ reset();$(&quot;out&quot;).value=text(false);fit();
+}
+function render(){
+ items=build();
+ order=[&quot;責任&quot;,&quot;法規&quot;,&quot;保固&quot;,&quot;保險&quot;,&quot;隱私&quot;];
+ order.splice(order.indexOf(focus),1);order.unshift(focus);
+ var list=$(&quot;list&quot;);list.textContent=&quot;&quot;;
+ order.forEach(function(c,k){
+  var w=el(&quot;div&quot;,&quot;cat&quot;),h=el(&quot;h3&quot;,&quot;&quot;,c);
+  if(k===0)h.appendChild(el(&quot;span&quot;,&quot;tag&quot;,&quot;先看這項&quot;));
+  w.appendChild(h);
+  items.filter(function(i){return i.c===c}).forEach(function(i){
+   var b=el(&quot;button&quot;,&quot;item&quot;),box=el(&quot;span&quot;,&quot;box&quot;),tx=el(&quot;span&quot;,&quot;txt&quot;);
+   b.type=&quot;button&quot;;
+   function paint(){b.setAttribute(&quot;aria-pressed&quot;,checked[i.id]?&quot;true&quot;:&quot;false&quot;);box.textContent=checked[i.id]?&quot;✓&quot;:&quot;&quot;}
+   tx.appendChild(el(&quot;strong&quot;,&quot;&quot;,i.t));
+   i.n.forEach(function(n){tx.appendChild(el(&quot;span&quot;,&quot;&quot;,n))});
+   b.appendChild(box);b.appendChild(tx);paint();
+   b.addEventListener(&quot;click&quot;,function(){checked[i.id]=!checked[i.id];paint();progress()});
+   w.appendChild(b);
+  });
+  list.appendChild(w);
+ });
+ Array.prototype.forEach.call($(&quot;quick&quot;).children,function(b,k){b.setAttribute(&quot;aria-pressed&quot;,k===scene?&quot;true&quot;:&quot;false&quot;)});
+ progress();
+}
+scenes.forEach(function(s,k){
+ var b=el(&quot;button&quot;,&quot;q&quot;,s[0]);b.type=&quot;button&quot;;
+ b.addEventListener(&quot;click&quot;,function(){
+  scene=k;$(&quot;method&quot;).value=s[1];$(&quot;stage&quot;).value=s[2];$(&quot;driver&quot;).value=s[3];focus=s[4];render();
+ });
+ $(&quot;quick&quot;).appendChild(b);
+});
+[&quot;method&quot;,&quot;stage&quot;,&quot;driver&quot;].forEach(function(id){
+ $(id).addEventListener(&quot;change&quot;,function(){scene=-1;render()});
+});
+
+function copy(btn,todo){
+ reset();
+ var o=$(&quot;out&quot;),v=text(todo);
+ o.value=text(false);fit();
+ function ok(){btn.textContent=&quot;已複製&quot;;btn.classList.add(&quot;ok&quot;)}
+ function select(){o.value=v;fit();o.focus();o.select();o.setSelectionRange(0,v.length)}
+ function fallback(){
+  select();
+  var done=false;
+  try{done=document.execCommand(&quot;copy&quot;)}catch(e){}
+  if(done){ok();o.blur();o.value=text(false);fit()}
+  else{btn.textContent=&quot;複製失敗&quot;;btn.classList.add(&quot;bad&quot;);$(&quot;msg&quot;).hidden=false}
+ }
+ if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+  navigator.clipboard.writeText(v).then(ok,fallback);
+ }else fallback();
+}
+$(&quot;copyAll&quot;).addEventListener(&quot;click&quot;,function(){copy(this,false)});
+$(&quot;copyTodo&quot;).addEventListener(&quot;click&quot;,function(){copy(this,true)});
+window.addEventListener(&quot;resize&quot;,fit);
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
