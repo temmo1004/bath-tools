@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>退運新聞檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="退運新聞檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;退運新聞檢查表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#eef1f7;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:24px 16px 32px}
+h1{font-size:30px;line-height:1.3;color:#ffe14a;letter-spacing:.5px}
+h2{font-size:18px;margin-bottom:10px;line-height:1.4}
+.lead{margin-top:8px;font-size:17px;font-weight:600}
+.sub{color:#aab3c5;font-size:15px}
+.card{background:#131824;border:1px solid #252d3f;border-radius:16px;padding:16px;margin-top:14px;min-width:0}
+ol.steps{margin:10px 0 0 22px;font-size:15px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips button:first-child{grid-column:1/-1}
+button{font:inherit;font-size:15px;min-height:48px;border-radius:12px;border:1px solid #333d54;background:#1a2132;color:#eef1f7;padding:8px 10px;cursor:pointer;width:100%;line-height:1.4}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.chips button[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2b2810;color:#ffe14a;font-weight:700}
+label{display:block;font-size:15px;color:#aab3c5;margin-top:12px}
+input,select{display:block;width:100%;min-width:0;min-height:48px;margin-top:4px;font:inherit;font-size:16px;color:#eef1f7;background:#0e121b;border:1px solid #333d54;border-radius:10px;padding:8px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two&gt;label{min-width:0}
+.warn{color:#fb923c;font-size:15px;margin-top:8px}
+.verdict{border-color:#38bdf8}
+.big{font-size:22px;font-weight:800;line-height:1.45;color:#ffe14a;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;border-radius:99px;padding:2px 10px;border:1px solid;margin-bottom:8px}
+.tag.ok{color:#22c55e}.tag.no{color:#fb923c}.tag.wait{color:#38bdf8}
+.barrow{margin-top:12px}
+.barhead{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.barhead span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}
+.track{height:14px;background:#0e121b;border-radius:99px;overflow:hidden;margin-top:4px}
+.fill{height:100%;width:0;border-radius:99px;transition:width .3s}
+.why{margin-top:12px;font-size:15px}
+.meter{height:8px;background:#0e121b;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.meter div{height:100%;width:0;background:#22c55e;transition:width .3s}
+.item{display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:8px;padding:10px 12px}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #56627d;display:flex;align-items:center;justify-content:center;font-weight:800;margin-top:2px}
+.item .txt{min-width:0;overflow-wrap:anywhere}
+.item b{display:block;font-size:16px}
+.item small{display:block;font-size:15px;color:#aab3c5}
+.item[aria-pressed=&quot;true&quot;]{border-color:#22c55e;background:#10231b}
+.item[aria-pressed=&quot;true&quot;] .box{background:#22c55e;border-color:#22c55e;color:#06210f}
+.mini{max-width:320px;margin:0 auto 12px;border:2px solid #22c55e;border-radius:24px;padding:18px 16px;background:#0e121b;animation:shrink .4s ease-out}
+.mini strong{display:block;color:#ffe14a;font-size:17px;margin-bottom:8px}
+.mini p{font-size:15px;overflow-wrap:anywhere;margin-top:4px}
+@keyframes shrink{from{transform:scale(1.08);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{margin:0 0 12px;background:#ffe14a;color:#17150a;border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:15px}
+.wrap{position:relative;margin:10px 0}
+textarea{display:block;width:100%;height:200px;resize:none;background:#0e121b;color:#dbe2f0;border:1px solid #333d54;border-radius:12px;padding:12px 12px 40px;font:inherit;font-size:15px}
+.fade{position:absolute;left:1px;right:1px;bottom:1px;height:48px;border-radius:0 0 12px 12px;background:linear-gradient(rgba(14,18,27,0),#0e121b 75%);display:flex;align-items:flex-end;justify-content:center;font-size:13px;color:#38bdf8;pointer-events:none}
+.primary{background:#ffe14a;border-color:#ffe14a;color:#17150a;font-weight:800;font-size:17px}
+.ghost{background:transparent;border-color:#56627d}
+button.done{background:#22c55e;border-color:#22c55e;color:#06210f;font-weight:700}
+button.fail{background:#2a1a0d;border-color:#fb923c;color:#fb923c;font-weight:700}
+[hidden]{display:none!important}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;退運新聞檢查表&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;退運菜可能不是噴很多，先看它跟哪個數字比。&lt;/p&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;p&gt;用手機就能做完，共三步：&lt;/p&gt;
+    &lt;ol class=&quot;steps&quot;&gt;
+      &lt;li&gt;選情境，或填你看到的新聞&lt;/li&gt;
+      &lt;li&gt;照檢查表一項一項打勾&lt;/li&gt;
+      &lt;li&gt;複製整理好的結果&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;第 1 步：選情境或填新聞&lt;/h2&gt;
+    &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;
+      &lt;button type=&quot;button&quot; data-s=&quot;video&quot; aria-pressed=&quot;true&quot;&gt;&lt;span&gt;影片這批韓國萵苣&lt;/span&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-s=&quot;old&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;2025 年那批&lt;/span&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-s=&quot;blank&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;新聞只寫超標&lt;/span&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-s=&quot;other&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;上限寫「其他」&lt;/span&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-s=&quot;named&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;上限有寫菜名&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;sub&quot; id=&quot;note&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/p&gt;
+
+    &lt;label&gt;哪一批貨&lt;input id=&quot;goods&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; placeholder=&quot;國家和品項&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;驗到哪一種農藥&lt;input id=&quot;drug&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; placeholder=&quot;農藥名稱&quot;&gt;&lt;/label&gt;
+    &lt;p class=&quot;sub&quot; style=&quot;margin-top:12px&quot;&gt;下面兩格填 ppm 的數字。ppm 就是百萬分之一。&lt;/p&gt;
+    &lt;div class=&quot;two&quot;&gt;
+      &lt;label&gt;驗到多少&lt;input id=&quot;det&quot; type=&quot;text&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot; placeholder=&quot;沒寫就空著&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;上限多少&lt;input id=&quot;lim&quot; type=&quot;text&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot; placeholder=&quot;沒寫就空著&quot;&gt;&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;warn&quot; id=&quot;bad&quot; hidden&gt;數字格只能填數字和小數點，請改一下。&lt;/p&gt;
+    &lt;label&gt;上限寫在誰名下
+      &lt;select id=&quot;type&quot;&gt;
+        &lt;option value=&quot;other&quot;&gt;寫「其他」&lt;/option&gt;
+        &lt;option value=&quot;named&quot;&gt;寫這個菜名&lt;/option&gt;
+        &lt;option value=&quot;group&quot;&gt;寫作物分類&lt;/option&gt;
+        &lt;option value=&quot;unknown&quot;&gt;看不出來&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label&gt;怎麼處理
+      &lt;select id=&quot;act&quot;&gt;
+        &lt;option value=&quot;return&quot;&gt;退運或銷毀&lt;/option&gt;
+        &lt;option value=&quot;none&quot;&gt;新聞沒寫&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card verdict&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;span class=&quot;tag&quot; id=&quot;tag&quot;&gt;&lt;/span&gt;
+    &lt;p class=&quot;big&quot; id=&quot;big&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;barrow&quot;&gt;
+      &lt;div class=&quot;barhead&quot;&gt;&lt;span&gt;驗到的量&lt;/span&gt;&lt;span id=&quot;detTxt&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;detBar&quot; style=&quot;background:#ffe14a&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;barrow&quot;&gt;
+      &lt;div class=&quot;barhead&quot;&gt;&lt;span&gt;上限，最多可以有多少&lt;/span&gt;&lt;span id=&quot;limTxt&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;limBar&quot; style=&quot;background:#38bdf8&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;why&quot; id=&quot;why&quot;&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;第 2 步：照檢查表打勾&lt;/h2&gt;
+    &lt;div class=&quot;meter&quot;&gt;&lt;div id=&quot;meter&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;doneView&quot; hidden&gt;
+      &lt;div class=&quot;mini&quot;&gt;
+        &lt;strong&gt;✓ 退運新聞檢查表&lt;/strong&gt;
+        &lt;div id=&quot;miniBody&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pop&quot;&gt;想要這張檢查表？&lt;br&gt;影片底下留言「巴斯」就傳給你&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ghost&quot; id=&quot;reopen&quot;&gt;&lt;span&gt;展開清單重新檢查&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;第 3 步：複製結果&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot;&gt;可以貼到聊天室或記事本。&lt;/p&gt;
+    &lt;div class=&quot;wrap&quot;&gt;
+      &lt;textarea id=&quot;out&quot; readonly aria-label=&quot;整理好的結果&quot;&gt;&lt;/textarea&gt;
+      &lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;copyMain&quot;&gt;&lt;span&gt;複製這次的結果&lt;/span&gt;&lt;/button&gt;
+    &lt;p class=&quot;sub&quot; style=&quot;margin-top:18px&quot;&gt;下次看新聞要用，複製空白版。&lt;/p&gt;
+    &lt;div class=&quot;wrap&quot;&gt;
+      &lt;textarea id=&quot;tpl&quot; readonly aria-label=&quot;空白檢查表&quot; style=&quot;height:150px&quot;&gt;&lt;/textarea&gt;
+      &lt;div class=&quot;fade&quot;&gt;往下捲看全文&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ghost&quot; id=&quot;copyTpl&quot;&gt;&lt;span&gt;複製空白檢查表&lt;/span&gt;&lt;/button&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;「其他」是什麼意思&lt;/h2&gt;
+    &lt;p class=&quot;why&quot; style=&quot;margin-top:0&quot;&gt;衛福部的修正對照表有「其他(蔬果類)* 0.01*」這類欄位。&lt;/p&gt;
+    &lt;p class=&quot;why&quot;&gt;推測：沒被點名的菜才套「其他」。直接寫明星號意思的條文還沒查到。&lt;/p&gt;
+    &lt;p class=&quot;why&quot;&gt;臺南市衛生局的文件寫：特定作物已經訂了容許量，就不適用所屬作物分類的容許量。&lt;/p&gt;
+    &lt;p class=&quot;why sub&quot;&gt;想看原始資料，請點頁面最下方的「資料來源」按鈕&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {
+    video:{goods:&#x27;韓國結球萵苣&#x27;,drug:&#x27;福多寧&#x27;,det:&#x27;0.05&#x27;,lim:&#x27;0.01&#x27;,type:&#x27;other&#x27;,act:&#x27;return&#x27;,
+      note:&#x27;食藥署 2026 年 12 月 15 日發布。這筆寫「其他*0.01 ppm」，沒有直接寫萵苣&#x27;},
+    old:{goods:&#x27;韓國結球萵苣&#x27;,drug:&#x27;依芬寧&#x27;,det:&#x27;0.04&#x27;,lim:&#x27;&#x27;,type:&#x27;unknown&#x27;,act:&#x27;return&#x27;,
+      note:&#x27;這是 2025 年被退運的另一批。本頁拿到的資料沒寫它的上限&#x27;},
+    blank:{goods:&#x27;&#x27;,drug:&#x27;&#x27;,det:&#x27;&#x27;,lim:&#x27;&#x27;,type:&#x27;unknown&#x27;,act:&#x27;none&#x27;,
+      note:&#x27;只看到「超標」還不夠，把找得到的資料填進來&#x27;},
+    other:{goods:&#x27;&#x27;,drug:&#x27;&#x27;,det:&#x27;&#x27;,lim:&#x27;&#x27;,type:&#x27;other&#x27;,act:&#x27;none&#x27;,
+      note:&#x27;上限標成「其他」時，填入新聞寫的兩個數字&#x27;},
+    named:{goods:&#x27;&#x27;,drug:&#x27;&#x27;,det:&#x27;&#x27;,lim:&#x27;&#x27;,type:&#x27;named&#x27;,act:&#x27;none&#x27;,
+      note:&#x27;上限直接寫菜名時，填入新聞寫的兩個數字&#x27;}
+  };
+  var typeText = {other:&#x27;寫「其他」&#x27;,named:&#x27;寫這個菜名&#x27;,group:&#x27;寫作物分類&#x27;,unknown:&#x27;看不出來&#x27;};
+  var actText = {return:&#x27;依規定退運或銷毀&#x27;,none:&#x27;新聞沒寫&#x27;};
+  var ticks = [false,false,false,false,false];
+  var token = 0;
+
+  function val(id){ return $(id).value.trim(); }
+  function num(s){
+    var t = s.normalize(&#x27;NFKC&#x27;).replace(/ppm/i,&#x27;&#x27;).trim();
+    return /^(\d+(\.\d*)?|\.\d+)$/.test(t) ? {n:parseFloat(t),s:t} : null;
+  }
+  function data(){
+    var d = {goods:val(&#x27;goods&#x27;),drug:val(&#x27;drug&#x27;),detRaw:val(&#x27;det&#x27;),limRaw:val(&#x27;lim&#x27;),type:$(&#x27;type&#x27;).value,act:$(&#x27;act&#x27;).value};
+    d.det = num(d.detRaw); d.lim = num(d.limRaw);
+    return d;
+  }
+  function judge(d){
+    var r = {};
+    if(!d.det || !d.lim){
+      var miss = [];
+      if(!d.det) miss.push(&#x27;驗到多少&#x27;);
+      if(!d.lim) miss.push(&#x27;上限多少&#x27;);
+      r.cls=&#x27;wait&#x27;; r.tag=&#x27;還不能比&#x27;;
+      r.big=&#x27;還缺「&#x27; + miss.join(&#x27;」和「&#x27;) + &#x27;」&#x27;;
+      r.why=&#x27;先別判斷噴得多不多。找到缺的數字再比。&#x27;;
+      return r;
+    }
+    var who = {other:&#x27;「其他」的 &#x27;,named:&#x27;這個菜自己的 &#x27;,group:&#x27;作物分類的 &#x27;,unknown:&#x27;&#x27;}[d.type];
+    r.big = &#x27;這批要跟&#x27; + (who ? who : &#x27; &#x27;) + d.lim.s + &#x27; ppm 比&#x27;;
+    if(d.det.n &gt; d.lim.n){
+      r.cls=&#x27;no&#x27;; r.tag=&#x27;驗到的量高於上限&#x27;;
+      if(d.type===&#x27;other&#x27;) r.why=&#x27;這個上限沒有直接寫菜名。光看「不合格」看不出噴了多少，但這批照樣不合格。&#x27;;
+      else if(d.type===&#x27;named&#x27;) r.why=&#x27;比的是這個菜自己的上限。高於上限就不合格，實際噴了多少仍要另外查。&#x27;;
+      else if(d.type===&#x27;group&#x27;) r.why=&#x27;比的是分類的上限。先確認這個菜有沒有自己的上限。&#x27;;
+      else r.why=&#x27;數字比得出高低，但還要查這個上限是誰的。&#x27;;
+    }else{
+      r.cls=&#x27;ok&#x27;; r.tag=&#x27;驗到的量沒有高於上限&#x27;;
+      r.why=&#x27;請核對兩個數字有沒有填反，或看不合格是不是別的原因。&#x27;;
+    }
+    return r;
+  }
+  function items(d){
+    return [
+      [&#x27;哪一批貨&#x27;, d.goods || &#x27;新聞沒寫&#x27;],
+      [&#x27;驗到什麼、多少&#x27;, (d.drug || &#x27;農藥名沒寫&#x27;) + &#x27;，&#x27; + (d.det ? d.det.s + &#x27; ppm&#x27; : &#x27;數字沒寫&#x27;)],
+      [&#x27;上限是多少&#x27;, d.lim ? d.lim.s + &#x27; ppm&#x27; : &#x27;沒有數字&#x27;],
+      [&#x27;上限寫在誰名下&#x27;, typeText[d.type]],
+      [&#x27;怎麼處理&#x27;, actText[d.act]]
+    ];
+  }
+  function fades(){
+    [&#x27;out&#x27;,&#x27;tpl&#x27;].forEach(function(id){
+      var t=$(id);
+      t.nextElementSibling.hidden = t.scrollTop + t.clientHeight &gt;= t.scrollHeight - 4;
+    });
+  }
+  function resetCopy(){
+    token++;
+    [[&#x27;copyMain&#x27;,&#x27;複製這次的結果&#x27;],[&#x27;copyTpl&#x27;,&#x27;複製空白檢查表&#x27;]].forEach(function(p){
+      var b=$(p[0]); b.classList.remove(&#x27;done&#x27;,&#x27;fail&#x27;); b.firstElementChild.textContent=p[1];
+    });
+  }
+  function drawList(){
+    var d=data(), list=$(&#x27;list&#x27;);
+    var all = ticks.every(Boolean);
+    list.textContent=&#x27;&#x27;;
+    items(d).forEach(function(it,i){
+      var b=document.createElement(&#x27;button&#x27;);
+      b.type=&#x27;button&#x27;; b.className=&#x27;item&#x27;; b.setAttribute(&#x27;aria-pressed&#x27;,String(ticks[i]));
+      var box=document.createElement(&#x27;span&#x27;); box.className=&#x27;box&#x27;; box.textContent=ticks[i]?&#x27;✓&#x27;:&#x27;&#x27;;
+      var txt=document.createElement(&#x27;span&#x27;); txt.className=&#x27;txt&#x27;;
+      var h=document.createElement(&#x27;b&#x27;); h.textContent=it[0];
+      var s=document.createElement(&#x27;small&#x27;); s.textContent=it[1];
+      txt.appendChild(h); txt.appendChild(s); b.appendChild(box); b.appendChild(txt);
+      b.addEventListener(&#x27;click&#x27;,function(){
+        ticks[i]=!ticks[i]; drawList();
+        if(!ticks.every(Boolean)) list.children[i].focus();
+      });
+      list.appendChild(b);
+    });
+    $(&#x27;meter&#x27;).style.width = (ticks.filter(Boolean).length / ticks.length * 100) + &#x27;%&#x27;;
+    list.hidden=all; $(&#x27;doneView&#x27;).hidden=!all;
+    var mini=$(&#x27;miniBody&#x27;); mini.textContent=&#x27;&#x27;;
+    if(all){
+      var r=judge(d);
+      [r.big].concat(items(d).map(function(it){ return &#x27;✓ &#x27; + it[0] + &#x27;：&#x27; + it[1]; })).forEach(function(line){
+        var p=document.createElement(&#x27;p&#x27;); p.textContent=line; mini.appendChild(p);
+      });
+    }
+  }
+  function update(){
+    var d=data(), r=judge(d);
+    resetCopy();
+    $(&#x27;bad&#x27;).hidden = !((d.detRaw &amp;&amp; !d.det) || (d.limRaw &amp;&amp; !d.lim));
+    $(&#x27;tag&#x27;).className=&#x27;tag &#x27; + r.cls; $(&#x27;tag&#x27;).textContent=r.tag;
+    $(&#x27;big&#x27;).textContent=r.big; $(&#x27;why&#x27;).textContent=r.why;
+    $(&#x27;detTxt&#x27;).textContent = d.det ? d.det.s + &#x27; ppm&#x27; : &#x27;沒有數字&#x27;;
+    $(&#x27;limTxt&#x27;).textContent = d.lim ? d.lim.s + &#x27; ppm&#x27; : &#x27;沒有數字&#x27;;
+    var max = Math.max(d.det?d.det.n:0, d.lim?d.lim.n:0);
+    $(&#x27;detBar&#x27;).style.width = (d.det &amp;&amp; max ? d.det.n/max*100 : 0) + &#x27;%&#x27;;
+    $(&#x27;limBar&#x27;).style.width = (d.lim &amp;&amp; max ? d.lim.n/max*100 : 0) + &#x27;%&#x27;;
+    $(&#x27;out&#x27;).value = [&#x27;【退運新聞檢查表】&#x27;].concat(items(d).map(function(it){ return &#x27;・&#x27; + it[0] + &#x27;：&#x27; + it[1]; }), [&#x27;結果：&#x27; + r.tag, r.big, r.why]).join(&#x27;\n&#x27;);
+    $(&#x27;out&#x27;).scrollTop=0;
+    drawList(); fades();
+  }
+  function load(key){
+    var s=S[key];
+    [&#x27;goods&#x27;,&#x27;drug&#x27;,&#x27;det&#x27;,&#x27;lim&#x27;,&#x27;type&#x27;,&#x27;act&#x27;].forEach(function(k){ $(k).value=s[k]; });
+    $(&#x27;note&#x27;).textContent=s.note;
+    Array.prototype.forEach.call($(&#x27;chips&#x27;).children,function(b){
+      b.setAttribute(&#x27;aria-pressed&#x27;,String(b.getAttribute(&#x27;data-s&#x27;)===key));
+    });
+    ticks=ticks.map(function(){ return false; });
+    update();
+  }
+  function changed(){
+    Array.prototype.forEach.call($(&#x27;chips&#x27;).children,function(b){ b.setAttribute(&#x27;aria-pressed&#x27;,&#x27;false&#x27;); });
+    $(&#x27;note&#x27;).textContent=&#x27;你已經改過內容，結果照畫面上填的資料算&#x27;;
+    ticks=ticks.map(function(){ return false; });
+    update();
+  }
+  function copy(areaId,btn){
+    resetCopy();
+    var mine=token, area=$(areaId), label=btn.firstElementChild;
+    function ok(){ if(mine!==token) return; btn.classList.add(&#x27;done&#x27;); label.textContent=&#x27;已複製&#x27;; }
+    function fallback(){
+      if(mine!==token) return;
+      area.focus(); area.select(); area.setSelectionRange(0,area.value.length);
+      var good=false;
+      try{ good=document.execCommand(&#x27;copy&#x27;); }catch(e){}
+      if(good){ ok(); }
+      else{ btn.classList.add(&#x27;fail&#x27;); label.textContent=&#x27;複製失敗，文字已選好，請自己按拷貝&#x27;; }
+    }
+    if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText){
+      navigator.clipboard.writeText(area.value).then(ok,fallback);
+    }else fallback();
+  }
+
+  Array.prototype.forEach.call($(&#x27;chips&#x27;).children,function(b){
+    b.addEventListener(&#x27;click&#x27;,function(){ load(b.getAttribute(&#x27;data-s&#x27;)); });
+  });
+  [&#x27;goods&#x27;,&#x27;drug&#x27;,&#x27;det&#x27;,&#x27;lim&#x27;].forEach(function(id){ $(id).addEventListener(&#x27;input&#x27;,changed); });
+  [&#x27;type&#x27;,&#x27;act&#x27;].forEach(function(id){ $(id).addEventListener(&#x27;change&#x27;,changed); });
+  $(&#x27;reopen&#x27;).addEventListener(&#x27;click&#x27;,function(){ ticks=ticks.map(function(){ return false; }); drawList(); });
+  $(&#x27;copyMain&#x27;).addEventListener(&#x27;click&#x27;,function(){ copy(&#x27;out&#x27;,this); });
+  $(&#x27;copyTpl&#x27;).addEventListener(&#x27;click&#x27;,function(){ copy(&#x27;tpl&#x27;,this); });
+  [&#x27;out&#x27;,&#x27;tpl&#x27;].forEach(function(id){ $(id).addEventListener(&#x27;scroll&#x27;,fades); });
+  window.addEventListener(&#x27;resize&#x27;,fades);
+
+  $(&#x27;tpl&#x27;).value=[
+    &#x27;【退運新聞檢查表】&#x27;,
+    &#x27;□ 哪一批貨：&#x27;,
+    &#x27;□ 驗到什麼農藥、多少 ppm：&#x27;,
+    &#x27;□ 上限是多少 ppm：&#x27;,
+    &#x27;□ 上限寫菜名、分類，還是「其他」：&#x27;,
+    &#x27;□ 怎麼處理：&#x27;,
+    &#x27;看完要能講出：它跟哪個數字比&#x27;
+  ].join(&#x27;\n&#x27;);
+  load(&#x27;video&#x27;);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&amp;InfoId=52&amp;logType=2#5ddf3dee2e" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
