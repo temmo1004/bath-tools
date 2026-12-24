@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>手機版本檢查表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="手機版本檢查表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;手機版本檢查表&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#0b0d12;--card:#131824;--y:#ffe14a;--g:#22c55e;--c:#38bdf8;--r:#ff6b6b;--o:#ffa23a;--t:#eef1f7;--m:#a9b3c6;--line:#263044}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:var(--t);font:16px/1.65 -apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:30px;line-height:1.25;letter-spacing:.5px;color:var(--y)}
+h2{font-size:18px;line-height:1.4;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+h2 b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--y);color:#111;display:flex;align-items:center;justify-content:center;font-size:15px}
+.lead{margin-top:10px}
+.sub{color:var(--m);font-size:15px}
+.n{white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.path{background:#0b0f18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--c);font-weight:600}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+button{font:inherit;color:var(--t);cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a2132;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.quick button{font-size:15px;font-weight:600;padding:4px}
+.quick button[aria-pressed=&quot;true&quot;]{border-color:var(--y);background:#2b2a17;color:var(--y)}
+label{display:block;font-size:15px;color:var(--m);margin-bottom:4px}
+input,select{width:100%;min-height:50px;font:inherit;font-size:17px;color:var(--t);background-color:#0b0f18;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.result{border-width:2px}
+.result[data-s=&quot;hit&quot;]{border-color:var(--r)}
+.result[data-s=&quot;warn&quot;]{border-color:var(--o)}
+.result[data-s=&quot;out&quot;]{border-color:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 12px;background:#263044}
+[data-s=&quot;hit&quot;] .tag{background:var(--r);color:#190505}
+[data-s=&quot;warn&quot;] .tag{background:var(--o);color:#1c0f00}
+[data-s=&quot;out&quot;] .tag{background:var(--c);color:#04131c}
+#title{font-size:23px;line-height:1.35;font-weight:800;margin:10px 0 6px}
+.bar{height:8px;border-radius:99px;background:#263044;margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
+[data-s=&quot;hit&quot;] .bar i{background:var(--r)}
+[data-s=&quot;warn&quot;] .bar i{background:var(--o)}
+[data-s=&quot;out&quot;] .bar i{background:var(--c)}
+.range{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.range.on{border-color:var(--r);background:#2a161b}
+.range strong{white-space:nowrap}
+.note{font-size:15px;color:var(--m);margin-top:10px}
+.check{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;margin-top:8px;font-size:15px;line-height:1.5}
+.check i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px}
+.check[aria-pressed=&quot;true&quot;]{border-color:var(--g)}
+.check[aria-pressed=&quot;true&quot;] i{background:var(--g);border-color:var(--g);color:#04170b}
+.check[aria-pressed=&quot;true&quot;] i::after{content:&quot;✓&quot;}
+textarea{display:block;width:100%;resize:none;overflow:hidden;font:inherit;font-size:15px;line-height:1.65;color:var(--t);background:#0b0f18;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 10px}
+.copy{width:100%;font-weight:800;font-size:16px}
+.main{background:var(--y);border-color:var(--y);color:#141200}
+.line{background:transparent;border:1px solid var(--c);color:var(--c)}
+.copy.ok{background:var(--g);border-color:var(--g);color:#04170b}
+.copy.bad{background:var(--o);border-color:var(--o);color:#1c0f00}
+ul{padding-left:20px}
+li{margin-top:6px;font-size:15px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;手機版本檢查表&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;三步做完：查 &lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt; 版本、填進來看結果、照檢查表更新。全程用手機就可以。&lt;/p&gt;
+  &lt;p class=&quot;sub&quot;&gt;看新聞網頁也可能中招，主要是部分舊版系統。&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;b&gt;1&lt;/b&gt;&lt;span&gt;查你的手機版本&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;在 &lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt; 上依序點：&lt;/p&gt;
+    &lt;p class=&quot;path&quot;&gt;設定 → 一般 → 關於本機&lt;/p&gt;
+    &lt;p class=&quot;sub&quot;&gt;找到 &lt;span class=&quot;n&quot;&gt;iOS&lt;/span&gt; 版本那一列，記下數字。&lt;span class=&quot;n&quot;&gt;iOS&lt;/span&gt; 就是 &lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt; 的系統。這是手機上的常見位置，報導本身沒有寫。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;b&gt;2&lt;/b&gt;&lt;span&gt;填版本，看有沒有在範圍內&lt;/span&gt;&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot;&gt;點一個版本試試，或自己輸入。&lt;/p&gt;
+    &lt;div class=&quot;quick&quot; id=&quot;quick&quot;&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;13&quot; aria-pressed=&quot;false&quot;&gt;iOS 13&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;17.2.1&quot; aria-pressed=&quot;false&quot;&gt;iOS 17.2.1&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;18.4&quot; aria-pressed=&quot;false&quot;&gt;iOS 18.4&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;18.7&quot; aria-pressed=&quot;false&quot;&gt;iOS 18.7&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;26.3&quot; aria-pressed=&quot;false&quot;&gt;iOS 26.3&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-v=&quot;&quot; aria-pressed=&quot;false&quot;&gt;不知道版本&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;label for=&quot;ver&quot;&gt;我的 &lt;span class=&quot;n&quot;&gt;iOS&lt;/span&gt; 版本&lt;/label&gt;
+    &lt;input id=&quot;ver&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; maxlength=&quot;14&quot; placeholder=&quot;例如 18.4&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;lock&quot;&gt;封閉模式&lt;/label&gt;
+        &lt;select id=&quot;lock&quot;&gt;
+          &lt;option value=&quot;off&quot;&gt;還沒開&lt;/option&gt;
+          &lt;option value=&quot;on&quot;&gt;已經開了&lt;/option&gt;
+          &lt;option value=&quot;unk&quot;&gt;不確定&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;who&quot;&gt;我的情況&lt;/label&gt;
+        &lt;select id=&quot;who&quot;&gt;
+          &lt;option value=&quot;normal&quot;&gt;一般使用者&lt;/option&gt;
+          &lt;option value=&quot;risk&quot;&gt;高風險的人&lt;/option&gt;
+          &lt;option value=&quot;wallet&quot;&gt;有加密錢包&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card result&quot; id=&quot;result&quot; data-s=&quot;none&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;span class=&quot;tag&quot; id=&quot;tag&quot;&gt;&lt;/span&gt;
+    &lt;p id=&quot;title&quot;&gt;&lt;/p&gt;
+    &lt;p id=&quot;desc&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;meter&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;div class=&quot;range&quot; id=&quot;r1&quot;&gt;&lt;span&gt;&lt;span class=&quot;n&quot;&gt;Coruna&lt;/span&gt; 攻擊範圍&lt;/span&gt;&lt;strong&gt;iOS 13 到 17.2.1&lt;/strong&gt;&lt;/div&gt;
+    &lt;div class=&quot;range&quot; id=&quot;r2&quot;&gt;&lt;span&gt;&lt;span class=&quot;n&quot;&gt;DarkSword&lt;/span&gt; 攻擊範圍&lt;/span&gt;&lt;strong&gt;iOS 18.4 到 18.7&lt;/strong&gt;&lt;/div&gt;
+    &lt;p class=&quot;note&quot;&gt;Coruna 的範圍是卡巴斯基寫的，DarkSword 的範圍是 Google 威脅情報小組寫的。不是每個版本都會中，不在範圍內也不代表絕對安全。&lt;/p&gt;
+    &lt;p class=&quot;note&quot; id=&quot;extra&quot;&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;b&gt;3&lt;/b&gt;&lt;span&gt;照檢查表更新&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;更新位置：&lt;/p&gt;
+    &lt;p class=&quot;path&quot;&gt;設定 → 一般 → 軟體更新&lt;/p&gt;
+    &lt;p class=&quot;sub&quot;&gt;裝到手機能裝的最新版。裝完回第 1 步再看一次版本。&lt;/p&gt;
+    &lt;p class=&quot;sub&quot;&gt;高風險的人再開封閉模式，也就是加強防護的設定。位置在「設定 → 隱私權與安全性 → 封閉模式」這裡。開了之後部分功能會受限，舊系統可能沒有這個選項。&lt;/p&gt;
+    &lt;p class=&quot;note&quot;&gt;做完一項就點一下打勾。&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;check&quot; id=&quot;c0&quot; aria-pressed=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;看過目前的版本&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;check&quot; id=&quot;c1&quot; aria-pressed=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;更新到最新版&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;check&quot; id=&quot;c2&quot; aria-pressed=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span id=&quot;c2t&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;check&quot; id=&quot;c3&quot; aria-pressed=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;提醒家人也查版本&lt;/span&gt;&lt;/button&gt;
+    &lt;p class=&quot;note&quot; id=&quot;prog&quot;&gt;&lt;/p&gt;
+
+    &lt;textarea id=&quot;t1&quot; readonly aria-label=&quot;我的檢查清單&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy main&quot; id=&quot;b1&quot; data-t=&quot;t1&quot; data-label=&quot;複製我的檢查清單&quot;&gt;複製我的檢查清單&lt;/button&gt;
+
+    &lt;textarea id=&quot;t2&quot; readonly aria-label=&quot;給家人的提醒&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy line&quot; id=&quot;b2&quot; data-t=&quot;t2&quot; data-label=&quot;複製給家人的提醒&quot;&gt;複製給家人的提醒&lt;/button&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span&gt;這則消息在說什麼&lt;/span&gt;&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;span class=&quot;n&quot;&gt;The Hacker News&lt;/span&gt; 在 2026 年 12 月 23 日報導，有 9 個新聞網站被發現在提供兩套 &lt;span class=&quot;n&quot;&gt;iPhone&lt;/span&gt; 漏洞攻擊工具。&lt;/li&gt;
+      &lt;li&gt;這些網站分布在阿聯、土耳其、阿根廷、委內瑞拉、奈及利亞、喬治亞。&lt;/li&gt;
+      &lt;li&gt;報導指出，密碼、訊息和加密錢包可能被偷。&lt;/li&gt;
+      &lt;li&gt;聯合報報導，只是瀏覽被控制的正常網站，也可能在不知情下被入侵。&lt;/li&gt;
+      &lt;li&gt;只查到標題和首段。網站是被駭還是自己放的、有多少人受害、持續多久，都還不能確認。&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+  &quot;use strict&quot;;
+  function $(id){return document.getElementById(id);}
+  var ver=$(&quot;ver&quot;),lock=$(&quot;lock&quot;),who=$(&quot;who&quot;);
+  var done={c1:false,c2:false,c3:false};
+  var token=0;
+
+  function parse(raw){
+    var s=raw.replace(/[０-９]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-65248);})
+      .replace(/ios/i,&quot;&quot;).replace(/[，,。．、]/g,&quot;.&quot;).replace(/\s+/g,&quot;&quot;);
+    if(!s)return null;
+    var m=s.match(/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{1,2}))?$/);
+    if(!m)return {bad:true};
+    var a=+m[1],b=m[2]===undefined?null:+m[2],c=m[3]===undefined?0:+m[3];
+    if(a&lt;1||(a&gt;18&amp;&amp;a&lt;26)||a&gt;27)return {bad:true};
+    return {a:a,b:b,c:c,text:s};
+  }
+
+  function judge(v){
+    if(!v)return {s:&quot;none&quot;,tag:&quot;還沒填版本&quot;,title:&quot;先填版本，馬上告訴你&quot;,desc:&quot;不知道的話，照第 1 步查一下。&quot;,w:0,short:&quot;還沒填版本&quot;};
+    if(v.bad)return {s:&quot;none&quot;,tag:&quot;看不懂這個版本&quot;,title:&quot;請再看一次版本號&quot;,desc:&quot;只要填數字和小數點，例如 18.4 這樣。&quot;,w:0,short:&quot;版本待確認&quot;};
+    var a=v.a,b=v.b,c=v.c;
+    if((a===17||a===18)&amp;&amp;b===null)return {s:&quot;warn&quot;,tag:&quot;還差一點&quot;,title:&quot;請填完整的版本號&quot;,desc:&quot;這一代只有部分版本在範圍內，小數點後面也要填。&quot;,w:50,short:&quot;版本要填完整&quot;};
+    b=b||0;
+    if(a&gt;=13&amp;&amp;(a&lt;17||(a===17&amp;&amp;(b&lt;2||(b===2&amp;&amp;c&lt;=1))))) return {s:&quot;hit&quot;,hit:&quot;r1&quot;,tag:&quot;在受影響範圍&quot;,title:&quot;你的版本有落在範圍內，快更新&quot;,desc:&quot;這個版本在 Coruna 攻擊的範圍。回家連上網路就去更新。&quot;,w:100,short:&quot;在 Coruna 受影響範圍，要更新&quot;};
+    if(a===18&amp;&amp;b&gt;=4&amp;&amp;(b&lt;7||(b===7&amp;&amp;c===0))) return {s:&quot;hit&quot;,hit:&quot;r2&quot;,tag:&quot;在受影響範圍&quot;,title:&quot;你的版本有落在範圍內，快更新&quot;,desc:&quot;這個版本在 DarkSword 攻擊的範圍。回家連上網路就去更新。&quot;,w:100,short:&quot;在 DarkSword 受影響範圍，要更新&quot;};
+    if(a===18&amp;&amp;b===7) return {s:&quot;warn&quot;,tag:&quot;邊界版本&quot;,title:&quot;在範圍邊緣，建議馬上更新&quot;,desc:&quot;Google 的報告只寫到 18.7，後面的小版本算不算沒有寫清楚。&quot;,w:70,short:&quot;在範圍邊緣，建議更新&quot;};
+    if(a&lt;13) return {s:&quot;warn&quot;,tag:&quot;範圍沒寫到&quot;,title:&quot;版本很舊，無法判斷&quot;,desc:&quot;整理的範圍沒有涵蓋這麼舊的版本，不代表安全。能更新就更新。&quot;,w:60,short:&quot;版本很舊，無法判斷&quot;};
+    var d=&quot;仍然建議保持在最新版。&quot;;
+    if(a===17||a===18) d=&quot;舊系統可能還有別的風險，仍建議更新到最新版。&quot;;
+    if(a===18&amp;&amp;b&lt;4) d=&quot;卡巴斯基只寫 iOS 18，沒有細分到小版本，建議直接更新到最新版。&quot;;
+    if(a===26&amp;&amp;b&lt;3) d=&quot;有資料提到 Apple 在 iOS 26.3 修補相關漏洞，各來源時間說法不一。建議更新到最新版。&quot;;
+    return {s:&quot;out&quot;,tag:&quot;不在列出的範圍&quot;,title:&quot;沒有落在報導的受影響範圍&quot;,desc:d,w:30,short:&quot;不在列出的受影響範圍，仍保持更新&quot;};
+  }
+
+  function mark(t){
+    return t.replace(/(iOS \d+(?:\.\d+)*|Coruna|DarkSword|Apple)/g,&#x27;&lt;span class=&quot;n&quot;&gt;$1&lt;/span&gt;&#x27;);
+  }
+
+  function fit(el){el.style.height=&quot;auto&quot;;el.style.height=(el.scrollHeight+2)+&quot;px&quot;;}
+
+  function resetCopy(){
+    token++;
+    [&quot;b1&quot;,&quot;b2&quot;].forEach(function(id){
+      var b=$(id);
+      b.textContent=b.getAttribute(&quot;data-label&quot;);
+      b.classList.remove(&quot;ok&quot;,&quot;bad&quot;);
+    });
+  }
+
+  function render(){
+    var v=parse(ver.value),r=judge(v),valid=!!(v&amp;&amp;!v.bad);
+    $(&quot;result&quot;).setAttribute(&quot;data-s&quot;,r.s);
+    $(&quot;tag&quot;).textContent=r.tag;
+    $(&quot;title&quot;).textContent=r.title;
+    $(&quot;desc&quot;).innerHTML=mark(r.desc);
+    $(&quot;meter&quot;).style.width=r.w+&quot;%&quot;;
+    $(&quot;r1&quot;).classList.toggle(&quot;on&quot;,r.hit===&quot;r1&quot;);
+    $(&quot;r2&quot;).classList.toggle(&quot;on&quot;,r.hit===&quot;r2&quot;);
+
+    var extra=[];
+    if(lock.value===&quot;on&quot;) extra.push(&quot;你已開封閉模式。資安媒體寫開啟的裝置不受這兩套工具影響，系統還是要更新。&quot;);
+    if(lock.value===&quot;unk&quot;) extra.push(&quot;封閉模式有沒有開，可以照第 3 步的位置看。&quot;);
+    if(who.value===&quot;risk&quot;&amp;&amp;lock.value!==&quot;on&quot;) extra.push(&quot;你選了高風險，更新後建議開封閉模式。&quot;);
+    if(who.value===&quot;wallet&quot;) extra.push(&quot;這兩套工具可能偷加密錢包，請優先更新。&quot;);
+    $(&quot;extra&quot;).textContent=extra.join(&quot;&quot;);
+
+    var lockText=lock.value===&quot;on&quot;?&quot;封閉模式已開啟&quot;:(who.value===&quot;risk&quot;?&quot;開啟封閉模式&quot;:&quot;高風險才需要：開封閉模式&quot;);
+    $(&quot;c2t&quot;).textContent=lockText;
+    var state=[valid,done.c1,lock.value===&quot;on&quot;||done.c2,done.c3];
+    state.forEach(function(on,i){$(&quot;c&quot;+i).setAttribute(&quot;aria-pressed&quot;,String(on));});
+    var need=[0,1,3];
+    if(who.value===&quot;risk&quot;||lock.value===&quot;on&quot;) need.push(2);
+    var n=need.filter(function(i){return state[i];}).length;
+    $(&quot;prog&quot;).textContent=&quot;必做項目完成 &quot;+n+&quot; / &quot;+need.length;
+
+    function box(i){return state[i]?&quot;☑ &quot;:&quot;☐ &quot;;}
+    var lines=[&quot;【手機版本檢查表】&quot;,
+      &quot;我的版本：&quot;+(valid?&quot;iOS &quot;+v.text:&quot;還沒確認&quot;),
+      &quot;結果：&quot;+r.short,
+      box(0)+&quot;查版本：設定 → 一般 → 關於本機&quot;,
+      box(1)+&quot;更新：設定 → 一般 → 軟體更新&quot;,
+      box(2)+lockText,
+      box(3)+&quot;提醒家人也查版本&quot;];
+    if(who.value===&quot;wallet&quot;) lines.push(&quot;注意：加密錢包可能被偷，優先更新&quot;);
+    $(&quot;t1&quot;).value=lines.join(&quot;\n&quot;);
+
+    $(&quot;t2&quot;).value=&quot;提醒一下：資安媒體報導，舊版 iPhone 只是打開網頁也可能中招。\n受影響版本：卡巴斯基寫 iOS 13 到 17.2.1，Google 寫 iOS 18.4 到 18.7。\n查版本：設定 → 一般 → 關於本機\n更新：設定 → 一般 → 軟體更新\n有空就更新到最新版。&quot;;
+
+    Array.prototype.forEach.call($(&quot;quick&quot;).children,function(q){
+      var val=q.getAttribute(&quot;data-v&quot;);
+      q.setAttribute(&quot;aria-pressed&quot;,String(val!==&quot;&quot;&amp;&amp;ver.value===val));
+    });
+    fit($(&quot;t1&quot;));fit($(&quot;t2&quot;));
+  }
+
+  function changed(){resetCopy();render();}
+
+  Array.prototype.forEach.call($(&quot;quick&quot;).children,function(q){
+    q.addEventListener(&quot;click&quot;,function(){
+      ver.value=q.getAttribute(&quot;data-v&quot;);
+      done.c1=false;
+      changed();
+      if(!ver.value){
+        $(&quot;tag&quot;).textContent=&quot;先查版本&quot;;
+        $(&quot;title&quot;).textContent=&quot;到手機的設定裡看&quot;;
+        $(&quot;desc&quot;).textContent=&quot;依序點：設定 → 一般 → 關於本機，再把版本號填進來。&quot;;
+      }
+      $(&quot;result&quot;).scrollIntoView({behavior:&quot;smooth&quot;,block:&quot;nearest&quot;});
+    });
+  });
+  ver.addEventListener(&quot;input&quot;,function(){done.c1=false;changed();});
+  lock.addEventListener(&quot;change&quot;,function(){done.c2=false;changed();});
+  who.addEventListener(&quot;change&quot;,changed);
+
+  $(&quot;c0&quot;).addEventListener(&quot;click&quot;,function(){
+    if(!parse(ver.value)||parse(ver.value).bad){ver.focus();ver.scrollIntoView({block:&quot;center&quot;});}
+  });
+  [&quot;c1&quot;,&quot;c2&quot;,&quot;c3&quot;].forEach(function(id){
+    $(id).addEventListener(&quot;click&quot;,function(){
+      if(id===&quot;c2&quot;&amp;&amp;lock.value===&quot;on&quot;)return;
+      done[id]=!done[id];
+      changed();
+    });
+  });
+
+  function select(t){
+    t.focus();t.select();
+    try{t.setSelectionRange(0,t.value.length);}catch(e){}
+  }
+  function fallback(t){
+    select(t);
+    try{return document.execCommand(&quot;copy&quot;);}catch(e){return false;}
+  }
+
+  [&quot;b1&quot;,&quot;b2&quot;].forEach(function(id){
+    var btn=$(id);
+    btn.addEventListener(&quot;click&quot;,function(){
+      resetCopy();
+      var mine=token,t=$(btn.getAttribute(&quot;data-t&quot;));
+      function finish(ok){
+        if(mine!==token)return;
+        if(ok){btn.textContent=&quot;已複製&quot;;btn.classList.add(&quot;ok&quot;);}
+        else{btn.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;btn.classList.add(&quot;bad&quot;);select(t);}
+      }
+      if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t.value).then(function(){finish(true);},function(){finish(fallback(t));});
+      }else{
+        finish(fallback(t));
+      }
+    });
+  });
+
+  window.addEventListener(&quot;resize&quot;,function(){fit($(&quot;t1&quot;));fit($(&quot;t2&quot;));});
+  render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
