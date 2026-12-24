@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>防跟蹤清單｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="防跟蹤清單｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;防跟蹤清單&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background-color:#0b0d12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;color:#e8ebf2;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Microsoft JhengHei&quot;,&quot;Noto Sans TC&quot;,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:36px;line-height:1.2;color:#ffe14a;letter-spacing:1px}
+.lead{margin-top:10px;font-size:18px;font-weight:700}
+.how{margin-top:12px;padding:12px 14px;border-left:4px solid #38bdf8;background:#131824;border-radius:0 12px 12px 0;font-size:15px}
+.card{background:#131824;border:1px solid #232b3d;border-radius:18px;padding:16px;margin-top:16px;min-width:0}
+h2{font-size:19px;margin-bottom:10px}
+.no{color:#38bdf8;margin-right:8px}
+.sub{font-size:15px;color:#aab3c5}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font-family:inherit;cursor:pointer;color:inherit;min-height:48px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.chip{background:#1a2131;border:1px solid #2c354b;border-radius:12px;padding:8px;font-size:15px;font-weight:600}
+.chip[aria-pressed=&quot;true&quot;]{background:#ffe14a;border-color:#ffe14a;color:#14130a}
+.tip{margin-top:12px;font-size:15px;color:#38bdf8}
+.field{margin-top:14px}
+.field label{display:block;font-size:15px;color:#aab3c5;margin-bottom:6px}
+select{width:100%;min-height:48px;font-size:16px}
+input[type=range]{width:100%;min-height:44px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#aab3c5}
+.now{font-size:15px;color:#ffe14a;font-weight:700}
+.bar{height:12px;background:#232b3d;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.count{font-size:15px;font-weight:700}
+.item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#1a2131;border:1px solid #2c354b;border-radius:14px;padding:12px;margin-top:8px}
+.box{flex:0 0 28px;height:28px;border:2px solid #66718a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:transparent}
+.item b{display:block;font-size:16px}
+.item small{display:block;font-size:15px;color:#aab3c5;line-height:1.5}
+.item[aria-checked=&quot;true&quot;]{border-color:#22c55e;background:#12261f}
+.item[aria-checked=&quot;true&quot;] .box{background:#22c55e;border-color:#22c55e;color:#06210f}
+.ghost{width:100%;background:transparent;border:1px solid #3a455f;border-radius:12px;font-size:15px;font-weight:700;padding:10px;margin-top:10px}
+.main{width:100%;background:#ffe14a;border:0;border-radius:14px;color:#14130a;font-size:17px;font-weight:800;padding:12px;margin-top:12px}
+.verdict{border-radius:14px;padding:14px;border:1px solid #2c354b;background:#1a2131}
+.verdict b{display:block;font-size:19px;line-height:1.4}
+.verdict p{font-size:15px;margin-top:6px}
+.verdict.ok{border-color:#22c55e}
+.verdict.warn{border-color:#ff8a4c;background:#2a1a14}
+.ask{margin:14px 0 8px;font-weight:700}
+.act{margin-top:12px}
+.act ol{padding-left:22px;font-size:15px}
+.act li{margin-top:6px}
+.msg{font-size:15px;font-weight:700;margin-top:8px;min-height:0}
+.msg.good{color:#22c55e}
+.msg.bad{color:#ff8a4c}
+textarea{width:100%;height:180px;margin-top:8px;background:#0b0d12;color:#e8ebf2;border:1px solid #ff8a4c;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+[hidden]{display:none!important}
+.fact{padding:12px 0;border-top:1px solid #232b3d;font-size:15px}
+.fact:first-of-type{border-top:0}
+.fact b{display:block;color:#ffe14a;font-size:16px}
+.nw{white-space:nowrap}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;防跟蹤清單&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;你什麼都沒裝，&lt;span class=&quot;nw&quot;&gt;iPhone&lt;/span&gt; 還是可能幫陌生人回報位置。&lt;/p&gt;
+  &lt;p class=&quot;how&quot;&gt;三步做完：① 選你的情境 ② 照清單翻找並打勾 ③ 看結果並複製清單。全程用手機就能做，不用安裝或註冊。&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;步驟 1&lt;/span&gt;選你的情境&lt;/h2&gt;
+    &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+    &lt;p class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;bag&quot;&gt;今天帶什麼包&lt;/label&gt;
+      &lt;select id=&quot;bag&quot;&gt;
+        &lt;option value=&quot;back&quot;&gt;後背包&lt;/option&gt;
+        &lt;option value=&quot;hand&quot;&gt;手提或側背包&lt;/option&gt;
+        &lt;option value=&quot;suit&quot;&gt;背包加行李箱&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;car&quot;&gt;有沒有騎車或開車&lt;/label&gt;
+      &lt;select id=&quot;car&quot;&gt;
+        &lt;option value=&quot;none&quot;&gt;沒有&lt;/option&gt;
+        &lt;option value=&quot;car&quot;&gt;汽車&lt;/option&gt;
+        &lt;option value=&quot;moto&quot;&gt;機車&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;deep&quot;&gt;查多仔細：&lt;span class=&quot;now&quot; id=&quot;deepNow&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;input type=&quot;range&quot; id=&quot;deep&quot; min=&quot;1&quot; max=&quot;3&quot; step=&quot;1&quot; value=&quot;1&quot;&gt;
+      &lt;div class=&quot;ends&quot;&gt;&lt;span&gt;省時間&lt;/span&gt;&lt;span&gt;更仔細&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;步驟 2&lt;/span&gt;照著翻，查完就打勾&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot;&gt;要找的是任何你不認識的小東西。摸一摸、倒出來看。&lt;/p&gt;
+    &lt;p class=&quot;count&quot; id=&quot;count&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;i id=&quot;fill&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ghost&quot; id=&quot;reset&quot;&gt;清空勾選&lt;/button&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;步驟 3&lt;/span&gt;看結果，複製清單&lt;/h2&gt;
+    &lt;p class=&quot;ask&quot;&gt;有翻到不認識的東西嗎？&lt;/p&gt;
+    &lt;div class=&quot;chips&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;chip&quot; id=&quot;foundNo&quot; aria-pressed=&quot;true&quot;&gt;目前沒有&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;chip&quot; id=&quot;foundYes&quot; aria-pressed=&quot;false&quot;&gt;有，我找到了&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;verdict&quot; id=&quot;verdict&quot; style=&quot;margin-top:12px&quot; aria-live=&quot;polite&quot;&gt;
+      &lt;b id=&quot;vTitle&quot;&gt;&lt;/b&gt;
+      &lt;p id=&quot;vText&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;act&quot; id=&quot;act&quot; hidden&gt;
+      &lt;ol&gt;
+        &lt;li&gt;先停下來，拍下它的外觀和藏的位置。&lt;/li&gt;
+        &lt;li&gt;記下發現的時間和地點。東西先別丟，它可能是證據。&lt;/li&gt;
+        &lt;li&gt;覺得有人跟著你，先別回家。到人多的地方。&lt;/li&gt;
+        &lt;li&gt;帶著照片和紀錄報警，也告訴信任的人。&lt;/li&gt;
+      &lt;/ol&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ghost copy&quot; id=&quot;copyLog&quot;&gt;複製發現紀錄&lt;/button&gt;
+      &lt;p class=&quot;msg&quot; id=&quot;msgLog&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;textarea id=&quot;taLog&quot; readonly hidden aria-label=&quot;發現紀錄文字&quot;&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;main copy&quot; id=&quot;copyList&quot;&gt;複製檢查清單&lt;/button&gt;
+    &lt;p class=&quot;msg&quot; id=&quot;msgList&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;textarea id=&quot;taList&quot; readonly hidden aria-label=&quot;檢查清單文字&quot;&gt;&lt;/textarea&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;為什麼要查包包&lt;/h2&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;路人的手機會幫忙回報&lt;/b&gt;德國達姆施塔特工業大學的實驗室做了開源工具 &lt;span class=&quot;nw&quot;&gt;OpenHaystack&lt;/span&gt;。它讓自製藍牙小裝置也能用 Apple 的「尋找」網路定位。附近的 &lt;span class=&quot;nw&quot;&gt;iPhone&lt;/span&gt; 發現它，有網路時就可能上傳位置。&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;&lt;span class=&quot;nw&quot;&gt;iPhone&lt;/span&gt; 分不出真假配件&lt;/b&gt;專案說明文件寫，附近的 &lt;span class=&quot;nw&quot;&gt;iPhone&lt;/span&gt; 分不出這種裝置和正牌 Apple 裝置或認證配件。&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;自製成本可能很低&lt;/b&gt;&lt;span class=&quot;nw&quot;&gt;MakeUseOf&lt;/span&gt; 有作者用 &lt;span class=&quot;nw&quot;&gt;ESP32&lt;/span&gt; 做出約 5 美元的追蹤器。&lt;span class=&quot;nw&quot;&gt;ESP32&lt;/span&gt; 是一種小型晶片板。&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;位置不一定馬上出現&lt;/b&gt;專案說明文件寫，第一筆位置回報最多可能要 30 分鐘才會出現在地圖上。&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;手機會不會跳警告，還不確定&lt;/b&gt;這次查到的資料沒提到。別只等手機通知，看到陌生東西就停下來檢查。&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;b&gt;它是研究工具&lt;/b&gt;專案自己寫明是實驗性軟體，程式未經測試也不完整。它不屬於 Apple，也沒有得到 Apple 背書。&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+function $(id){return document.getElementById(id)}
+
+var scenes=[
+  {id:&quot;commute&quot;,name:&quot;日常通勤&quot;,bag:&quot;back&quot;,car:&quot;none&quot;,deep:1,tip:&quot;趕時間也先查三個地方：背包夾層、鑰匙圈、隨身口袋。&quot;},
+  {id:&quot;drive&quot;,name:&quot;開車出門&quot;,bag:&quot;back&quot;,car:&quot;car&quot;,deep:2,tip:&quot;車子停好再查。除了包包，車內也要看。&quot;},
+  {id:&quot;moto&quot;,name:&quot;騎機車&quot;,bag:&quot;back&quot;,car:&quot;moto&quot;,deep:2,tip:&quot;熄火後打開置物箱，裡面的雜物拿出來看。&quot;},
+  {id:&quot;travel&quot;,name:&quot;旅行住宿&quot;,bag:&quot;suit&quot;,car:&quot;none&quot;,deep:2,tip:&quot;回到房間後，把行李箱和背包分開查。&quot;},
+  {id:&quot;party&quot;,name:&quot;聚會之後&quot;,bag:&quot;hand&quot;,car:&quot;none&quot;,deep:2,tip:&quot;包包離開過視線，或收了別人的東西，就查一次。&quot;},
+  {id:&quot;worry&quot;,name:&quot;覺得被跟&quot;,bag:&quot;back&quot;,car:&quot;none&quot;,deep:3,tip:&quot;先待在安全、人多的地方。有立即危險就直接報警。&quot;}
+];
+
+var bagText={
+  back:&quot;筆電層、內袋、背板夾層都打開來摸。&quot;,
+  hand:&quot;手提或側背包也照查：內袋、拉鍊層、底部角落。&quot;,
+  suit:&quot;背包的筆電層、內袋、背板夾層都打開來摸。&quot;
+};
+
+var scene=&quot;commute&quot;,found=false,done={};
+
+function items(){
+  var bag=$(&quot;bag&quot;).value,car=$(&quot;car&quot;).value,d=+$(&quot;deep&quot;).value;
+  var a=[
+    [&quot;bag&quot;,1,&quot;背包夾層&quot;,bagText[bag]],
+    [&quot;keys&quot;,1,&quot;鑰匙圈&quot;,&quot;每個吊飾和小圓扣都認一遍。&quot;],
+    [&quot;pocket&quot;,1,&quot;隨身口袋&quot;,&quot;外套、褲子的口袋全部掏空。&quot;]
+  ];
+  if(scene===&quot;party&quot;){
+    a.push([&quot;gift&quot;,1,&quot;別人給的東西&quot;,&quot;紙袋、禮物、紀念品裡面看一下。&quot;]);
+    a.push([&quot;hood&quot;,2,&quot;外套帽子與內裡&quot;,&quot;帽子、內袋、破洞處摸一摸。&quot;]);
+  }
+  if(bag===&quot;suit&quot;){
+    a.push([&quot;suit&quot;,1,&quot;行李箱內裡&quot;,&quot;拉開內襯拉鍊，看夾層和角落。&quot;]);
+    a.push([&quot;tag&quot;,2,&quot;行李吊牌與外袋&quot;,&quot;吊牌套裡面也抽出來看。&quot;]);
+  }
+  if(car===&quot;car&quot;){
+    a.push([&quot;carin&quot;,1,&quot;車內&quot;,&quot;座椅下、置物箱、椅縫。&quot;]);
+    a.push([&quot;trunk&quot;,2,&quot;後車廂&quot;,&quot;雜物、工具袋、底板下方。&quot;]);
+    a.push([&quot;carout&quot;,3,&quot;車外縫隙&quot;,&quot;保險桿、輪拱附近。車停穩熄火再看。&quot;]);
+  }
+  if(car===&quot;moto&quot;){
+    a.push([&quot;seat&quot;,1,&quot;機車置物箱&quot;,&quot;雨衣、袋子都拿出來抖一抖。&quot;]);
+    a.push([&quot;front&quot;,1,&quot;前置物格&quot;,&quot;零錢、發票底下也看。&quot;]);
+    a.push([&quot;motoout&quot;,3,&quot;車尾與車殼縫隙&quot;,&quot;熄火後用手電筒照。&quot;]);
+  }
+  a.push([&quot;outer&quot;,2,&quot;外側袋與小拉鍊袋&quot;,&quot;平常很少打開的那幾格。&quot;]);
+  a.push([&quot;pouch&quot;,2,&quot;收納包與小盒子&quot;,&quot;化妝包、眼鏡盒、藥盒打開看。&quot;]);
+  a.push([&quot;wallet&quot;,2,&quot;錢包與卡夾&quot;,&quot;夾層和零錢袋翻一下。&quot;]);
+  a.push([&quot;strap&quot;,3,&quot;背帶與縫線&quot;,&quot;摸有沒有硬塊，看有沒有被拆縫過。&quot;]);
+  a.push([&quot;gear&quot;,3,&quot;陌生的小配件&quot;,&quot;不記得買過的行動電源、轉接頭先分開放。&quot;]);
+  return a.filter(function(x){return x[1]&lt;=d});
+}
+
+var copyIds=[&quot;List&quot;,&quot;Log&quot;];
+function resetCopy(){
+  copyIds.forEach(function(k){
+    var b=$(&quot;copy&quot;+k),m=$(&quot;msg&quot;+k),t=$(&quot;ta&quot;+k);
+    b.textContent=k===&quot;List&quot;?&quot;複製檢查清單&quot;:&quot;複製發現紀錄&quot;;
+    b.style.background=&quot;&quot;;b.style.color=&quot;&quot;;b.style.borderColor=&quot;&quot;;
+    m.textContent=&quot;&quot;;m.className=&quot;msg&quot;;
+    t.hidden=true;t.value=&quot;&quot;;
+  });
+}
+
+function render(){
+  var list=items(),box=$(&quot;list&quot;),n=0;
+  box.textContent=&quot;&quot;;
+  list.forEach(function(x){
+    var on=!!done[x[0]];
+    if(on)n++;
+    var b=document.createElement(&quot;button&quot;);
+    b.type=&quot;button&quot;;b.className=&quot;item&quot;;
+    b.setAttribute(&quot;role&quot;,&quot;checkbox&quot;);
+    b.setAttribute(&quot;aria-checked&quot;,on?&quot;true&quot;:&quot;false&quot;);
+    var mark=document.createElement(&quot;span&quot;);mark.className=&quot;box&quot;;mark.textContent=&quot;✓&quot;;mark.setAttribute(&quot;aria-hidden&quot;,&quot;true&quot;);
+    var txt=document.createElement(&quot;span&quot;);
+    var t=document.createElement(&quot;b&quot;);t.textContent=x[2];
+    var s=document.createElement(&quot;small&quot;);s.textContent=x[3];
+    txt.appendChild(t);txt.appendChild(s);
+    b.appendChild(mark);b.appendChild(txt);
+    b.addEventListener(&quot;click&quot;,function(){
+      done[x[0]]=!done[x[0]];
+      resetCopy();render();
+      var i=list.indexOf(x);
+      box.children[i].focus({preventScroll:true});
+    });
+    box.appendChild(b);
+  });
+
+  var left=list.length-n;
+  $(&quot;count&quot;).textContent=&quot;已查 &quot;+n+&quot; / &quot;+list.length+&quot; 處&quot;;
+  $(&quot;fill&quot;).style.width=(n/list.length*100)+&quot;%&quot;;
+  $(&quot;deepNow&quot;).textContent=[&quot;只查重點&quot;,&quot;多查小袋子&quot;,&quot;整個翻一遍&quot;][+$(&quot;deep&quot;).value-1];
+
+  var v=$(&quot;verdict&quot;),title,text,cls=&quot;verdict&quot;;
+  if(found){
+    cls+=&quot; warn&quot;;title=&quot;先停下來，照下面做&quot;;
+    text=&quot;不認識不一定是追蹤器，但要弄清楚它是誰的。&quot;;
+  }else if(n===0){
+    title=&quot;還沒開始查&quot;;text=&quot;回到步驟 2，查完一處就點一下。&quot;;
+  }else if(left&gt;0){
+    title=&quot;還有 &quot;+left+&quot; 處沒查&quot;;text=&quot;先別下結論，把剩下的翻完。&quot;;
+  }else{
+    cls+=&quot; ok&quot;;title=&quot;清單上的地方都查完了&quot;;
+    text=&quot;沒看到不代表一定沒有。覺得不對勁就再查仔細一點，或找警察協助。&quot;;
+  }
+  v.className=cls;
+  $(&quot;vTitle&quot;).textContent=title;
+  $(&quot;vText&quot;).textContent=text;
+  $(&quot;act&quot;).hidden=!found;
+  $(&quot;foundYes&quot;).setAttribute(&quot;aria-pressed&quot;,found?&quot;true&quot;:&quot;false&quot;);
+  $(&quot;foundNo&quot;).setAttribute(&quot;aria-pressed&quot;,found?&quot;false&quot;:&quot;true&quot;);
+
+  Array.prototype.forEach.call($(&quot;chips&quot;).children,function(c){
+    c.setAttribute(&quot;aria-pressed&quot;,c.getAttribute(&quot;data-id&quot;)===scene?&quot;true&quot;:&quot;false&quot;);
+  });
+  scenes.forEach(function(s){if(s.id===scene)$(&quot;tip&quot;).textContent=s.tip});
+}
+
+function sceneName(){
+  return scenes.filter(function(s){return s.id===scene})[0].name;
+}
+
+function listText(){
+  var rows=items().map(function(x){return (done[x[0]]?&quot;☑ &quot;:&quot;☐ &quot;)+x[2]+&quot;：&quot;+x[3]});
+  return &quot;防跟蹤清單｜&quot;+sceneName()+&quot;\n\n&quot;+rows.join(&quot;\n&quot;)+&quot;\n\n翻到不認識的東西：停下來、拍照、記下時間地點。覺得有人跟著你，到人多的地方並報警。\n沒看到不代表一定沒有。&quot;;
+}
+
+function logText(){
+  var checked=items().filter(function(x){return done[x[0]]}).map(function(x){return x[2]});
+  return &quot;發現不明物品紀錄\n\n發現日期與時間：\n發現地點：\n藏在哪裡：\n外觀與大小：\n有沒有拍照：\n最近誰碰過我的包包或車：\n已打勾查過：&quot;+(checked.join(&quot;、&quot;)||&quot;尚未打勾&quot;);
+}
+
+function copy(kind,text){
+  resetCopy();
+  var btn=$(&quot;copy&quot;+kind),msg=$(&quot;msg&quot;+kind),ta=$(&quot;ta&quot;+kind);
+  function ok(){
+    ta.hidden=true;
+    btn.textContent=&quot;已複製&quot;;
+    btn.style.background=&quot;#22c55e&quot;;btn.style.color=&quot;#06210f&quot;;btn.style.borderColor=&quot;#22c55e&quot;;
+    msg.className=&quot;msg good&quot;;msg.textContent=&quot;已複製，可以貼到備忘錄。&quot;;
+  }
+  function fallback(){
+    ta.value=text;ta.hidden=false;
+    ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var good=false;
+    try{good=document.execCommand(&quot;copy&quot;)}catch(e){}
+    if(good){ok()}
+    else{
+      msg.className=&quot;msg bad&quot;;
+      msg.textContent=&quot;複製失敗，文字已選好，請自己按拷貝&quot;;
+    }
+  }
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,fallback);
+  }else{fallback()}
+}
+
+scenes.forEach(function(s){
+  var b=document.createElement(&quot;button&quot;);
+  b.type=&quot;button&quot;;b.className=&quot;chip&quot;;b.textContent=s.name;
+  b.setAttribute(&quot;data-id&quot;,s.id);
+  b.addEventListener(&quot;click&quot;,function(){
+    scene=s.id;
+    $(&quot;bag&quot;).value=s.bag;$(&quot;car&quot;).value=s.car;$(&quot;deep&quot;).value=s.deep;
+    done={};found=false;
+    resetCopy();render();
+  });
+  $(&quot;chips&quot;).appendChild(b);
+});
+
+function changed(){resetCopy();render()}
+$(&quot;bag&quot;).addEventListener(&quot;change&quot;,changed);
+$(&quot;car&quot;).addEventListener(&quot;change&quot;,changed);
+$(&quot;deep&quot;).addEventListener(&quot;input&quot;,changed);
+$(&quot;reset&quot;).addEventListener(&quot;click&quot;,function(){done={};found=false;changed()});
+$(&quot;foundYes&quot;).addEventListener(&quot;click&quot;,function(){found=true;changed()});
+$(&quot;foundNo&quot;).addEventListener(&quot;click&quot;,function(){found=false;changed()});
+$(&quot;copyList&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;List&quot;,listText())});
+$(&quot;copyLog&quot;).addEventListener(&quot;click&quot;,function(){copy(&quot;Log&quot;,logText())});
+
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://github.com/seemoo-lab/openhaystack" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
