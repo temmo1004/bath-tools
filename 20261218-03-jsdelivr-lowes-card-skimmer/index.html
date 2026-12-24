@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types default"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>網購刷卡自檢表｜巴斯 AI 工具箱</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#0b0d12;color:#e8ebf2;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px;background:#131824}header{border-bottom:1px solid #56638a}footer{border-top:1px solid #56638a}a{color:#e8ebf2;display:flex;align-items:center;min-height:44px}header a{text-decoration:none}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#0b0d12}small{display:flex;flex-wrap:nowrap;align-items:center;column-gap:8px;color:#a5adbd;white-space:nowrap;font-size:12px}.line{flex:none;padding:0 12px;border:1px solid #ffe14a;border-radius:10px;color:#ffe14a;font-weight:700;text-decoration:none;box-sizing:border-box}
+@media(max-width:389px){header,footer{padding:4px 12px}footer{gap:8px}small{flex-wrap:nowrap;column-gap:6px}.line{font-size:12px;padding:0 8px}}</style></head>
+<body><header><a href="../">← 巴斯 AI 工具箱 · @bath.tw</a></header>
+<iframe title="網購刷卡自檢表｜巴斯 AI 工具箱" sandbox="allow-scripts" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;&lt;script&gt;(()=&gt;{const no=(o,k)=&gt;{try{Object.defineProperty(o,k,{value:undefined,writable:false,configurable:false})}catch(e){}};
+for(const k of [&#x27;RTCPeerConnection&#x27;,&#x27;webkitRTCPeerConnection&#x27;,&#x27;RTCDataChannel&#x27;,&#x27;RTCIceTransport&#x27;,&#x27;WebTransport&#x27;,&#x27;DOMParser&#x27;,&#x27;XSLTProcessor&#x27;,&#x27;customElements&#x27;])no(window,k);
+for(const k of [&#x27;attachShadow&#x27;,&#x27;setHTMLUnsafe&#x27;])no(Element.prototype,k);for(const k of [&#x27;write&#x27;,&#x27;writeln&#x27;])no(Document.prototype,k);no(Document,&#x27;parseHTMLUnsafe&#x27;);
+// createDocument 的根元素、setHTML、parseHTML 都造得出 &lt;link&gt;，不經過 createElement（r6-W1）
+no(Document,&#x27;parseHTML&#x27;);no(Element.prototype,&#x27;setHTML&#x27;);no(DOMImplementation.prototype,&#x27;createDocument&#x27;);
+const c=Function.prototype.call,rm=c.bind(Element.prototype.remove),q=document.querySelector.bind(document),low=c.bind(String.prototype.toLowerCase),at=c.bind(String.prototype.indexOf),cut=c.bind(String.prototype.slice),ce=c.bind(document.createElement),cn=c.bind(document.createElementNS);
+// preconnect 不歸 CSP 管：內頁造不出 &lt;link&gt;。名字只轉一次字串，免得兩次給不一樣的值
+const name=x=&gt;{x=&#x27;&#x27;+x;const l=low(x);if(l===&#x27;link&#x27;||cut(l,-5)===&#x27;:link&#x27;)throw Error(&#x27;不准建立 link&#x27;);return x};
+const fix=(k,f)=&gt;Object.defineProperty(Document.prototype,k,{value:f,writable:false,configurable:false});
+fix(&#x27;createElement&#x27;,function(n,o){return ce(this,name(n),o)});fix(&#x27;createElementNS&#x27;,function(s,n,o){return cn(this,s,name(n),o)});
+new MutationObserver(()=&gt;{let e;while(e=q(&#x27;iframe,frame,object,embed,fencedframe,portal&#x27;))rm(e)}).observe(document,{childList:true,subtree:true});
+// 連結一律不做預設動作：#錨點 是照外殼網址算的，Chromium 會把整個內頁換成錯誤頁；外部連結會先偷開一條空連線（WebKit 和真的 Chrome 都會）。掛 window 又最先掛，模型的頁攔不掉
+window.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest&amp;&amp;e.target.closest(&#x27;a,area&#x27;);if(!a)return;e.preventDefault();const h=a.getAttribute(&#x27;href&#x27;)||&#x27;&#x27;;if(h[0]!==&#x27;#&#x27;)return;let t;try{t=document.getElementById(decodeURIComponent(h.slice(1)))}catch(x){}if(t)t.scrollIntoView({behavior:&#x27;smooth&#x27;})},true);
+if(window.trustedTypes)trustedTypes.createPolicy(&#x27;default&#x27;,{createHTML:(s,t,k)=&gt;{s=&#x27;&#x27;+s;const l=low(s);return at(low(&#x27;&#x27;+k),&#x27;srcdoc&#x27;)&gt;=0||at(l,&#x27;&lt;link&#x27;)&gt;=0||at(l,&#x27;:link&#x27;)&gt;=0||at(l,&#x27;&lt;!entity&#x27;)&gt;=0||at(l,&#x27;&lt;iframe&#x27;)&gt;=0||at(l,&#x27;&lt;frame&#x27;)&gt;=0||at(l,&#x27;&lt;object&#x27;)&gt;=0||at(l,&#x27;&lt;embed&#x27;)&gt;=0||at(l,&#x27;&lt;fencedframe&#x27;)&gt;=0||at(l,&#x27;&lt;portal&#x27;)&gt;=0||at(l,&#x27;shadowroot&#x27;)&gt;=0?null:s}})})()&lt;/script&gt;
+&lt;style&gt;select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px;box-sizing:border-box;font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding:10px 34px 10px 12px;padding-right:34px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border:1px solid #4a556e;border-radius:10px;color:#e8ebf2;background:#1b2233 url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27;%3E%3Cpath d=&#x27;M1 1l5 5 5-5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e8ebf2&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;) no-repeat right 14px center!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;background:none!important;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#5b678a}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#5b678a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffe14a;border:0}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe14a;border:0}
+p,li,small,label,pre,blockquote,textarea{text-wrap:pretty}h1,h2,h3{text-wrap:balance}small,sup,sub{font-size:max(12px,.85em)}textarea{font-size:max(16px,1em)}button{user-select:none;-webkit-user-select:none}::selection{background:#ffe14a;color:#0b0d12}&lt;/style&gt;
+&lt;script&gt;(()=&gt;{const busy=new WeakSet(),P=[&#x27;font-family&#x27;,&#x27;font-size&#x27;,&#x27;font-weight&#x27;,&#x27;font-style&#x27;,&#x27;letter-spacing&#x27;,&#x27;word-break&#x27;,&#x27;overflow-wrap&#x27;,&#x27;line-break&#x27;,&#x27;text-wrap-mode&#x27;,&#x27;text-wrap-style&#x27;,&#x27;tab-size&#x27;];
+const short=(m,fs)=&gt;{let n=0;for(const d of m.children){const r=document.createRange();r.selectNodeContents(d);const t=[];for(const c of r.getClientRects())if(c.width&gt;0){const l=t.find(x=&gt;Math.abs(x[0]-c.top)&lt;3);if(l)l[1]=Math.max(l[1],c.right),l[2]=Math.min(l[2],c.left);else t.push([c.top,c.right,c.left])}if(t.length&gt;1&amp;&amp;t[t.length-1][1]-t[t.length-1][2]&lt;2.6*fs)n++}return n};
+const fit=t=&gt;{if(!t.readOnly||!t.isConnected||busy.has(t)||!t.clientWidth)return;busy.add(t);try{t.style.paddingRight=&#x27;&#x27;;const cs=getComputedStyle(t),pr=parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),base=t.clientWidth-parseFloat(cs.paddingLeft)-pr,m=document.createElement(&#x27;div&#x27;);m.__m=1;
+m.style.cssText=&#x27;position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;padding:0;border:0&#x27;;for(const k of P)m.style.setProperty(k,cs.getPropertyValue(k));
+for(const ln of t.value.split(&#x27;\n&#x27;)){const d=document.createElement(&#x27;div&#x27;);d.textContent=ln||&#x27; &#x27;;m.appendChild(d)}document.body.appendChild(m);
+let best=0,low=1e9;for(let x=0;x&lt;=Math.min(4*fs,base*.15);x+=2){m.style.width=(base-x)+&#x27;px&#x27;;const n=short(m,fs);if(n&lt;low){low=n;best=x}if(!n)break}m.remove();if(best)t.style.paddingRight=(pr+best)+&#x27;px&#x27;}finally{busy.delete(t)}};
+// 唯讀指令框一兩個字落單：試著把右內距加一點（最多 4 個字寬），找一個沒有短行的寬度；不動框裡的字（r12-M1）
+const all=()=&gt;{for(const t of document.querySelectorAll(&#x27;textarea&#x27;))fit(t)},ro=new ResizeObserver(es=&gt;{for(const e of es)fit(e.target)}),seen=new WeakSet();
+const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,&#x27;value&#x27;);Object.defineProperty(HTMLTextAreaElement.prototype,&#x27;value&#x27;,{...d,set(v){d.set.call(this,v);queueMicrotask(()=&gt;fit(this))}});
+new MutationObserver(rs=&gt;{if(rs.every(r=&gt;r.type===&#x27;childList&#x27;&amp;&amp;[...r.addedNodes,...r.removedNodes].every(n=&gt;n.__m)))return;for(const t of document.querySelectorAll(&#x27;textarea&#x27;))if(!seen.has(t)){seen.add(t);ro.observe(t,{box:&#x27;border-box&#x27;})}queueMicrotask(all)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[&#x27;readonly&#x27;]});
+document.addEventListener(&#x27;DOMContentLoaded&#x27;,all)})()&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;網購刷卡自檢表&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  background-color:#0b0d12;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:#e8ebf2;
+  font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang TC&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;
+  font-size:16px;line-height:1.65;
+  overflow-wrap:break-word;
+}
+main{max-width:600px;margin:0 auto;padding:22px 14px 30px}
+h1{font-size:28px;line-height:1.3;color:#fff;letter-spacing:.5px}
+h1 em{font-style:normal;color:#ffe14a}
+h2{font-size:18px;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:#ffe14a;color:#0b0d12;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.lead{margin-top:10px;color:#c5ccda;font-size:15px}
+.card{background:#131824;border:1px solid #242c3d;border-radius:16px;padding:16px 14px;margin-top:14px;min-width:0}
+.nw{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene{min-height:56px;padding:9px 10px;border-radius:12px;border:1px solid #2c354a;background:#0f131d;color:#e8ebf2;font-size:15px;line-height:1.4;text-align:left;display:flex;align-items:center}
+.scene[aria-pressed=&quot;true&quot;]{border-color:#ffe14a;background:#2a2711;color:#ffe14a;font-weight:700}
+.field{margin-top:12px}
+.field:first-of-type{margin-top:0}
+label{display:block;font-size:15px;font-weight:700;margin-bottom:5px}
+select{width:100%;min-height:48px;font-size:16px;font-family:inherit}
+.hint{font-size:13px;color:#9aa4b8;margin-top:8px}
+.score{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score strong{font-size:30px;color:#fff;line-height:1.2}
+.score span{font-size:15px;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
+.bar i{display:block;height:10px;border-radius:6px;background:#2a3245;transition:background .25s}
+.bar i.on{background:#22c55e}
+.item{display:flex;gap:11px;padding:12px;border-radius:12px;background:#0f131d;border:1px solid #242c3d;margin-top:8px}
+.item.pop{animation:pop .35s ease both}
+@keyframes pop{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.item.pop{animation:none}}
+.mark{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.item.ok .mark{background:#22c55e;color:#06210f}
+.item.todo .mark{background:#ffe14a;color:#1c1800}
+.item.ask .mark{background:#38bdf8;color:#04202e}
+.item.ok{border-color:#1f6b3d}
+.item div{min-width:0}
+.item b{display:block;font-size:16px;color:#fff}
+.item p{font-size:15px;color:#b9c1d1}
+ul{list-style:none}
+.todos li{position:relative;padding-left:18px;margin-top:7px;font-size:15px}
+.todos li::before{content:&quot;&quot;;position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:2px;background:#38bdf8}
+.note{margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid #6b4a16;background:#251b0b;color:#ffd08a;font-size:15px}
+textarea{width:100%;display:block;margin-top:4px;background:#0b0e15;color:#d5dbe8;border:1px solid #2c354a;border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.6;resize:none;overflow:hidden}
+.copy{width:100%;min-height:52px;margin-top:10px;padding:12px;border-radius:12px;font-size:16px;font-weight:800;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
+.main{background:#ffe14a;border:2px solid #ffe14a;color:#141100}
+.sub{background:transparent;border:2px solid #3a455e;color:#dfe4ef}
+.copy.done{background:#22c55e;border-color:#22c55e;color:#04210f}
+.copy.fail{background:#3a1710;border-color:#f97316;color:#ffb38a}
+.facts li{padding:10px 0;border-top:1px solid #242c3d;font-size:15px;color:#c5ccda}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts b{display:block;color:#38bdf8;font-size:14px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;網購刷卡&lt;em&gt;自檢表&lt;/em&gt;&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;網址對、有鎖頭，刷卡也不一定安全。照這 4 步做：1 點最像你的情境，2 核對卡別、額度、即時通知，3 看結果並找發卡銀行處理，4 複製你的清單。手機就能完成。&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;1&lt;/span&gt;&lt;span&gt;點最像你的情境&lt;/span&gt;&lt;/h2&gt;
+    &lt;div class=&quot;grid&quot; id=&quot;scenes&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;2&lt;/span&gt;&lt;span&gt;核對三個項目&lt;/span&gt;&lt;/h2&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;cardSel&quot;&gt;卡別：網購刷哪張卡&lt;/label&gt;
+      &lt;select id=&quot;cardSel&quot;&gt;
+        &lt;option value=&quot;main&quot;&gt;平常主要的卡&lt;/option&gt;
+        &lt;option value=&quot;only&quot;&gt;網購專用卡&lt;/option&gt;
+        &lt;option value=&quot;virtual&quot;&gt;虛擬卡&lt;/option&gt;
+        &lt;option value=&quot;debit&quot;&gt;簽帳金融卡&lt;/option&gt;
+        &lt;option value=&quot;unknown&quot;&gt;不確定&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;limitSel&quot;&gt;額度：這張卡有設低嗎&lt;/label&gt;
+      &lt;select id=&quot;limitSel&quot;&gt;
+        &lt;option value=&quot;none&quot;&gt;沒另外設&lt;/option&gt;
+        &lt;option value=&quot;low&quot;&gt;已設低額度&lt;/option&gt;
+        &lt;option value=&quot;unknown&quot;&gt;不確定&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;alertSel&quot;&gt;即時通知：刷卡會跳嗎&lt;/label&gt;
+      &lt;select id=&quot;alertSel&quot;&gt;
+        &lt;option value=&quot;on&quot;&gt;已經開了&lt;/option&gt;
+        &lt;option value=&quot;off&quot;&gt;還沒開&lt;/option&gt;
+        &lt;option value=&quot;unknown&quot;&gt;不確定&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;hint&quot;&gt;情境只是先幫你帶入。請改成你的實際狀況。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;3&lt;/span&gt;&lt;span&gt;看結果，找銀行處理&lt;/span&gt;&lt;/h2&gt;
+    &lt;div class=&quot;score&quot;&gt;&lt;strong id=&quot;scoreNum&quot;&gt;&lt;/strong&gt;&lt;span id=&quot;scoreText&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot; id=&quot;bar&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;div id=&quot;items&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;note&quot; id=&quot;note&quot; hidden&gt;&lt;/div&gt;
+    &lt;h2 style=&quot;margin:16px 0 0&quot;&gt;&lt;span&gt;你的待辦&lt;/span&gt;&lt;/h2&gt;
+    &lt;ul class=&quot;todos&quot; id=&quot;todos&quot;&gt;&lt;/ul&gt;
+    &lt;p class=&quot;hint&quot;&gt;原始報導沒有寫各銀行怎麼申請虛擬卡、調額度或開通知。請向你的發卡銀行確認。&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy sub&quot; id=&quot;askBtn&quot;&gt;&lt;span&gt;複製要問銀行的問題&lt;/span&gt;&lt;/button&gt;
+    &lt;textarea id=&quot;askText&quot; readonly aria-label=&quot;要問銀行的問題&quot;&gt;&lt;/textarea&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span class=&quot;no&quot;&gt;4&lt;/span&gt;&lt;span&gt;複製你的清單&lt;/span&gt;&lt;/h2&gt;
+    &lt;textarea id=&quot;listText&quot; readonly aria-label=&quot;我的自檢清單&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;button&quot; class=&quot;copy main&quot; id=&quot;listBtn&quot;&gt;&lt;span&gt;複製我的自檢清單&lt;/span&gt;&lt;/button&gt;
+    &lt;p class=&quot;hint&quot;&gt;貼到備忘錄，下次網購前看一眼。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;span&gt;這次發生什麼事&lt;/span&gt;&lt;/h2&gt;
+    &lt;ul class=&quot;facts&quot;&gt;
+      &lt;li&gt;&lt;b&gt;8 個網站被塞程式&lt;/b&gt;資安公司 &lt;span class=&quot;nw&quot;&gt;Reflectiz&lt;/span&gt; 揭露，偷卡程式經合法的 &lt;span class=&quot;nw&quot;&gt;jsDelivr&lt;/span&gt; 傳送。它是許多網站拿來載入程式檔的公開服務。惡意程式偽裝成 &lt;span class=&quot;nw&quot;&gt;Vue&lt;/span&gt;、&lt;span class=&quot;nw&quot;&gt;jQuery&lt;/span&gt;、&lt;span class=&quot;nw&quot;&gt;Bootstrap&lt;/span&gt; 這些常見程式工具。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;11 月：只加一行&lt;/b&gt;刷卡表單被加了一行，叫來偽裝的檔案，再抓偷卡程式。目標是卡號、到期日和安全碼。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;&lt;span class=&quot;nw&quot;&gt;Lowe&#x27;s&lt;/span&gt; 結帳頁：尚未證實&lt;/b&gt;&lt;span class=&quot;nw&quot;&gt;Report URI&lt;/span&gt; 表示，這家美國零售商的一個程式檔在 12 月 15 日被改了約 9.5 小時。有彙整網站註明 &lt;span class=&quot;nw&quot;&gt;Lowe&#x27;s&lt;/span&gt; 還沒證實。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;12 月 16 日通報之後&lt;/b&gt;&lt;span class=&quot;nw&quot;&gt;Reflectiz&lt;/span&gt; 通報後，&lt;span class=&quot;nw&quot;&gt;GitHub&lt;/span&gt; 已停用相關的 5 個帳號。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;還不知道的事&lt;/b&gt;受影響人數不明，也還沒確認真的有卡片資料被偷走。&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class=&quot;hint&quot;&gt;虛擬卡、專用卡、低額度和通知是巴斯的建議。它們能降低損失，不能保證卡號不外流。&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+(function(){
+  var scenes = [
+    {id:&#x27;usual&#x27;, name:&#x27;常用卡直接刷&#x27;, card:&#x27;main&#x27;, limit:&#x27;none&#x27;, alert:&#x27;unknown&#x27;, note:&#x27;&#x27;},
+    {id:&#x27;saved&#x27;, name:&#x27;卡號存在購物網站&#x27;, card:&#x27;main&#x27;, limit:&#x27;none&#x27;, alert:&#x27;on&#x27;, note:&#x27;回頭看看哪些網站其實不需要留你的卡。&#x27;},
+    {id:&#x27;debit&#x27;, name:&#x27;用金融卡網購&#x27;, card:&#x27;debit&#x27;, limit:&#x27;unknown&#x27;, alert:&#x27;off&#x27;, note:&#x27;&#x27;},
+    {id:&#x27;new&#x27;, name:&#x27;第一次逛的網站&#x27;, card:&#x27;main&#x27;, limit:&#x27;unknown&#x27;, alert:&#x27;unknown&#x27;, note:&#x27;網址對、有鎖頭，也不代表結帳頁沒被動手腳。&#x27;},
+    {id:&#x27;worry&#x27;, name:&#x27;剛刷完有點擔心&#x27;, card:&#x27;main&#x27;, limit:&#x27;none&#x27;, alert:&#x27;off&#x27;, note:&#x27;現在先查刷卡紀錄。看到不認得的交易，立刻聯絡發卡銀行，詢問停卡和換卡。&#x27;},
+    {id:&#x27;ready&#x27;, name:&#x27;我已用虛擬卡&#x27;, card:&#x27;virtual&#x27;, limit:&#x27;low&#x27;, alert:&#x27;on&#x27;, note:&#x27;&#x27;}
+  ];
+  var current = &#x27;usual&#x27;;
+  function $(id){ return document.getElementById(id); }
+  var cardSel = $(&#x27;cardSel&#x27;), limitSel = $(&#x27;limitSel&#x27;), alertSel = $(&#x27;alertSel&#x27;);
+
+  var cardInfo = {
+    main:{s:&#x27;todo&#x27;, t:&#x27;平常主要的卡&#x27;, d:&#x27;卡號外流時影響較大。建議改用虛擬卡或網購專用卡。&#x27;, todo:&#x27;改用虛擬卡或網購專用卡&#x27;},
+    only:{s:&#x27;ok&#x27;, t:&#x27;網購專用卡&#x27;, d:&#x27;和日常用卡分開，這項有做到。&#x27;, todo:&#x27;&#x27;},
+    virtual:{s:&#x27;ok&#x27;, t:&#x27;虛擬卡&#x27;, d:&#x27;沒有拿主要的實體卡號去填，這項有做到。&#x27;, todo:&#x27;&#x27;},
+    debit:{s:&#x27;todo&#x27;, t:&#x27;簽帳金融卡&#x27;, d:&#x27;這種卡連著你的帳戶。建議改用虛擬卡或網購專用卡。&#x27;, todo:&#x27;網購改用虛擬卡或網購專用卡&#x27;},
+    unknown:{s:&#x27;ask&#x27;, t:&#x27;還不確定&#x27;, d:&#x27;先確認結帳時填的是哪一張卡。&#x27;, todo:&#x27;確認網購填的是哪一張卡&#x27;}
+  };
+  var limitInfo = {
+    none:{s:&#x27;todo&#x27;, t:&#x27;沒另外設&#x27;, d:&#x27;建議把網購用卡的額度調低。&#x27;, todo:&#x27;把網購用卡設成低額度&#x27;},
+    low:{s:&#x27;ok&#x27;, t:&#x27;已設低額度&#x27;, d:&#x27;卡號外流時，可以降低損失。&#x27;, todo:&#x27;&#x27;},
+    unknown:{s:&#x27;ask&#x27;, t:&#x27;還不確定&#x27;, d:&#x27;先查這張卡目前的額度。&#x27;, todo:&#x27;查網購用卡的額度，太高就調低&#x27;}
+  };
+  var alertInfo = {
+    on:{s:&#x27;ok&#x27;, t:&#x27;已經開了&#x27;, d:&#x27;有交易時能比較早發現。&#x27;, todo:&#x27;&#x27;},
+    off:{s:&#x27;todo&#x27;, t:&#x27;還沒開&#x27;, d:&#x27;建議開啟，陌生交易才能早點發現。&#x27;, todo:&#x27;開啟刷卡即時通知&#x27;},
+    unknown:{s:&#x27;ask&#x27;, t:&#x27;還不確定&#x27;, d:&#x27;先檢查通知設定，也看手機有沒有允許推播。&#x27;, todo:&#x27;確認刷卡即時通知有開，手機也收得到&#x27;}
+  };
+  var marks = {ok:&#x27;✓&#x27;, todo:&#x27;!&#x27;, ask:&#x27;?&#x27;};
+
+  var copiers = [
+    {btn:$(&#x27;listBtn&#x27;), box:$(&#x27;listText&#x27;), label:&#x27;複製我的自檢清單&#x27;},
+    {btn:$(&#x27;askBtn&#x27;), box:$(&#x27;askText&#x27;), label:&#x27;複製要問銀行的問題&#x27;}
+  ];
+  var ticket = 0;
+
+  function resetButtons(){
+    ticket++;
+    copiers.forEach(function(c){
+      c.btn.classList.remove(&#x27;done&#x27;,&#x27;fail&#x27;);
+      c.btn.firstChild.textContent = c.label;
+    });
+  }
+  function fit(){
+    copiers.forEach(function(c){
+      c.box.style.height = &#x27;auto&#x27;;
+      c.box.style.height = (c.box.scrollHeight + 4) + &#x27;px&#x27;;
+    });
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text) n.textContent = text;
+    return n;
+  }
+
+  function render(){
+    var rows = [
+      [&#x27;卡別&#x27;, cardInfo[cardSel.value]],
+      [&#x27;額度&#x27;, limitInfo[limitSel.value]],
+      [&#x27;即時通知&#x27;, alertInfo[alertSel.value]]
+    ];
+    var scene = scenes.filter(function(s){ return s.id === current; })[0];
+    var passed = 0;
+    var box = $(&#x27;items&#x27;);
+    box.textContent = &#x27;&#x27;;
+    rows.forEach(function(r, i){
+      var info = r[1];
+      if(info.s === &#x27;ok&#x27;) passed++;
+      var item = el(&#x27;div&#x27;, &#x27;item pop &#x27; + info.s);
+      item.style.animationDelay = (i * 0.12) + &#x27;s&#x27;;
+      item.appendChild(el(&#x27;span&#x27;, &#x27;mark&#x27;, marks[info.s]));
+      var body = el(&#x27;div&#x27;);
+      body.appendChild(el(&#x27;b&#x27;, &#x27;&#x27;, r[0] + &#x27;：&#x27; + info.t));
+      body.appendChild(el(&#x27;p&#x27;, &#x27;&#x27;, info.d));
+      item.appendChild(body);
+      box.appendChild(item);
+    });
+
+    $(&#x27;scoreNum&#x27;).textContent = passed + &#x27;／3 項&#x27;;
+    var st = $(&#x27;scoreText&#x27;);
+    st.textContent = passed === 3 ? &#x27;三項都做到了&#x27; : passed === 2 ? &#x27;還差一步&#x27; : passed === 1 ? &#x27;建議今天補強&#x27; : &#x27;建議先補強再刷&#x27;;
+    st.style.color = passed === 3 ? &#x27;#22c55e&#x27; : passed === 2 ? &#x27;#38bdf8&#x27; : &#x27;#ffe14a&#x27;;
+    Array.prototype.forEach.call($(&#x27;bar&#x27;).children, function(seg, i){
+      seg.className = i &lt; passed ? &#x27;on&#x27; : &#x27;&#x27;;
+    });
+
+    var note = $(&#x27;note&#x27;);
+    note.textContent = scene ? scene.note : &#x27;&#x27;;
+    note.hidden = !note.textContent;
+
+    var todos = rows.filter(function(r){ return r[1].todo; }).map(function(r){ return r[1].todo; });
+    if(current === &#x27;worry&#x27;) todos.unshift(&#x27;查刷卡紀錄，有不認得的交易就聯絡發卡銀行&#x27;);
+    if(current === &#x27;saved&#x27;) todos.push(&#x27;移除購物網站上不需要保留的卡&#x27;);
+    if(!todos.length) todos.push(&#x27;收到通知就核對，帳單也要看&#x27;);
+    var ul = $(&#x27;todos&#x27;);
+    ul.textContent = &#x27;&#x27;;
+    todos.forEach(function(t){ ul.appendChild(el(&#x27;li&#x27;, &#x27;&#x27;, t)); });
+
+    var lines = [&#x27;【網購刷卡自檢表】&#x27;];
+    rows.forEach(function(r){
+      lines.push((r[1].s === &#x27;ok&#x27; ? &#x27;✅ &#x27; : &#x27;⬜ &#x27;) + r[0] + &#x27;：&#x27; + r[1].t);
+    });
+    lines.push(&#x27;結果：3 項做到 &#x27; + passed + &#x27; 項&#x27;, &#x27;&#x27;, &#x27;我的待辦：&#x27;);
+    todos.forEach(function(t){ lines.push(&#x27;・&#x27; + t); });
+    lines.push(&#x27;&#x27;, &#x27;提醒：網址對、有鎖頭，刷卡也不一定安全。&#x27;);
+    $(&#x27;listText&#x27;).value = lines.join(&#x27;\n&#x27;);
+
+    var q = [&#x27;你好，我想提高網購刷卡的安全，請問：&#x27;];
+    var n = 1;
+    function add(t){ q.push(n + &#x27;. &#x27; + t); n++; }
+    if(cardSel.value !== &#x27;virtual&#x27; &amp;&amp; cardSel.value !== &#x27;only&#x27;) add(&#x27;有沒有虛擬卡或適合網購專用的卡？怎麼申請？&#x27;);
+    if(cardSel.value === &#x27;virtual&#x27;) add(&#x27;我的虛擬卡能不能單獨設額度？&#x27;);
+    if(limitSel.value === &#x27;low&#x27;) add(&#x27;我設的低額度目前有生效嗎？&#x27;);
+    else add(&#x27;網購用的卡怎麼查額度、怎麼調低？&#x27;);
+    if(alertSel.value === &#x27;on&#x27;) add(&#x27;即時通知是不是每一筆網路交易都會發？&#x27;);
+    else add(&#x27;刷卡即時通知怎麼開啟？&#x27;);
+    add(&#x27;發現不認得的交易時，要怎麼停卡和申訴？&#x27;);
+    $(&#x27;askText&#x27;).value = q.join(&#x27;\n&#x27;);
+
+    Array.prototype.forEach.call($(&#x27;scenes&#x27;).children, function(b){
+      b.setAttribute(&#x27;aria-pressed&#x27;, b.getAttribute(&#x27;data-id&#x27;) === current ? &#x27;true&#x27; : &#x27;false&#x27;);
+    });
+    resetButtons();
+    fit();
+  }
+
+  scenes.forEach(function(s){
+    var b = el(&#x27;button&#x27;, &#x27;scene&#x27;);
+    b.type = &#x27;button&#x27;;
+    b.setAttribute(&#x27;data-id&#x27;, s.id);
+    b.appendChild(el(&#x27;span&#x27;, &#x27;&#x27;, s.name));
+    b.addEventListener(&#x27;click&#x27;, function(){
+      current = s.id;
+      cardSel.value = s.card;
+      limitSel.value = s.limit;
+      alertSel.value = s.alert;
+      render();
+    });
+    $(&#x27;scenes&#x27;).appendChild(b);
+  });
+
+  [cardSel, limitSel, alertSel].forEach(function(sel){
+    sel.addEventListener(&#x27;change&#x27;, function(){
+      if(current !== &#x27;worry&#x27;) current = null;
+      render();
+    });
+  });
+
+  function selectAll(box){
+    box.focus();
+    box.select();
+    try{ box.setSelectionRange(0, box.value.length); }catch(e){}
+  }
+  function show(c, ok){
+    c.btn.classList.add(ok ? &#x27;done&#x27; : &#x27;fail&#x27;);
+    c.btn.firstChild.textContent = ok ? &#x27;已複製&#x27; : &#x27;複製失敗，文字已選好，請自己按拷貝&#x27;;
+  }
+  function fallback(c){
+    var ok = false;
+    selectAll(c.box);
+    try{ ok = document.execCommand(&#x27;copy&#x27;); }catch(e){ ok = false; }
+    show(c, ok);
+    if(ok){
+      c.box.blur();
+      if(window.getSelection) window.getSelection().removeAllRanges();
+    }
+  }
+  copiers.forEach(function(c){
+    c.btn.addEventListener(&#x27;click&#x27;, function(){
+      resetButtons();
+      var mine = ticket;
+      if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText){
+        try{
+          navigator.clipboard.writeText(c.box.value).then(
+            function(){ if(mine === ticket) show(c, true); },
+            function(){ if(mine === ticket) fallback(c); }
+          );
+          return;
+        }catch(e){}
+      }
+      fallback(c);
+    });
+  });
+
+  window.addEventListener(&#x27;resize&#x27;, fit);
+
+  cardSel.value = scenes[0].card;
+  limitSel.value = scenes[0].limit;
+  alertSel.value = scenes[0].alert;
+  render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<footer><small><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener noreferrer">資料來源</a><span>查核日期 2026/12/24</span></small><a class="line" href="https://line.me/ti/g2/FnB0UjxpNUjqZeh-jGN8A3Idsm_PwZ_tml7RBA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">INNORA lab LINE 社群</a></footer></body></html>
